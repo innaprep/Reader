@@ -130,6 +130,12 @@ h1{font-family:"Source Serif 4",Georgia,serif;color:var(--teal);font-size:28px;m
 .gr.g0 b{color:#d9483b}.gr.g1 b{color:#d08a00}.gr.g2 b{color:#2f9e5f}.gr.g3 b{color:#4f6bff}
 .gr:hover{transform:translateY(-2px)}
 @media(max-width:760px){.fc{padding:22px 16px}.fcen{font-size:27px}.gr b{font-size:14px}}
+.peek{position:fixed;z-index:70;background:#fff;border:2px solid var(--hue,#1f4fe0);border-radius:18px 6px 16px 7px/7px 16px 6px 18px;box-shadow:6px 7px 0 var(--hue-m,#cdd9ff);padding:16px 16px 14px;animation:pin .2s ease-out}
+.peek .px{position:absolute;right:8px;top:4px;border:none;background:none;font-size:22px;color:#9aa0ad;cursor:pointer}
+.pen{font:800 20px/1.25 Montserrat,Inter,sans-serif;padding-right:22px}.pen .psay{border:none;background:none;font-size:16px;cursor:pointer;vertical-align:1px}.pty{font:500 12px Inter;color:#8a8e9b;margin-left:4px}
+.puk{font-size:16.5px;margin-top:4px}.pex{font:italic 15px/1.5 Literata,Georgia,serif;color:#4a4e5c;margin-top:8px;padding:8px 10px;background:#f6f8ff;border-radius:10px}
+.pact{display:flex;gap:8px;margin-top:12px}.pact .btn{padding:9px 12px;font-size:13px}
+.bub.peeking{outline:3px dashed var(--hue,#1f4fe0);outline-offset:3px}
 .rule{font-size:13px;color:var(--mut);margin-top:14px;line-height:1.5}
 
 /* ---- theme ---- */
@@ -574,7 +580,10 @@ var DATA = {"w":[[1,"age",0,"вік","What age is your daughter?","A1",0,"",0],[
   function bubble(id) {
     var w = W[id], b = document.createElement("button"); b.className = "bub" + (w.en.length > 18 ? " long" : ""); b.style.setProperty("--c", "var(--" + w.lv + ")");
     b.innerHTML = "<span>" + esc(w.en) + "</span>"; b.dataset.id = id;
-    b.addEventListener("click", function () { know(b); }); return b;
+    b.addEventListener("click", function () {
+      if (b._t) { clearTimeout(b._t); b._t = null; peek(b); return; }
+      b._t = setTimeout(function () { b._t = null; if (!b.classList.contains("peeking")) know(b); }, 300);
+    }); return b;
   }
   function renderBoard() {
     renderLevels(); stats();
@@ -590,6 +599,24 @@ var DATA = {"w":[[1,"age",0,"вік","What age is your daughter?","A1",0,"",0],[
       if (nx) $("#gonext").addEventListener("click", function () { st.lv = nx; save(); fill(); renderBoard(); }); }
     $("#undo").disabled = !st.hist.length;
   }
+  var pk = null;
+  function closePeek() { if (pk) { pk.remove(); pk = null; } $$(".bub.peeking").forEach(function (x) { x.classList.remove("peeking"); }); }
+  function peek(b) {
+    closePeek(); var w = W[+b.dataset.id]; b.classList.add("peeking");
+    pk = document.createElement("div"); pk.className = "peek";
+    pk.innerHTML = '<button class="px" aria-label="Close">×</button><div class="pen">' + esc(w.en) + ' <button class="psay" title="Listen">🔊</button><span class="pty">' + esc(w.p) + '</span></div><div class="puk">' + esc(w.uk) + "</div>" + (w.ex ? '<div class="pex">' + esc(w.ex) + "</div>" : "") +
+      '<div class="pact"><button class="btn pk-know">I know it</button><button class="btn ghost pk-close">Close</button></div>';
+    document.body.appendChild(pk);
+    var r = b.getBoundingClientRect(), pw = Math.min(340, innerWidth - 24);
+    pk.style.width = pw + "px"; pk.style.left = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)) + "px";
+    var top = r.bottom + 10; if (top + 200 > innerHeight) top = Math.max(12, r.top - 10 - pk.offsetHeight); pk.style.top = top + "px";
+    $(".psay", pk).addEventListener("click", function () { speak(w.en); });
+    $(".px", pk).addEventListener("click", closePeek); $(".pk-close", pk).addEventListener("click", closePeek);
+    $(".pk-know", pk).addEventListener("click", function () { closePeek(); know(b); });
+    log("peek", { id: w.id }); save();
+  }
+  document.addEventListener("click", function (e) { if (pk && !e.target.closest(".peek") && !e.target.closest(".bub")) closePeek(); });
+  window.addEventListener("scroll", closePeek, { passive: true });
   function sparks(sl) {
     var cols = ["#2e8b57", "#e9a23b", "#0f5c63", "#7cc59a"];
     for (var i = 0; i < 12; i++) { var s = document.createElement("i"), a = Math.PI * 2 * i / 12, r = 55 + Math.random() * 25;

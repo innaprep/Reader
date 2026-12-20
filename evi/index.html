@@ -46,7 +46,7 @@
 .btn.ghost{background:#fff;color:#1b1e2b;border:2px solid var(--line2);box-shadow:none}
 .link{border:none;background:none;color:var(--hue);font:600 14px Inter;text-decoration:underline;cursor:pointer;padding:0}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;padding:46px 0 30px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px;align-items:center;padding:40px 0 34px}
 .tag{display:inline-block;background:#1b1e2b;color:#fff;font:700 11px/1 var(--head);letter-spacing:.12em;padding:8px 12px;border-radius:var(--hd2);transform:rotate(-1.5deg);margin-bottom:16px}
 h1{font:800 clamp(34px,5.4vw,58px)/1.05 var(--head);letter-spacing:-.03em;margin:0 0 16px;position:relative;padding-bottom:22px}
 h1 em{font-style:normal;color:var(--hue)}
@@ -105,30 +105,21 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#">Everyday Prep<span>ЄВІ English · Master’s entrance exam</span></a>
-    <nav class="nav"><a href="#vocabulary">Vocabulary</a><a href="#homework">Homework</a><a href="#lessons">Lessons</a></nav>
     <div class="acct" id="acct"></div>
   </header>
 
   <div class="hero">
     <div>
       <div class="tag">ЄВІ · 24-WEEK COURSE</div>
-      <h1>Get ready for <em>ЄВІ English</em>, one day at a time</h1>
-      <p class="lead">Short daily reading, one grammar pattern a day, and an exam vocabulary that remembers what you already know.</p>
-      <div class="stats"><div><b>24</b><span>weeks of homework</span></div><div><b>144</b><span>texts with tasks</span></div><div><b>6,395</b><span>words &amp; phrases</span></div></div>
+      <h1>ЄВІ <em>English</em> Prep</h1>
     </div>
     <div class="heroart"><i class="dd ha4 m-swirl"></i><i class="dd ha1 w m-wave"></i><i class="dd ha3 m-bulb"></i><i class="dd ha6 w m-cat"></i><i class="dd ha2 w m-reader"></i><i class="dd ha5 m-spark"></i></div>
-  </div>
-
-  <div class="jump">
-    <a class="jc" href="#vocabulary" style="--jc:#0f9d6b"><i class="dd m-pencil"></i><h3>Vocabulary</h3><p>All the words and phrases for the exam, A1–C1. Mark what you know, learn the rest with spaced review.</p><span class="go">Go ↓</span></a>
-    <a class="jc ink" href="#homework" style="--jc:#1f4fe0"><i class="dd m-reader"></i><h3>Homework</h3><p>24 weeks, six days each: a text, questions, grammar and gap-fills.</p><span class="go">Go ↓</span></a>
-    <a class="jc" href="#lessons" style="--jc:#e5482f"><i class="dd m-bulb"></i><h3>Lessons</h3><p>24 tests we do together in class.</p><span class="go">Go ↓</span></a>
   </div>
 
   <section class="sec" id="vocabulary">
     <div class="sh"><div><h2>Vocabulary</h2><p>One dictionary for the whole course — from A1 to C1.</p></div></div>
     <div class="vocab">
-      <div><h3>ЄВІ vocabulary, A1–C1</h3><p>Tap the words you already know. Everything else goes to your dictionary and comes back for review just before you forget it.</p><a class="btn" href="everyday-prep-evi-words.html">Open vocabulary →</a></div>
+      <div><h3>ЄВІ vocabulary, A1–C1</h3><p>Tap the words you already know. Everything else goes to your dictionary and comes back for review just before you forget it.</p><a class="btn" href="everyday-prep-evi-words.html?v=202612201231">Open vocabulary →</a></div>
       <div class="vstat"><div><b id="v-k">—</b><span>I know</span></div><div><b id="v-d">—</b><span>in my dictionary</span></div><div><b id="v-l">—</b><span>reviews done</span></div></div>
     </div>
   </section>
@@ -270,8 +261,8 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
 
 (function () {
   var C = window.EPCLOUD, $ = function (s) { return document.querySelector(s); };
-  var WEEKS = [{ n: 1, file: "everyday-prep-evi-week-01.html", app: "everyday-prep-evi-w1", title: "Gap years, English, supermarkets & more" }];
-  var LESSONS = []; /* e.g. { n: 1, file: "evi-lesson-01.html", title: "…" } */
+  var WEEKS = [{ n: 1, file: "everyday-prep-evi-week-01.html?v=202612201231", app: "everyday-prep-evi-w1", title: "Gap years, English, supermarkets & more" }];
+  var LESSONS = [{ n: 1, file: "evi-lesson.html?id=lesson-01&v=202612201231", title: "Variant 42 · Mixed topics" }];
   var COLORS = ["#1f4fe0", "#0f9d6b", "#e5482f", "#6b3fe0", "#d97706", "#d0367a"];
   var me = null, rows = {};
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -284,7 +275,7 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
       if (w) {
         var s = (rows[w.app] && rows[w.app].state) || local(w.app), d = weekDone(s); total += d === 24 ? 1 : 0;
         h += '<a class="wk open' + (d === 24 ? " done" : "") + '" style="--wc:' + col + '" href="' + w.file + '"><h4>Week ' + i + '</h4><small>' + (d ? d + " / 24 tasks" : esc(w.title)) + '</small><div class="bar"><i style="width:' + d / 24 * 100 + '%"></i></div></a>';
-      } else h += '<div class="wk soon" style="--wc:' + col + '"><span class="lk">🔒</span><h4>Week ' + i + '</h4><small>Coming soon</small></div>';
+      } else h += '<div class="wk soon" style="--wc:' + col + '"><span class="lk">🔒</span><h4>Week ' + i + '</h4><small>Access blocked</small></div>';
     }
     $("#weeks").innerHTML = h; $("#hw-sum").textContent = WEEKS.length + " of 24 weeks open" + (total ? " · " + total + " done" : "");
   }
@@ -300,13 +291,13 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
     var h = '<div class="grid">';
     for (var i = 1; i <= 24; i++) { var l = LESSONS.filter(function (x) { return x.n === i; })[0], col = COLORS[(i + 1) % 6];
       h += l ? '<a class="wk open" style="--wc:' + col + '" href="' + l.file + '"><h4>Test ' + i + '</h4><small>' + esc(l.title) + "</small></a>"
-        : '<div class="wk soon" style="--wc:' + col + '"><span class="lk">🔒</span><h4>Test ' + i + "</h4><small>Coming soon</small></div>"; }
+        : '<div class="wk soon" style="--wc:' + col + '"><span class="lk">🔒</span><h4>Test ' + i + "</h4><small>Access blocked</small></div>"; }
     box.innerHTML = h + "</div>";
   }
   function paintAcct() {
     if (C.user) { $("#acct").innerHTML = "Signed in as <b>" + esc((me && me.display_name) || C.user.name || "") + '</b> <button class="link" id="out">Sign out</button>'; $("#out").addEventListener("click", function () { C.logout(); me = null; rows = {}; all(); }); }
     else { $("#acct").innerHTML = '<button class="btn" id="in">Sign in</button>'; $("#in").addEventListener("click", openLogin); }
-    $("#tlink").innerHTML = me && me.role === "teacher" ? '<a href="evi-teacher.html">Teacher dashboard →</a>' : "";
+    $("#tlink").innerHTML = me && me.role === "teacher" ? '<a href="evi-teacher.html?v=202612201231">Teacher dashboard →</a>' : "";
   }
   function all() { paintAcct(); paintWeeks(); paintVocab(); paintLessons(); }
   function load() {
