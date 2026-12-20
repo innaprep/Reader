@@ -38,19 +38,10 @@ th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8e9b}
 
 <section id="v-login" class="login card ink" hidden>
   <h2>Вхід для вчителя</h2>
-  <label>Пошта<input id="l-mail" type="email" autocomplete="username"></label><br>
+  <label>Логін або пошта<input id="l-mail" autocomplete="username" autocapitalize="none" spellcheck="false"></label><br>
   <label>Пароль<input id="l-pw" type="password" autocomplete="current-password"></label><br>
   <button class="btn" id="l-go">Увійти</button>
   <p class="err" id="l-err"></p>
-  <p class="mut" style="font-size:13.5px">Ще немає облікового запису? <a href="#" id="l-new">Створити</a></p>
-  <div id="v-signup" hidden>
-    <hr style="border:none;border-top:2px dashed var(--line2);margin:16px 0">
-    <label>Ваше ім’я<input id="s-name"></label><br>
-    <label>Пошта<input id="s-mail" type="email" value="theinna.ua@gmail.com"></label><br>
-    <label>Пароль (щонайменше 6 символів)<input id="s-pw" type="password" autocomplete="new-password"></label><br>
-    <button class="btn" id="s-go">Створити обліковий запис</button>
-    <p class="err" id="s-err"></p>
-  </div>
 </section>
 
 <section id="v-main" hidden>
@@ -205,7 +196,11 @@ var WEEK_FILE = "everyday-prep-evi-week-01.html", WORDS_FILE = "everyday-prep-ev
     if (!C.user) { view("login"); return; }
     C.me().then(function (p) {
       if (!p || p.role !== "teacher") { view("login"); $("#l-err").textContent = "Цей обліковий запис не має доступу вчителя."; C.logout(); return; }
-      $("#who").innerHTML = esc(p.display_name || C.user.email) + ' · <a href="#" id="out">Вийти</a>';
+      $("#who").innerHTML = esc(p.display_name) + ' · логін: <b id="mylogin">' + esc(p.login) + '</b> · <a href="#" id="chlogin">змінити логін</a> · <a href="#" id="chpw">змінити пароль</a> · <a href="#" id="out">вийти</a>';
+      $("#chlogin").addEventListener("click", function (e) { e.preventDefault(); var l = prompt("Новий логін (латиницею, без пошти):", p.login); if (!l) return;
+        C.fn("manage-students", { action: "setlogin", login: l }).then(function (r) { p.login = r.login; $("#mylogin").textContent = r.login; alert("Готово. Тепер входьте з логіном «" + r.login + "»."); }).catch(function (er) { alert(C.errText(er)); }); });
+      $("#chpw").addEventListener("click", function (e) { e.preventDefault(); var np = prompt("Новий пароль (щонайменше 6 символів):"); if (!np) return;
+        C.fn("manage-students", { action: "password", password: np }).then(function () { alert("Пароль змінено."); }).catch(function (er) { alert(C.errText(er)); }); });
       $("#out").addEventListener("click", function (e) { e.preventDefault(); C.logout(); location.reload(); });
       view("main"); load();
     }).catch(function (e) { view("login"); $("#l-err").textContent = C.errText(e); });
@@ -215,13 +210,6 @@ var WEEK_FILE = "everyday-prep-evi-week-01.html", WORDS_FILE = "everyday-prep-ev
     C.login($("#l-mail").value, $("#l-pw").value).then(start).catch(function (e) { $("#l-err").textContent = C.errText(e); });
   });
   $("#l-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#l-go").click(); });
-  $("#l-new").addEventListener("click", function (e) { e.preventDefault(); $("#v-signup").hidden = false; });
-  $("#s-go").addEventListener("click", function () {
-    $("#s-err").textContent = "";
-    C.signup($("#s-mail").value.trim(), $("#s-pw").value, $("#s-name").value.trim()).then(function (j) {
-      if (j.access_token) start(); else { $("#s-err").className = "err ok"; $("#s-err").textContent = "Готово! Перевірте пошту, підтвердьте адресу, а потім увійдіть."; }
-    }).catch(function (e) { $("#s-err").className = "err"; $("#s-err").textContent = C.errText(e); });
-  });
 
   function fmtMin(s) { s = Math.round(s || 0); var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? h + " год " + m + " хв" : m + " хв"; }
   function ago(t) { if (!t) return "—"; var d = (Date.now() - new Date(t).getTime()) / 864e5; return d < 1 / 24 ? "щойно" : d < 1 ? "сьогодні" : d < 2 ? "учора" : Math.floor(d) + " дн. тому"; }
