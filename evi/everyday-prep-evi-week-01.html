@@ -1724,6 +1724,7 @@ var DAYS = 6;
       add("fxc", "", r.x, r.y, { "--x": Math.cos(a) * d + "px", "--y": Math.sin(a) * d + "px", "--c": COLS[i % COLS.length], "--r": (Math.random() * 720 - 360 | 0) + "deg", "--w": 6 + Math.random() * 6 + "px" }); }
     add("fxbig dd m-" + BIG[Math.random() * BIG.length | 0], "", r.x, r.y - 40, {});
   }
+  if (/^https?:/.test(location.protocol)) { var br = document.querySelector(".top .brand"); if (br) { br.style.cursor = "pointer"; br.title = "Home"; br.addEventListener("click", function () { location.href = "index.html"; }); } }
   window.EPFX = { stars: stars, sad: sad, confetti: confetti, word: word };
   var pick = function (a) { return a[Math.random() * a.length | 0]; };
   function judge(el, isOk, isBad, big) {
