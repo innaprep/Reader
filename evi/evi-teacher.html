@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyday Prep · Кабінет учителя</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--hue:#1f4fe0;--hue-d:#1238a8;--hue-m:#cdd9ff;--hue-s:#f6f8ff;--line2:#e6e6ee;--hd:18px 6px 16px 7px/7px 16px 6px 18px;--hd2:12px 4px 11px 5px/5px 11px 4px 12px;--head:Montserrat,Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:#1b1e2b;background:#fff}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:2px dashed var(--line2);padding-bottom:14px;margin-bottom:22px}
+.brand{font:800 22px/1.1 var(--head);color:var(--hue)}.brand span{display:block;font:600 11px/1.4 Inter;letter-spacing:.12em;color:#8a8e9b;text-transform:uppercase;margin-top:4px}
+h2{font:800 26px/1.2 var(--head);margin:0 0 12px}
+.btn{border:none;background:var(--hue);color:#fff;font:700 14px/1 var(--head);padding:11px 16px;border-radius:var(--hd);cursor:pointer;box-shadow:3px 4px 0 var(--hue-d)}
+.btn.ghost{background:#fff;color:#1b1e2b;border:2px solid var(--line2);box-shadow:none}
+.btn.sm{padding:7px 10px;font-size:12.5px;box-shadow:none}
+.btn.danger{background:#fff;color:#c23b2e;border:2px solid #f3c9c4;box-shadow:none}
+.card{border:2px solid var(--line2);border-radius:var(--hd);padding:20px;box-shadow:6px 7px 0 #f1f1f6;margin-bottom:22px;background:#fff}
+.card.ink{border-color:var(--hue);box-shadow:7px 8px 0 var(--hue-m)}
+label{display:block;font:600 13px/1.4 var(--head);color:#5b6070}
+input{display:block;width:100%;margin-top:6px;border:2px solid var(--line2);border-radius:var(--hd2);padding:10px 12px;font:16px Inter,sans-serif}
+input:focus{outline:none;border-color:var(--hue)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end}
+@media(max-width:760px){.row3{grid-template-columns:1fr}}
+.err{color:#c23b2e;min-height:1em;font-size:14px;margin:8px 0 0}.ok{color:#137a47}
+.login{max-width:420px;margin:60px auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #eee;vertical-align:top;font-size:14px}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8e9b}
+.name b{font:700 15px/1.3 var(--head)}.name small{display:block;color:#8a8e9b}
+.bar{height:6px;background:#ecebf2;border-radius:6px;margin-top:6px;width:120px}.bar i{display:block;height:100%;background:var(--hue);border-radius:6px}
+.mut{color:#8a8e9b}.bad{color:#c23b2e}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.cred{background:var(--hue-s);border-radius:var(--hd2);padding:12px 14px;margin-top:12px;white-space:pre-line}
+.tbl{overflow-x:auto}
+.empty{color:#8a8e9b;padding:20px 0}
+</style></head><body>
+<div class="wrap">
+<header><div class="brand">Everyday Prep · ЄВІ<span>Кабінет учителя</span></div><div id="who" class="mut"></div></header>
+
+<section id="v-login" class="login card ink" hidden>
+  <h2>Вхід для вчителя</h2>
+  <label>Пошта<input id="l-mail" type="email" autocomplete="username"></label><br>
+  <label>Пароль<input id="l-pw" type="password" autocomplete="current-password"></label><br>
+  <button class="btn" id="l-go">Увійти</button>
+  <p class="err" id="l-err"></p>
+  <p class="mut" style="font-size:13.5px">Ще немає облікового запису? <a href="#" id="l-new">Створити</a></p>
+  <div id="v-signup" hidden>
+    <hr style="border:none;border-top:2px dashed var(--line2);margin:16px 0">
+    <label>Ваше ім’я<input id="s-name"></label><br>
+    <label>Пошта<input id="s-mail" type="email" value="theinna.ua@gmail.com"></label><br>
+    <label>Пароль (щонайменше 6 символів)<input id="s-pw" type="password" autocomplete="new-password"></label><br>
+    <button class="btn" id="s-go">Створити обліковий запис</button>
+    <p class="err" id="s-err"></p>
+  </div>
+</section>
+
+<section id="v-main" hidden>
+  <div class="card ink">
+    <h2>Додати учня</h2>
+    <div class="row3">
+      <label>Ім’я та прізвище<input id="a-name" placeholder="Олена Коваль"></label>
+      <label>Логін (латиницею)<input id="a-login" placeholder="olena.koval" autocapitalize="none" spellcheck="false"></label>
+      <label>Пароль<input id="a-pw"></label>
+      <button class="btn" id="a-go">Додати</button>
+    </div>
+    <p class="err" id="a-err"></p>
+    <div class="cred" id="a-cred" hidden></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Учні</h2><button class="btn ghost sm" id="reload">↻ Оновити</button></div>
+    <div class="tbl"><table id="tbl"></table></div>
+  </div>
+</section>
+</div>
+<script>
+var WEEK_FILE = "everyday-prep-evi-week-01.html", WORDS_FILE = "everyday-prep-evi-words.html", WEEK_APP = "everyday-prep-evi-w1", WORDS_APP = "everyday-prep-evi-words";
+/* ===== Everyday Prep · cloud sync (Supabase) ===== */
+(function () {
+  var SB = "https://khcowzbimrkrscdxznvg.supabase.co", PK = "sb_publishable_wI8YnCiD_mS4kobrhBeDqg_MRBXD2sW", AK = "ep-auth", SK = "ep-skip", DOMAIN = "evi.prep";
+  function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  var sess = ls(AK), listeners = [];
+  function emit(s, t) { listeners.forEach(function (f) { f(s, t); }); }
+  function email(login) { login = String(login || "").trim().toLowerCase(); return login.indexOf("@") > -1 ? login : login + "@" + DOMAIN; }
+  function keep(d) { sess = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (d.expires_in || 3600) * 1000 - 60000, id: d.user && d.user.id, email: d.user && d.user.email, name: d.user && d.user.user_metadata && d.user.user_metadata.name }; ls(AK, sess); }
+  function authCall(grant, body) {
+    return fetch(SB + "/auth/v1/token?grant_type=" + grant, { method: "POST", headers: { apikey: PK, "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; keep(j); return sess; }); });
+  }
+  function token() {
+    if (!sess) return Promise.reject({ msg: "nosession" });
+    if (Date.now() < sess.exp) return Promise.resolve(sess.at);
+    return authCall("refresh_token", { refresh_token: sess.rt }).then(function () { return sess.at; })
+      .catch(function (e) { if (e && (e.error_code || e.code === 400 || e.error)) { sess = null; ls(AK, null); emit("signedout"); } throw e; });
+  }
+  function api(path, opt) {
+    opt = opt || {};
+    return token().then(function (t) {
+      var h = { apikey: PK, Authorization: "Bearer " + t, "Content-Type": "application/json" }; for (var k in opt.headers || {}) h[k] = opt.headers[k];
+      return fetch(SB + path, { method: opt.method || "GET", headers: h, body: opt.body, keepalive: !!opt.keepalive }).then(function (r) {
+        return r.text().then(function (x) { var j = x ? JSON.parse(x) : null; if (!r.ok) throw j || { status: r.status }; return j; });
+      });
+    });
+  }
+  var C = window.EPCLOUD = {
+    get user() { return sess; },
+    on: function (f) { listeners.push(f); },
+    login: function (login, pw) { return authCall("password", { email: email(login), password: pw }).then(function (s) { ls(SK, null); emit("signedin"); return s; }); },
+    signup: function (mail, pw, name) {
+      return fetch(SB + "/auth/v1/signup", { method: "POST", headers: { apikey: PK, "Content-Type": "application/json" }, body: JSON.stringify({ email: mail, password: pw, data: { name: name || "" } }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; if (j.access_token) { keep(j); emit("signedin"); } return j; }); });
+    },
+    logout: function () { var t = sess && sess.at; sess = null; ls(AK, null); if (t) fetch(SB + "/auth/v1/logout", { method: "POST", headers: { apikey: PK, Authorization: "Bearer " + t } }).catch(function () {}); emit("signedout"); },
+    skip: function () { ls(SK, 1); },
+    skipped: function () { return !!ls(SK); },
+    api: api,
+    me: function () { return api("/rest/v1/profiles?select=id,display_name,login,role&id=eq." + sess.id).then(function (r) { return r && r[0]; }); },
+    pull: function (app, uid) { return api("/rest/v1/progress?select=state,dict,updated_at&app=eq." + encodeURIComponent(app) + "&user_id=eq." + (uid || sess.id)).then(function (r) { return r && r[0] || null; }); },
+    push: function (app, state, dict, keepalive) {
+      return api("/rest/v1/progress?on_conflict=user_id,app", { method: "POST", keepalive: keepalive, headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify({ user_id: sess.id, app: app, state: state, dict: dict === undefined ? null : dict, updated_at: new Date().toISOString() }) });
+    },
+    fn: function (name, body) { return api("/functions/v1/" + name, { method: "POST", body: JSON.stringify(body) }); },
+    errText: function (e) {
+      var m = e && (e.error_description || e.msg || e.message || e.error) || "";
+      if (/invalid login|invalid_credentials|invalid grant/i.test(m + (e && e.error_code || ""))) return "Невірний логін або пароль.";
+      if (e instanceof TypeError || /fetch|network/i.test(m)) return "Немає зв’язку з сервером. Перевірте інтернет.";
+      return m || "Щось пішло не так. Спробуйте ще раз.";
+    }
+  };
+
+  /* ---------- app binding: login screen + background sync ---------- */
+  C.bind = function (o) { /* o: {app, label, get(): {state, dict}, apply(row), stamp(): number, mount: element for status} */
+    var timer = null, busy = false, again = false, status = "local", ready = false;
+    function setStatus(s) { status = s; var el = document.getElementById("cstat"); if (el) { el.className = "cstat " + s; el.textContent = { local: "Лише на цьому пристрої", sync: "Зберігаю…", ok: "Збережено в хмарі", off: "Офлайн — збережу пізніше", err: "Не вдалося зберегти" }[s] || ""; } paintAcct(); }
+    function push(keepalive) {
+      if (!sess) return; if (busy) { again = true; return; }
+      busy = true; setStatus("sync"); var d = o.get();
+      C.push(o.app, d.state, d.dict, keepalive).then(function () { busy = false; setStatus("ok"); if (again) { again = false; push(); } })
+        .catch(function (e) { busy = false; setStatus(navigator.onLine === false || e instanceof TypeError ? "off" : "err"); });
+    }
+    o.changed = function () { if (!sess || !ready) return; clearTimeout(timer); timer = setTimeout(push, 4000); };
+    window.addEventListener("online", function () { if (sess) push(); });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && sess && timer) { clearTimeout(timer); timer = null; push(true); } });
+    function firstSync() {
+      setStatus("sync"); if (o.name && sess) o.name(sess.name || (sess.email || "").split("@")[0]);
+      return C.pull(o.app).then(function (row) {
+        var local = o.stamp() || 0, remote = row && row.state && row.state._u || 0;
+        if (row && remote > local) { o.apply(row); return; }
+        ready = true; push();
+      }).catch(function (e) { setStatus(navigator.onLine === false || e instanceof TypeError ? "off" : "err"); });
+    }
+    /* login overlay */
+    var ov = document.createElement("div"); ov.className = "cloudlogin"; ov.hidden = true;
+    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб прогрес зберігався в хмарі й не губився.</p>' +
+      '<label>Логін<input id="cl-login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Пароль<input id="cl-pw" type="password" autocomplete="current-password"></label>' +
+      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><button class="cllink" id="cl-skip">Продовжити без входу</button>' +
+      '<p class="clnote">Без входу прогрес зберігається лише на цьому пристрої. Логін і пароль дає вчитель.</p></div>';
+    document.body.appendChild(ov);
+    function go() {
+      var l = ov.querySelector("#cl-login").value, p = ov.querySelector("#cl-pw").value, b = ov.querySelector("#cl-go"), er = ov.querySelector("#cl-err");
+      if (!l || !p) { er.textContent = "Введіть логін і пароль."; return; }
+      b.disabled = true; b.textContent = "Входжу…"; er.textContent = "";
+      C.login(l, p).then(function () { ov.hidden = true; ready = false; firstSync(); }).catch(function (e) { er.textContent = C.errText(e); }).then(function () { b.disabled = false; b.textContent = "Увійти"; });
+    }
+    ov.querySelector("#cl-go").addEventListener("click", go);
+    ov.querySelector("#cl-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
+    ov.querySelector("#cl-skip").addEventListener("click", function () { C.skip(); ov.hidden = true; setStatus("local"); });
+    C.showLogin = function () { ov.hidden = false; setTimeout(function () { ov.querySelector("#cl-login").focus(); }, 50); };
+    /* account block inside the progress menu */
+    function paintAcct() {
+      var a = document.getElementById("pacct"); if (!a) return;
+      a.innerHTML = sess ? '<div class="pacc-in">Ви увійшли як <b>' + (sess.name || (sess.email || "").split("@")[0]) + '</b><span id="cstat2" class="cstat ' + status + '"></span><button class="cllink" id="pout">Вийти</button></div>'
+        : '<div class="pacc-out">Прогрес зберігається лише на цьому пристрої. <button class="cllink" id="pin">Увійти</button></div>';
+      var s2 = document.getElementById("cstat2"); if (s2) s2.textContent = { local: "", sync: "Зберігаю…", ok: "✓ Збережено в хмарі", off: "Офлайн — збережу пізніше", err: "Не вдалося зберегти" }[status] || "";
+      var po = document.getElementById("pout"); if (po) po.addEventListener("click", function () { push(); setTimeout(function () { C.logout(); }, 300); });
+      var pi = document.getElementById("pin"); if (pi) pi.addEventListener("click", function () { var pm = document.getElementById("pmenu"); if (pm) pm.hidden = true; C.showLogin(); });
+    }
+    C.on(function (e) { if (e === "signedout") setStatus("local"); paintAcct(); });
+    C.paintAcct = paintAcct;
+    if (sess) firstSync(); else { setStatus("local"); if (!C.skipped()) C.showLogin(); }
+    paintAcct();
+    /* teacher viewing a student's report: #report=<uid> */
+    var m = location.hash.match(/report=([0-9a-f-]{36})/);
+    if (m && o.report) {
+      ov.hidden = true;
+      var show = function () { C.pull(o.app, m[1]).then(function (row) { var html = row ? o.report(row) : "<p style='font:16px system-ui;padding:30px'>Учень ще не відкривав цей файл.</p>"; document.open(); document.write(html); document.close(); })
+        .catch(function (e) { alert(C.errText(e)); }); };
+      if (sess) show(); else { C.showLogin(); C.on(function (e) { if (e === "signedin") show(); }); }
+    }
+  };
+})();
+
+(function () {
+  var C = window.EPCLOUD, $ = function (s) { return document.querySelector(s); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function view(v) { $("#v-login").hidden = v !== "login"; $("#v-main").hidden = v !== "main"; }
+  function pw() { var a = "abcdefghjkmnpqrstuvwxyz23456789", s = ""; for (var i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+  var TR = { а: "a", б: "b", в: "v", г: "h", ґ: "g", д: "d", е: "e", є: "ie", ж: "zh", з: "z", и: "y", і: "i", ї: "i", й: "i", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ь: "", ю: "iu", я: "ia", "’": "", "'": "", ы: "y", э: "e", ё: "e", ъ: "" };
+  function translit(s) { return s.toLowerCase().split("").map(function (c) { return TR[c] != null ? TR[c] : c; }).join("").replace(/\s+/g, ".").replace(/[^a-z0-9._-]/g, "").replace(/\.+/g, ".").replace(/^\.|\.$/g, ""); }
+  var loginTouched = false;
+  $("#a-name").addEventListener("input", function () { if (!loginTouched) $("#a-login").value = translit(this.value); });
+  $("#a-login").addEventListener("input", function () { loginTouched = true; });
+  $("#a-pw").value = pw();
+
+  function start() {
+    if (!C.user) { view("login"); return; }
+    C.me().then(function (p) {
+      if (!p || p.role !== "teacher") { view("login"); $("#l-err").textContent = "Цей обліковий запис не має доступу вчителя."; C.logout(); return; }
+      $("#who").innerHTML = esc(p.display_name || C.user.email) + ' · <a href="#" id="out">Вийти</a>';
+      $("#out").addEventListener("click", function (e) { e.preventDefault(); C.logout(); location.reload(); });
+      view("main"); load();
+    }).catch(function (e) { view("login"); $("#l-err").textContent = C.errText(e); });
+  }
+  $("#l-go").addEventListener("click", function () {
+    $("#l-err").textContent = "";
+    C.login($("#l-mail").value, $("#l-pw").value).then(start).catch(function (e) { $("#l-err").textContent = C.errText(e); });
+  });
+  $("#l-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#l-go").click(); });
+  $("#l-new").addEventListener("click", function (e) { e.preventDefault(); $("#v-signup").hidden = false; });
+  $("#s-go").addEventListener("click", function () {
+    $("#s-err").textContent = "";
+    C.signup($("#s-mail").value.trim(), $("#s-pw").value, $("#s-name").value.trim()).then(function (j) {
+      if (j.access_token) start(); else { $("#s-err").className = "err ok"; $("#s-err").textContent = "Готово! Перевірте пошту, підтвердьте адресу, а потім увійдіть."; }
+    }).catch(function (e) { $("#s-err").className = "err"; $("#s-err").textContent = C.errText(e); });
+  });
+
+  function fmtMin(s) { s = Math.round(s || 0); var h = Math.floor(s / 3600), m = Math.round(s % 3600 / 60); return h ? h + " год " + m + " хв" : m + " хв"; }
+  function ago(t) { if (!t) return "—"; var d = (Date.now() - new Date(t).getTime()) / 864e5; return d < 1 / 24 ? "щойно" : d < 1 ? "сьогодні" : d < 2 ? "учора" : Math.floor(d) + " дн. тому"; }
+  function weekStats(s) {
+    if (!s) return null; var done = 0, t = 0, err = 0, taps = 0;
+    for (var i = 1; i <= 6; i++) { var a = (s.steps || {})["d" + i] || []; for (var k = 0; k < 4; k++) if (a[k]) done++; t += (s.time || {})["d" + i] || 0; }
+    (s.log || []).forEach(function (x) { if (x.ok === false) err++; if (x.e === "tap") taps++; });
+    return { done: done, t: t, err: err, taps: taps };
+  }
+  function wordStats(s) {
+    if (!s) return null; var rev = (s.log || []).filter(function (x) { return x.e === "rev"; });
+    return { k: Object.keys(s.k || {}).length, d: Object.keys(s.d || {}).length, rev: rev.length, forgot: rev.filter(function (x) { return x.g === 0; }).length };
+  }
+  function load() {
+    $("#tbl").innerHTML = "<tr><td class=mut>Завантажую…</td></tr>";
+    Promise.all([C.api("/rest/v1/profiles?select=id,display_name,login,role,created_at&role=eq.student&order=display_name"),
+      C.api("/rest/v1/progress?select=user_id,app,state,updated_at")]).then(function (r) {
+      var P = r[0] || [], G = {}; (r[1] || []).forEach(function (x) { (G[x.user_id] = G[x.user_id] || {})[x.app] = x; });
+      if (!P.length) { $("#tbl").innerHTML = '<tr><td class="empty">Учнів ще немає. Додайте першого вище.</td></tr>'; return; }
+      $("#tbl").innerHTML = "<tr><th>Учень</th><th>Тиждень 1</th><th>Словник</th><th>Остання активність</th><th></th></tr>" + P.map(function (p) {
+        var g = G[p.id] || {}, w = g[WEEK_APP], v = g[WORDS_APP], ws = weekStats(w && w.state), vs = wordStats(v && v.state);
+        var last = [w && w.updated_at, v && v.updated_at].filter(Boolean).sort().pop();
+        return "<tr data-id='" + p.id + "'><td class=name><b>" + esc(p.display_name) + "</b><small>логін: " + esc(p.login) + "</small></td>" +
+          "<td>" + (ws ? "<b>" + ws.done + " / 24</b> завдань · " + fmtMin(ws.t) + '<div class=bar><i style="width:' + ws.done / 24 * 100 + '%"></i></div><small class=mut>помилок: ' + ws.err + " · перекладів: " + ws.taps + "</small>" : "<span class=mut>ще не відкривав(ла)</span>") + "</td>" +
+          "<td>" + (vs ? "знає <b>" + vs.k + "</b> · вчить <b>" + vs.d + "</b><br><small class=mut>повторень: " + vs.rev + (vs.forgot ? " · <span class=bad>forgot: " + vs.forgot + "</span>" : "") + "</small>" : "<span class=mut>ще не відкривав(ла)</span>") + "</td>" +
+          "<td>" + ago(last) + "</td><td><div class=acts>" +
+          (w ? '<a class="btn sm" target="_blank" href="' + WEEK_FILE + "#report=" + p.id + '">Звіт: тиждень</a>' : "") +
+          (v ? '<a class="btn sm" target="_blank" href="' + WORDS_FILE + "#report=" + p.id + '">Звіт: словник</a>' : "") +
+          '<button class="btn ghost sm" data-a="pw">Новий пароль</button><button class="btn danger sm" data-a="del">Видалити</button></div></td></tr>';
+      }).join("");
+    }).catch(function (e) { $("#tbl").innerHTML = "<tr><td class=bad>" + esc(C.errText(e)) + "</td></tr>"; });
+  }
+  $("#reload").addEventListener("click", load);
+  $("#tbl").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-a]"); if (!b) return; var tr = b.closest("tr"), id = tr.dataset.id, nm = tr.querySelector("b").textContent, lg = tr.querySelector("small").textContent.replace("логін: ", "");
+    if (b.dataset.a === "pw") { var np = prompt("Новий пароль для " + nm + ":", pw()); if (!np) return;
+      C.fn("manage-students", { action: "password", id: id, password: np }).then(function () { alert("Готово. Новий вхід для " + nm + ":\nлогін: " + lg + "\nпароль: " + np); }).catch(function (er) { alert(C.errText(er)); }); }
+    if (b.dataset.a === "del") { if (!confirm("Видалити учня " + nm + " разом з усім прогресом? Повернути буде неможливо.")) return;
+      C.fn("manage-students", { action: "delete", id: id }).then(load).catch(function (er) { alert(C.errText(er)); }); }
+  });
+  $("#a-go").addEventListener("click", function () {
+    var name = $("#a-name").value.trim(), login = $("#a-login").value.trim(), pass = $("#a-pw").value.trim(), btn = this;
+    $("#a-err").textContent = ""; if (!name || !login || !pass) { $("#a-err").textContent = "Заповніть ім’я, логін і пароль."; return; }
+    btn.disabled = true;
+    C.fn("manage-students", { action: "create", name: name, login: login, password: pass }).then(function (r) {
+      var url = location.href.replace(/[^\/]*$/, "");
+      $("#a-cred").hidden = false;
+      $("#a-cred").innerHTML = "<b>Готово! Надішліть учневі:</b>\n\nВітаю! Ваш вхід в Everyday Prep:\nлогін: <b>" + esc(r.login) + "</b>\nпароль: <b>" + esc(pass) + "</b>\n\nТиждень 1: " + esc(url + WEEK_FILE) + "\nСловник: " + esc(url + WORDS_FILE) +
+        '\n\n<button class="btn ghost sm" id="a-copy">Скопіювати</button>';
+      $("#a-copy").addEventListener("click", function () { var t = $("#a-cred").innerText.replace(/^Готово! Надішліть учневі:\s*/, "").replace(/Скопіювати$/, "").trim(); navigator.clipboard.writeText(t).then(function () { $("#a-copy").textContent = "Скопійовано ✓"; }); });
+      $("#a-name").value = ""; $("#a-login").value = ""; $("#a-pw").value = pw(); loginTouched = false; load();
+    }).catch(function (e) { $("#a-err").textContent = C.errText(e); }).then(function () { btn.disabled = false; });
+  });
+  start();
+})();
+</script></body></html>
