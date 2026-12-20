@@ -120,7 +120,7 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
   <section class="sec" id="vocabulary">
     <div class="sh"><div><h2>Vocabulary</h2><p>One dictionary for the whole course — from A1 to C1.</p></div></div>
     <div class="vocab">
-      <div><h3>ЄВІ vocabulary, A1–C1</h3><p>Tap the words you already know. Everything else goes to your dictionary and comes back for review just before you forget it.</p><a class="btn" href="everyday-prep-evi-words.html?v=202612201415">Open vocabulary →</a></div>
+      <div><h3>ЄВІ vocabulary, A1–C1</h3><p>Tap the words you already know. Everything else goes to your dictionary and comes back for review just before you forget it.</p><a class="btn" href="everyday-prep-evi-words.html?v=202612201428">Open vocabulary →</a></div>
       <div class="vstat"><div><b id="v-k">—</b><span>I know</span></div><div><b id="v-d">—</b><span>in my dictionary</span></div><div><b id="v-l">—</b><span>reviews done</span></div></div>
     </div>
   </section>
@@ -260,8 +260,8 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
 
 (function () {
   var C = window.EPCLOUD, $ = function (s) { return document.querySelector(s); };
-  var WEEKS = [{ n: 1, file: "everyday-prep-evi-week-01.html?v=202612201415", app: "everyday-prep-evi-w1", title: "Gap years, English, supermarkets & more" }];
-  var LESSONS = [{ n: 1, file: "evi-lesson.html?id=lesson-01&v=202612201415", title: "Variant 42 · Mixed topics" }];
+  var WEEKS = [{ n: 1, file: "everyday-prep-evi-week-01.html?v=202612201428", app: "everyday-prep-evi-w1", title: "Gap years, English, supermarkets & more" }];
+  var LESSONS = [{ n: 1, file: "evi-lesson.html?id=lesson-01&v=202612201428", title: "Practice Test 1" }];
   var GRANTED = {};
   var COLORS = ["#1f4fe0", "#0f9d6b", "#e5482f", "#6b3fe0", "#d97706", "#d0367a"];
   var me = null, rows = {};
@@ -296,7 +296,7 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
   function paintAcct() {
     if (C.user) { $("#acct").innerHTML = "Signed in as <b>" + esc((me && me.display_name) || C.user.name || "") + '</b> <button class="link" id="out">Sign out</button>'; $("#out").addEventListener("click", function () { C.logout(); me = null; rows = {}; load(); }); }
     else { $("#acct").innerHTML = '<button class="btn" id="in">Sign in</button>'; $("#in").addEventListener("click", openLogin); }
-    $("#tlink").innerHTML = me && me.role === "teacher" ? '<a href="evi-teacher.html?v=202612201415">Teacher dashboard →</a>' : "";
+    $("#tlink").innerHTML = me && me.role === "teacher" ? '<a href="evi-teacher.html?v=202612201428">Teacher dashboard →</a>' : "";
   }
   function all() { paintAcct(); paintWeeks(); paintVocab(); paintLessons(); }
   function load() {
