@@ -85,7 +85,7 @@ select.ok{border-color:var(--okb);background:#e3f7ee;color:var(--ok)}select.bad{
 <div class="bgdd"><i class="dd m-swirl" style="width:420px;height:230px;top:60px;right:-170px;transform:rotate(-12deg)"></i><i class="dd m-loop" style="width:220px;height:120px;top:50%;left:-80px"></i><i class="dd m-cloud" style="width:180px;height:100px;bottom:8%;right:2%"></i></div>
 <div class="wrap">
   <header class="top"><a class="brand" href="index.html">Everyday Prep<span>ЄВІ English · Lessons</span></a><div class="score" id="total" hidden></div></header>
-  <div id="gate" class="gate" hidden><h2>🔒 Access blocked</h2><p id="gmsg">This test opens only for the teacher.</p>
+  <div id="gate" class="gate" hidden><h2>🔒 Access blocked</h2><p id="gmsg">This lesson opens after we do it together in class.</p>
     <div id="gform"><label>Login<input id="lg" autocomplete="username" autocapitalize="none"></label><label>Password<input id="pw" type="password"></label><button class="btn" id="go">Sign in</button><p class="err" id="er"></p></div></div>
   <div id="app" hidden></div>
 </div>
@@ -167,10 +167,9 @@ select.ok{border-color:var(--okb);background:#e3f7ee;color:var(--ok)}select.bad{
     }
     /* login overlay */
     var ov = document.createElement("div"); ov.className = "cloudlogin"; ov.hidden = true;
-    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб прогрес зберігався в хмарі й не губився.</p>' +
+    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб почати. Прогрес зберігається автоматично.</p>' +
       '<label>Логін<input id="cl-login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Пароль<input id="cl-pw" type="password" autocomplete="current-password"></label>' +
-      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><button class="cllink" id="cl-skip">Продовжити без входу</button>' +
-      '<p class="clnote">Без входу прогрес зберігається лише на цьому пристрої. Логін і пароль дає вчитель.</p></div>';
+      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><p class="clnote">Логін і пароль дає вчитель.</p></div>';
     document.body.appendChild(ov);
     function go() {
       var l = ov.querySelector("#cl-login").value, p = ov.querySelector("#cl-pw").value, b = ov.querySelector("#cl-go"), er = ov.querySelector("#cl-err");
@@ -180,20 +179,19 @@ select.ok{border-color:var(--okb);background:#e3f7ee;color:var(--ok)}select.bad{
     }
     ov.querySelector("#cl-go").addEventListener("click", go);
     ov.querySelector("#cl-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
-    ov.querySelector("#cl-skip").addEventListener("click", function () { C.skip(); ov.hidden = true; setStatus("local"); });
     C.showLogin = function () { ov.hidden = false; setTimeout(function () { ov.querySelector("#cl-login").focus(); }, 50); };
     /* account block inside the progress menu */
     function paintAcct() {
       var a = document.getElementById("pacct"); if (!a) return;
       a.innerHTML = sess ? '<div class="pacc-in">Ви увійшли як <b>' + (sess.name || (sess.email || "").split("@")[0]) + '</b><span id="cstat2" class="cstat ' + status + '"></span><button class="cllink" id="pout">Вийти</button></div>'
-        : '<div class="pacc-out">Прогрес зберігається лише на цьому пристрої. <button class="cllink" id="pin">Увійти</button></div>';
+        : '<div class="pacc-out"><button class="cllink" id="pin">Увійти</button></div>';
       var s2 = document.getElementById("cstat2"); if (s2) s2.textContent = { local: "", sync: "Зберігаю…", ok: "✓ Збережено в хмарі", off: "Офлайн — збережу пізніше", err: "Не вдалося зберегти" }[status] || "";
       var po = document.getElementById("pout"); if (po) po.addEventListener("click", function () { push(); setTimeout(function () { C.logout(); }, 300); });
       var pi = document.getElementById("pin"); if (pi) pi.addEventListener("click", function () { var pm = document.getElementById("pmenu"); if (pm) pm.hidden = true; C.showLogin(); });
     }
-    C.on(function (e) { if (e === "signedout") setStatus("local"); paintAcct(); });
+    C.on(function (e) { if (e === "signedout") { setStatus("local"); C.showLogin(); } paintAcct(); });
     C.paintAcct = paintAcct;
-    if (sess) firstSync(); else { setStatus("local"); if (!C.skipped()) C.showLogin(); }
+    if (sess) firstSync(); else { setStatus("local"); C.showLogin(); }
     paintAcct();
     /* teacher viewing a student's report: #report=<uid> */
     var m = location.hash.match(/report=([0-9a-f-]{36})/);
@@ -212,10 +210,10 @@ select.ok{border-color:var(--okb);background:#e3f7ee;color:var(--ok)}select.bad{
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function gate(msg, form) { $("#app").hidden = true; $("#gate").hidden = false; $("#gmsg").textContent = msg; $("#gform").hidden = !form; }
   function start() {
-    if (!C.user) { gate("This test opens only for the teacher. Sign in to continue.", true); return; }
-    C.me().then(function (p) {
-      if (!p || p.role !== "teacher") { gate("This test opens only for the teacher.", false); return; }
-      return C.api("/rest/v1/lessons?select=data&id=eq." + ID).then(function (r) { if (!r || !r[0]) { gate("This test is not available yet.", false); return; } render(r[0].data); });
+    if (!C.user) { gate("Sign in to open this lesson.", true); return; }
+    C.api("/rest/v1/lessons?select=data&id=eq." + ID).then(function (r) {
+      if (!r || !r[0]) { gate("This lesson opens after we do it together in class.", false); return; }
+      render(r[0].data);
     }).catch(function (e) { gate(C.errText(e), true); });
   }
   $("#go").addEventListener("click", function () { $("#er").textContent = ""; C.login($("#lg").value, $("#pw").value).then(start).catch(function (e) { $("#er").textContent = C.errText(e); }); });

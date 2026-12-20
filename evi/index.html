@@ -92,11 +92,12 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
 .lockbox b{display:block;font:800 20px/1.2 var(--head);color:#1b1e2b;margin-bottom:6px}
 .foot{border-top:2px dashed var(--line2);padding-top:18px;color:#9aa0ad;font-size:13px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 /* login */
-.ov{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.ov{position:fixed;inset:0;z-index:50;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px}
 .box{background:#fff;border:2px solid var(--hue);border-radius:var(--hd);box-shadow:8px 9px 0 var(--hue-m);padding:26px 24px 20px;width:min(400px,100%);position:relative}
 .box h3{font:800 26px/1.1 var(--head);margin:0 0 14px}.box label{display:block;font:600 13px/1.4 var(--head);color:#5b6070;margin-bottom:12px}
 .box input{display:block;width:100%;margin-top:6px;border:2px solid var(--line2);border-radius:var(--hd2);padding:11px 12px;font:16px Inter,sans-serif}
 .box .x{position:absolute;right:12px;top:8px;border:none;background:none;font-size:26px;color:#9aa0ad;cursor:pointer}
+.wrap.locked{visibility:hidden}
 .err{color:#c23b2e;font-size:14px;min-height:1em;margin:8px 0 0}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.wk{min-height:96px;padding:12px}.wk h4{font-size:19px;margin-top:2px}.hero{grid-template-columns:1fr;padding-top:26px}.heroart{height:220px}.ha1{width:120px;height:150px}.ha2{width:110px;height:116px}.ha3{width:80px;height:80px}
   .jump{grid-template-columns:1fr}.vocab{grid-template-columns:1fr;padding:24px 20px}.nav{display:none}}
@@ -119,7 +120,7 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
   <section class="sec" id="vocabulary">
     <div class="sh"><div><h2>Vocabulary</h2><p>One dictionary for the whole course — from A1 to C1.</p></div></div>
     <div class="vocab">
-      <div><h3>ЄВІ vocabulary, A1–C1</h3><p>Tap the words you already know. Everything else goes to your dictionary and comes back for review just before you forget it.</p><a class="btn" href="everyday-prep-evi-words.html?v=202612201231">Open vocabulary →</a></div>
+      <div><h3>ЄВІ vocabulary, A1–C1</h3><p>Tap the words you already know. Everything else goes to your dictionary and comes back for review just before you forget it.</p><a class="btn" href="everyday-prep-evi-words.html?v=202612201415">Open vocabulary →</a></div>
       <div class="vstat"><div><b id="v-k">—</b><span>I know</span></div><div><b id="v-d">—</b><span>in my dictionary</span></div><div><b id="v-l">—</b><span>reviews done</span></div></div>
     </div>
   </section>
@@ -130,14 +131,14 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
   </section>
 
   <section class="sec" id="lessons">
-    <div class="sh"><div><h2>Lessons</h2><p>24 tests we do together in class.</p></div><span class="pill">For the teacher</span></div>
+    <div class="sh"><div><h2>Lessons</h2><p>Each lesson opens here after we do it together in class.</p></div></div>
     <div id="lessons-box"></div>
   </section>
 
   <div class="foot"><span>Everyday Prep · ЄВІ English</span><span id="tlink"></span></div>
 </div>
 
-<div class="ov" id="ov" hidden><div class="box"><button class="x" id="ovx">×</button><h3>Sign in</h3>
+<div class="ov" id="ov" hidden><div class="box"><button class="x" id="ovx">×</button><div style="font:800 13px/1 var(--head);color:var(--hue);margin-bottom:10px">Everyday Prep · ЄВІ English</div><h3>Sign in</h3>
   <label>Login<input id="lg" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
   <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
   <button class="btn" id="go">Sign in</button><p class="err" id="er"></p></div></div>
@@ -220,10 +221,9 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
     }
     /* login overlay */
     var ov = document.createElement("div"); ov.className = "cloudlogin"; ov.hidden = true;
-    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб прогрес зберігався в хмарі й не губився.</p>' +
+    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб почати. Прогрес зберігається автоматично.</p>' +
       '<label>Логін<input id="cl-login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Пароль<input id="cl-pw" type="password" autocomplete="current-password"></label>' +
-      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><button class="cllink" id="cl-skip">Продовжити без входу</button>' +
-      '<p class="clnote">Без входу прогрес зберігається лише на цьому пристрої. Логін і пароль дає вчитель.</p></div>';
+      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><p class="clnote">Логін і пароль дає вчитель.</p></div>';
     document.body.appendChild(ov);
     function go() {
       var l = ov.querySelector("#cl-login").value, p = ov.querySelector("#cl-pw").value, b = ov.querySelector("#cl-go"), er = ov.querySelector("#cl-err");
@@ -233,20 +233,19 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
     }
     ov.querySelector("#cl-go").addEventListener("click", go);
     ov.querySelector("#cl-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
-    ov.querySelector("#cl-skip").addEventListener("click", function () { C.skip(); ov.hidden = true; setStatus("local"); });
     C.showLogin = function () { ov.hidden = false; setTimeout(function () { ov.querySelector("#cl-login").focus(); }, 50); };
     /* account block inside the progress menu */
     function paintAcct() {
       var a = document.getElementById("pacct"); if (!a) return;
       a.innerHTML = sess ? '<div class="pacc-in">Ви увійшли як <b>' + (sess.name || (sess.email || "").split("@")[0]) + '</b><span id="cstat2" class="cstat ' + status + '"></span><button class="cllink" id="pout">Вийти</button></div>'
-        : '<div class="pacc-out">Прогрес зберігається лише на цьому пристрої. <button class="cllink" id="pin">Увійти</button></div>';
+        : '<div class="pacc-out"><button class="cllink" id="pin">Увійти</button></div>';
       var s2 = document.getElementById("cstat2"); if (s2) s2.textContent = { local: "", sync: "Зберігаю…", ok: "✓ Збережено в хмарі", off: "Офлайн — збережу пізніше", err: "Не вдалося зберегти" }[status] || "";
       var po = document.getElementById("pout"); if (po) po.addEventListener("click", function () { push(); setTimeout(function () { C.logout(); }, 300); });
       var pi = document.getElementById("pin"); if (pi) pi.addEventListener("click", function () { var pm = document.getElementById("pmenu"); if (pm) pm.hidden = true; C.showLogin(); });
     }
-    C.on(function (e) { if (e === "signedout") setStatus("local"); paintAcct(); });
+    C.on(function (e) { if (e === "signedout") { setStatus("local"); C.showLogin(); } paintAcct(); });
     C.paintAcct = paintAcct;
-    if (sess) firstSync(); else { setStatus("local"); if (!C.skipped()) C.showLogin(); }
+    if (sess) firstSync(); else { setStatus("local"); C.showLogin(); }
     paintAcct();
     /* teacher viewing a student's report: #report=<uid> */
     var m = location.hash.match(/report=([0-9a-f-]{36})/);
@@ -261,8 +260,9 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
 
 (function () {
   var C = window.EPCLOUD, $ = function (s) { return document.querySelector(s); };
-  var WEEKS = [{ n: 1, file: "everyday-prep-evi-week-01.html?v=202612201231", app: "everyday-prep-evi-w1", title: "Gap years, English, supermarkets & more" }];
-  var LESSONS = [{ n: 1, file: "evi-lesson.html?id=lesson-01&v=202612201231", title: "Variant 42 · Mixed topics" }];
+  var WEEKS = [{ n: 1, file: "everyday-prep-evi-week-01.html?v=202612201415", app: "everyday-prep-evi-w1", title: "Gap years, English, supermarkets & more" }];
+  var LESSONS = [{ n: 1, file: "evi-lesson.html?id=lesson-01&v=202612201415", title: "Variant 42 · Mixed topics" }];
+  var GRANTED = {};
   var COLORS = ["#1f4fe0", "#0f9d6b", "#e5482f", "#6b3fe0", "#d97706", "#d0367a"];
   var me = null, rows = {};
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -285,28 +285,28 @@ section.sec{margin:0 0 64px;scroll-margin-top:20px}
     $("#v-k").textContent = Object.keys(s.k || {}).length; $("#v-d").textContent = Object.keys(s.d || {}).length; $("#v-l").textContent = rev;
   }
   function paintLessons() {
-    var box = $("#lessons-box");
-    if (!me || me.role !== "teacher") { box.innerHTML = '<div class="lockbox"><b>🔒 Only for the teacher</b>These tests open during our lessons.' + (C.user ? "" : ' <button class="link" id="lsign">Sign in</button>') + "</div>";
-      var ls = $("#lsign"); if (ls) ls.addEventListener("click", openLogin); return; }
-    var h = '<div class="grid">';
-    for (var i = 1; i <= 24; i++) { var l = LESSONS.filter(function (x) { return x.n === i; })[0], col = COLORS[(i + 1) % 6];
-      h += l ? '<a class="wk open" style="--wc:' + col + '" href="' + l.file + '"><h4>Test ' + i + '</h4><small>' + esc(l.title) + "</small></a>"
-        : '<div class="wk soon" style="--wc:' + col + '"><span class="lk">🔒</span><h4>Test ' + i + "</h4><small>Access blocked</small></div>"; }
+    var box = $("#lessons-box"), teacher = me && me.role === "teacher", h = '<div class="grid">';
+    for (var n = 1; n <= 24; n++) {
+      var l = LESSONS.filter(function (x) { return x.n === n; })[0], col = COLORS[(n + 1) % 6], open = l && (teacher || GRANTED[n]);
+      h += open ? '<a class="wk open" style="--wc:' + col + '" href="' + l.file + '"><h4>Lesson ' + n + '</h4><small>' + esc(l.title) + "</small></a>"
+        : '<div class="wk soon" style="--wc:' + col + '"><span class="lk">🔒</span><h4>Lesson ' + n + "</h4><small>Access blocked</small></div>";
+    }
     box.innerHTML = h + "</div>";
   }
   function paintAcct() {
-    if (C.user) { $("#acct").innerHTML = "Signed in as <b>" + esc((me && me.display_name) || C.user.name || "") + '</b> <button class="link" id="out">Sign out</button>'; $("#out").addEventListener("click", function () { C.logout(); me = null; rows = {}; all(); }); }
+    if (C.user) { $("#acct").innerHTML = "Signed in as <b>" + esc((me && me.display_name) || C.user.name || "") + '</b> <button class="link" id="out">Sign out</button>'; $("#out").addEventListener("click", function () { C.logout(); me = null; rows = {}; load(); }); }
     else { $("#acct").innerHTML = '<button class="btn" id="in">Sign in</button>'; $("#in").addEventListener("click", openLogin); }
-    $("#tlink").innerHTML = me && me.role === "teacher" ? '<a href="evi-teacher.html?v=202612201231">Teacher dashboard →</a>' : "";
+    $("#tlink").innerHTML = me && me.role === "teacher" ? '<a href="evi-teacher.html?v=202612201415">Teacher dashboard →</a>' : "";
   }
   function all() { paintAcct(); paintWeeks(); paintVocab(); paintLessons(); }
   function load() {
-    if (!C.user) { all(); return; }
-    Promise.all([C.me(), C.api("/rest/v1/progress?select=app,state,updated_at&user_id=eq." + C.user.id)]).then(function (r) {
-      me = r[0]; (r[1] || []).forEach(function (x) { rows[x.app] = x; }); all();
+    $(".wrap").classList.toggle("locked", !C.user);
+    if (!C.user) { openLogin(true); return; }
+    Promise.all([C.me(), C.api("/rest/v1/progress?select=app,state,updated_at&user_id=eq." + C.user.id), C.api("/rest/v1/lesson_access?select=lesson_n&user_id=eq." + C.user.id)]).then(function (r) {
+      me = r[0]; (r[1] || []).forEach(function (x) { rows[x.app] = x; }); GRANTED = {}; (r[2] || []).forEach(function (x) { GRANTED[x.lesson_n] = 1; }); all();
     }).catch(function () { all(); });
   }
-  function openLogin() { $("#ov").hidden = false; $("#er").textContent = ""; setTimeout(function () { $("#lg").focus(); }, 50); }
+  function openLogin(must) { $("#ov").hidden = false; $("#ovx").hidden = !!must; $("#er").textContent = ""; setTimeout(function () { $("#lg").focus(); }, 50); }
   $("#ovx").addEventListener("click", function () { $("#ov").hidden = true; });
   function go() { $("#er").textContent = ""; C.login($("#lg").value, $("#pw").value).then(function () { $("#ov").hidden = true; load(); }).catch(function (e) { $("#er").textContent = C.errText(e); }); }
   $("#go").addEventListener("click", go); $("#pw").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });

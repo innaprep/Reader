@@ -797,7 +797,7 @@ main{padding-bottom:60px}
 .pmsg{font-size:13.5px;color:var(--hue-d);min-height:1em;margin:8px 0 0}
 @media(max-width:560px){.pbtn{position:absolute;right:16px;top:16px;margin:0}}
 /* cloud login */
-.cloudlogin{position:fixed;inset:0;z-index:95;background:rgba(255,255,255,.92);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.cloudlogin{position:fixed;inset:0;z-index:95;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px}
 .cloudlogin[hidden]{display:none}
 .clbox{background:#fff;border:2px solid var(--hue);border-radius:var(--hd);box-shadow:8px 9px 0 var(--hue-m);padding:28px 26px 22px;width:min(400px,100%)}
 .cllogo{font:800 13px/1 var(--head);color:var(--hue);letter-spacing:.04em;margin-bottom:12px}
@@ -812,6 +812,10 @@ main{padding-bottom:60px}
 .pacct{background:var(--hue-s);border-radius:var(--hd2);padding:10px 12px;margin:0 0 12px;font-size:14px;color:#1b1e2b}
 .pacc-in{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .cstat{font-size:12.5px;color:#5b6070}.cstat.ok{color:#137a47}.cstat.err,.cstat.off{color:#c23b2e}
+.stepdone{align-items:center;gap:12px;flex-wrap:wrap}
+.snote{font:600 13px/1.3 Inter,sans-serif;color:#8a8e9b}
+.step[data-s="1"] .snote,.step[data-s="3"] .snote{color:rgba(255,255,255,.85)}
+.sdone.notready{opacity:.45;box-shadow:none!important;cursor:not-allowed}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet"></head>
@@ -820,11 +824,11 @@ main{padding-bottom:60px}
 <div class="hright"><div class="timer"><button id="tbtn" aria-label="Timer">▶</button><div><div class="tval" id="tval">0:00</div><div class="tlab" id="tlab">Start the timer</div></div></div>
 <div class="wprog"><span id="wprogn"></span><div class="wbar"><i id="wbar"></i></div></div></div></header>
 <div class="toast" id="toast" hidden></div><div class="pmenu" id="pmenu" hidden><div class="pbox"><button class="x" id="pclose" aria-label="Закрити">×</button>
-<h3>Мій прогрес</h3><label class="plab">Ваше ім’я<input id="pname" placeholder="Ім’я та прізвище" autocomplete="name"></label>
-<div id="pacct" class="pacct"></div><button class="pb main" id="psend">Надіслати прогрес учителю</button>
-<p class="pnote">Створимо файл зі звітом: що зроблено, де були помилки, на які слова ви натискали. Його можна одразу надіслати в Telegram чи Viber. Цей самий файл — резервна копія вашого прогресу.</p>
-<button class="pb" id="prestore">Відновити прогрес із файлу</button><input type="file" id="pfile" accept=".html,text/html" hidden>
-<button class="pb danger" id="preset">Скинути прогрес</button><p class="pmsg" id="pmsg"></p></div></div><canvas id="fx"></canvas>
+<h3>Мій прогрес</h3><label class="plab" hidden>Ваше ім’я<input id="pname" placeholder="Ім’я та прізвище" autocomplete="name"></label>
+<div id="pacct" class="pacct"></div><button class="pb main" id="psend" hidden>Надіслати прогрес учителю</button>
+
+<button class="pb" id="prestore" hidden>Відновити прогрес із файлу</button><input type="file" id="pfile" accept=".html,text/html" hidden>
+<button class="pb danger" id="preset" hidden>Скинути прогрес</button><p class="pmsg" id="pmsg"></p></div></div><canvas id="fx"></canvas>
 <nav class="tabs"><button class="tab on" data-t="d1"><span class="tn">День 1</span><span class="tk" id="tk-d1"></span></button><button class="tab" data-t="d2"><span class="tn">День 2</span><span class="tk" id="tk-d2"></span></button><button class="tab" data-t="d3"><span class="tn">День 3</span><span class="tk" id="tk-d3"></span></button><button class="tab" data-t="d4"><span class="tn">День 4</span><span class="tk" id="tk-d4"></span></button><button class="tab" data-t="d5"><span class="tn">День 5</span><span class="tk" id="tk-d5"></span></button><button class="tab" data-t="d6"><span class="tn">День 6</span><span class="tk" id="tk-d6"></span></button><button class="tab" data-t="dict"><span class="tn">Мій словник</span><span class="tk" id="dictn"></span></button></nav>
 <main><section class="panel on" id="p-d1">
 <div class="dayhero"><div class="dhtext"><div class="daylab">Тиждень 1 · День 1</div>
@@ -1114,7 +1118,7 @@ var DAYS = 6;
   var dict = load(DKEY, []);
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
-  function save() { store(KEY, st); if (window.EPSYNC) window.EPSYNC.changed(); }
+  function save() { store(KEY, st); if (window.EPSYNC) window.EPSYNC.changed(); if (window.__epUpd) window.__epUpd(); }
   st.log = st.log || [];
   function log(e, o) { o = o || {}; o.e = e; o.t = st._u = Date.now(); st.log.push(o); if (st.log.length > 8000) st.log.splice(0, st.log.length - 8000); }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
@@ -1502,6 +1506,25 @@ var DAYS = 6;
   var CHEERS = ["Nice work!", "Great job! Keep going!", "One more done!", "You’re on a roll!", "Excellent! Next one is waiting.", "Well done!"];
   function toast(msg) { var t = $("#toast"); t.textContent = msg; t.hidden = false; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show");
     clearTimeout(toast._t); toast._t = setTimeout(function () { t.hidden = true; }, 2600); }
+  function stepReady(d, k) {
+    var n = +d.slice(1), G = GDATA[d], have = 0, tot = 0, i;
+    if (k === 0) { var Q = QDATA[n - 1] || [], A = (st.ans || {})[d] || {}; tot = Q.length; for (i = 0; i < tot; i++) if (A[i] && A[i].tries.indexOf(Q[i].a) > -1) have++; }
+    else if (k === 1 || k === 2) { var T = k === 1 ? "t2" : "t3", g = G[T]; tot = g.a.length; for (i = 0; i < tot; i++) { var tr = st.g[d + "-" + T + "-" + i]; if (tr && tr.indexOf(g.a[i]) > -1) have++; } }
+    else if (k === 3) { tot = G.t4.a.length; for (i = 0; i < tot; i++) if (st.g[d + "-t4-" + i] != null && +st.g[d + "-t4-" + i] === G.t4.a[i]) have++; }
+    else { tot = G.build.length; for (i = 0; i < tot; i++) if (st.g[d + "-b" + i]) have++; }
+    return [have, tot];
+  }
+  window.__epUpd = function () { $$(".panel").forEach(function (p) { var d = p.id.replace("p-", ""); if (GDATA[d]) paintDone(d); }); };
+  function paintDone(d) {
+    var a = st.steps[d] || [];
+    $$("#p-" + d + " .step").forEach(function (sec) {
+      var k = +sec.dataset.s, b = $(".sdone", sec), r = stepReady(d, k), ready = r[0] >= r[1], note = $(".snote", sec);
+      if (!note) { note = document.createElement("span"); note.className = "snote"; b.parentNode.insertBefore(note, b); }
+      if (a[k]) { note.textContent = ""; return; }
+      b.classList.toggle("notready", !ready);
+      note.textContent = ready ? "" : (k === 0 ? "Answer all the questions to finish: " : "Finish all the items: ") + r[0] + " / " + r[1];
+    });
+  }
   function paintDay(d) {
     var panel = $("#p-" + d); if (!panel) return;
     var a = st.steps[d] = st.steps[d] || [], first = -1;
@@ -1513,6 +1536,7 @@ var DAYS = 6;
       sec.classList.toggle("locked", !done && first > -1 && k > first);
       var b = $(".sdone", sec); b.textContent = done ? "✓ Completed" : "Done ✓"; b.disabled = done;
     });
+    paintDone(d);
     $$("#dp-" + d + " .pill").forEach(function (p) { var k = +p.dataset.s; p.classList.toggle("ok", !!a[k]); p.classList.toggle("cur", k === first); });
     var dd = $("#dd-" + d);
     if (dd) { dd.hidden = !dayDone(d); var n = +d.slice(1);
@@ -1534,7 +1558,9 @@ var DAYS = 6;
   $$(".step .sdone").forEach(function (b) {
     b.addEventListener("click", function () {
       var sec = b.closest(".step"), d = sec.closest(".panel").id.replace("p-", ""), k = +sec.dataset.s;
-      var a = st.steps[d] = st.steps[d] || []; if (a[k]) return; a[k] = true; log("step", { day: d, k: k }); save();
+      var a = st.steps[d] = st.steps[d] || []; if (a[k]) return;
+      var rr = stepReady(d, k); if (rr[0] < rr[1]) { toast((k === 0 ? "Answer all the questions first: " : "Finish all the items first: ") + rr[0] + " / " + rr[1]); return; }
+      a[k] = true; log("step", { day: d, k: k }); save();
       if (k >= NSTEP) { progress(); toast("Bonus done! You’re a star"); return; }
       var c = a.slice(0, NSTEP).filter(Boolean).length;
       progress();
@@ -1831,10 +1857,9 @@ var DAYS = 6;
     }
     /* login overlay */
     var ov = document.createElement("div"); ov.className = "cloudlogin"; ov.hidden = true;
-    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб прогрес зберігався в хмарі й не губився.</p>' +
+    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб почати. Прогрес зберігається автоматично.</p>' +
       '<label>Логін<input id="cl-login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Пароль<input id="cl-pw" type="password" autocomplete="current-password"></label>' +
-      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><button class="cllink" id="cl-skip">Продовжити без входу</button>' +
-      '<p class="clnote">Без входу прогрес зберігається лише на цьому пристрої. Логін і пароль дає вчитель.</p></div>';
+      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><p class="clnote">Логін і пароль дає вчитель.</p></div>';
     document.body.appendChild(ov);
     function go() {
       var l = ov.querySelector("#cl-login").value, p = ov.querySelector("#cl-pw").value, b = ov.querySelector("#cl-go"), er = ov.querySelector("#cl-err");
@@ -1844,20 +1869,19 @@ var DAYS = 6;
     }
     ov.querySelector("#cl-go").addEventListener("click", go);
     ov.querySelector("#cl-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
-    ov.querySelector("#cl-skip").addEventListener("click", function () { C.skip(); ov.hidden = true; setStatus("local"); });
     C.showLogin = function () { ov.hidden = false; setTimeout(function () { ov.querySelector("#cl-login").focus(); }, 50); };
     /* account block inside the progress menu */
     function paintAcct() {
       var a = document.getElementById("pacct"); if (!a) return;
       a.innerHTML = sess ? '<div class="pacc-in">Ви увійшли як <b>' + (sess.name || (sess.email || "").split("@")[0]) + '</b><span id="cstat2" class="cstat ' + status + '"></span><button class="cllink" id="pout">Вийти</button></div>'
-        : '<div class="pacc-out">Прогрес зберігається лише на цьому пристрої. <button class="cllink" id="pin">Увійти</button></div>';
+        : '<div class="pacc-out"><button class="cllink" id="pin">Увійти</button></div>';
       var s2 = document.getElementById("cstat2"); if (s2) s2.textContent = { local: "", sync: "Зберігаю…", ok: "✓ Збережено в хмарі", off: "Офлайн — збережу пізніше", err: "Не вдалося зберегти" }[status] || "";
       var po = document.getElementById("pout"); if (po) po.addEventListener("click", function () { push(); setTimeout(function () { C.logout(); }, 300); });
       var pi = document.getElementById("pin"); if (pi) pi.addEventListener("click", function () { var pm = document.getElementById("pmenu"); if (pm) pm.hidden = true; C.showLogin(); });
     }
-    C.on(function (e) { if (e === "signedout") setStatus("local"); paintAcct(); });
+    C.on(function (e) { if (e === "signedout") { setStatus("local"); C.showLogin(); } paintAcct(); });
     C.paintAcct = paintAcct;
-    if (sess) firstSync(); else { setStatus("local"); if (!C.skipped()) C.showLogin(); }
+    if (sess) firstSync(); else { setStatus("local"); C.showLogin(); }
     paintAcct();
     /* teacher viewing a student's report: #report=<uid> */
     var m = location.hash.match(/report=([0-9a-f-]{36})/);

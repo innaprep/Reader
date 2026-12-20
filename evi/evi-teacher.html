@@ -32,6 +32,9 @@ th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a8e9b}
 .cred{background:var(--hue-s);border-radius:var(--hd2);padding:12px 14px;margin-top:12px;white-space:pre-line}
 .tbl{overflow-x:auto}
 .empty{color:#8a8e9b;padding:20px 0}
+.lrow td{border-bottom:2px solid #eee;padding-top:0}
+.lc{width:30px;height:28px;margin:2px;border:2px solid var(--line2);background:#fff;border-radius:var(--hd2);font:700 12px Inter;color:#8a8e9b;cursor:pointer}
+.lc.on{background:var(--hue);border-color:var(--hue);color:#fff}
 </style></head><body>
 <div class="wrap">
 <header><div class="brand">Everyday Prep · ЄВІ<span>Кабінет учителя</span></div><div id="who" class="mut"></div></header>
@@ -141,10 +144,9 @@ var WEEK_FILE = "everyday-prep-evi-week-01.html", WORDS_FILE = "everyday-prep-ev
     }
     /* login overlay */
     var ov = document.createElement("div"); ov.className = "cloudlogin"; ov.hidden = true;
-    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб прогрес зберігався в хмарі й не губився.</p>' +
+    ov.innerHTML = '<div class="clbox"><div class="cllogo">' + (o.label || "Everyday Prep") + '</div><h3>Вхід</h3><p class="clsub">Увійдіть, щоб почати. Прогрес зберігається автоматично.</p>' +
       '<label>Логін<input id="cl-login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Пароль<input id="cl-pw" type="password" autocomplete="current-password"></label>' +
-      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><button class="cllink" id="cl-skip">Продовжити без входу</button>' +
-      '<p class="clnote">Без входу прогрес зберігається лише на цьому пристрої. Логін і пароль дає вчитель.</p></div>';
+      '<button class="pb main" id="cl-go">Увійти</button><p class="clerr" id="cl-err"></p><p class="clnote">Логін і пароль дає вчитель.</p></div>';
     document.body.appendChild(ov);
     function go() {
       var l = ov.querySelector("#cl-login").value, p = ov.querySelector("#cl-pw").value, b = ov.querySelector("#cl-go"), er = ov.querySelector("#cl-err");
@@ -154,20 +156,19 @@ var WEEK_FILE = "everyday-prep-evi-week-01.html", WORDS_FILE = "everyday-prep-ev
     }
     ov.querySelector("#cl-go").addEventListener("click", go);
     ov.querySelector("#cl-pw").addEventListener("keydown", function (e) { if (e.key === "Enter") go(); });
-    ov.querySelector("#cl-skip").addEventListener("click", function () { C.skip(); ov.hidden = true; setStatus("local"); });
     C.showLogin = function () { ov.hidden = false; setTimeout(function () { ov.querySelector("#cl-login").focus(); }, 50); };
     /* account block inside the progress menu */
     function paintAcct() {
       var a = document.getElementById("pacct"); if (!a) return;
       a.innerHTML = sess ? '<div class="pacc-in">Ви увійшли як <b>' + (sess.name || (sess.email || "").split("@")[0]) + '</b><span id="cstat2" class="cstat ' + status + '"></span><button class="cllink" id="pout">Вийти</button></div>'
-        : '<div class="pacc-out">Прогрес зберігається лише на цьому пристрої. <button class="cllink" id="pin">Увійти</button></div>';
+        : '<div class="pacc-out"><button class="cllink" id="pin">Увійти</button></div>';
       var s2 = document.getElementById("cstat2"); if (s2) s2.textContent = { local: "", sync: "Зберігаю…", ok: "✓ Збережено в хмарі", off: "Офлайн — збережу пізніше", err: "Не вдалося зберегти" }[status] || "";
       var po = document.getElementById("pout"); if (po) po.addEventListener("click", function () { push(); setTimeout(function () { C.logout(); }, 300); });
       var pi = document.getElementById("pin"); if (pi) pi.addEventListener("click", function () { var pm = document.getElementById("pmenu"); if (pm) pm.hidden = true; C.showLogin(); });
     }
-    C.on(function (e) { if (e === "signedout") setStatus("local"); paintAcct(); });
+    C.on(function (e) { if (e === "signedout") { setStatus("local"); C.showLogin(); } paintAcct(); });
     C.paintAcct = paintAcct;
-    if (sess) firstSync(); else { setStatus("local"); if (!C.skipped()) C.showLogin(); }
+    if (sess) firstSync(); else { setStatus("local"); C.showLogin(); }
     paintAcct();
     /* teacher viewing a student's report: #report=<uid> */
     var m = location.hash.match(/report=([0-9a-f-]{36})/);
@@ -226,10 +227,11 @@ var WEEK_FILE = "everyday-prep-evi-week-01.html", WORDS_FILE = "everyday-prep-ev
   function load() {
     $("#tbl").innerHTML = "<tr><td class=mut>Завантажую…</td></tr>";
     Promise.all([C.api("/rest/v1/profiles?select=id,display_name,login,role,created_at&role=eq.student&order=display_name"),
-      C.api("/rest/v1/progress?select=user_id,app,state,updated_at")]).then(function (r) {
-      var P = r[0] || [], G = {}; (r[1] || []).forEach(function (x) { (G[x.user_id] = G[x.user_id] || {})[x.app] = x; });
+      C.api("/rest/v1/progress?select=user_id,app,state,updated_at"), C.api("/rest/v1/lesson_access?select=user_id,lesson_n")]).then(function (r) {
+      var P = r[0] || [], G = {}, LA = {}; (r[2] || []).forEach(function (x) { (LA[x.user_id] = LA[x.user_id] || {})[x.lesson_n] = 1; }); (r[1] || []).forEach(function (x) { (G[x.user_id] = G[x.user_id] || {})[x.app] = x; });
       if (!P.length) { $("#tbl").innerHTML = '<tr><td class="empty">Учнів ще немає. Додайте першого вище.</td></tr>'; return; }
       $("#tbl").innerHTML = "<tr><th>Учень</th><th>Тиждень 1</th><th>Словник</th><th>Остання активність</th><th></th></tr>" + P.map(function (p) {
+        var la = LA[p.id] || {}, chips = ""; for (var n = 1; n <= 24; n++) chips += '<button class="lc' + (la[n] ? " on" : "") + '" data-l="' + n + '" title="Урок ' + n + '">' + n + "</button>";
         var g = G[p.id] || {}, w = g[WEEK_APP], v = g[WORDS_APP], ws = weekStats(w && w.state), vs = wordStats(v && v.state);
         var last = [w && w.updated_at, v && v.updated_at].filter(Boolean).sort().pop();
         return "<tr data-id='" + p.id + "'><td class=name><b>" + esc(p.display_name) + "</b><small>логін: " + esc(p.login) + "</small></td>" +
@@ -238,12 +240,16 @@ var WEEK_FILE = "everyday-prep-evi-week-01.html", WORDS_FILE = "everyday-prep-ev
           "<td>" + ago(last) + "</td><td><div class=acts>" +
           (w ? '<a class="btn sm" target="_blank" href="' + WEEK_FILE + "#report=" + p.id + '">Звіт: тиждень</a>' : "") +
           (v ? '<a class="btn sm" target="_blank" href="' + WORDS_FILE + "#report=" + p.id + '">Звіт: словник</a>' : "") +
-          '<button class="btn ghost sm" data-a="pw">Новий пароль</button><button class="btn danger sm" data-a="del">Видалити</button></div></td></tr>';
+          '<button class="btn ghost sm" data-a="pw">Новий пароль</button><button class="btn danger sm" data-a="del">Видалити</button></div></td></tr>' +
+          "<tr class=lrow data-id='" + p.id + "'><td colspan=5><span class=mut style='font-size:12.5px;margin-right:8px'>Пройдені уроки (відкриті учневі):</span><span class=lcs>" + chips + "</span></td></tr>";
       }).join("");
     }).catch(function (e) { $("#tbl").innerHTML = "<tr><td class=bad>" + esc(C.errText(e)) + "</td></tr>"; });
   }
   $("#reload").addEventListener("click", load);
   $("#tbl").addEventListener("click", function (e) {
+    var lc = e.target.closest(".lc"); if (lc) { var uid = lc.closest("tr").dataset.id, n = +lc.dataset.l, on = lc.classList.contains("on"); lc.disabled = true;
+      (on ? C.api("/rest/v1/lesson_access?user_id=eq." + uid + "&lesson_n=eq." + n, { method: "DELETE" }) : C.api("/rest/v1/lesson_access", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ user_id: uid, lesson_n: n }) }))
+        .then(function () { lc.classList.toggle("on", !on); }).catch(function (er) { alert(C.errText(er)); }).then(function () { lc.disabled = false; }); return; }
     var b = e.target.closest("button[data-a]"); if (!b) return; var tr = b.closest("tr"), id = tr.dataset.id, nm = tr.querySelector("b").textContent, lg = tr.querySelector("small").textContent.replace("логін: ", "");
     if (b.dataset.a === "pw") { var np = prompt("Новий пароль для " + nm + ":", pw()); if (!np) return;
       C.fn("manage-students", { action: "password", id: id, password: np }).then(function () { alert("Готово. Новий вхід для " + nm + ":\nлогін: " + lg + "\nпароль: " + np); }).catch(function (er) { alert(C.errText(er)); }); }
