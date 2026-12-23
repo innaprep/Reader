@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyday Reading &mdash; A1 · Interview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c2331; --muted:#6f7887; --line:#e3e7ee; --bg:#ffffff;
+  --navy:#2c3e70; --navy-d:#1d2b52; --navy-l:#eef2fa;
+  --yellow:#ffe23d; --ok:#2f8f4e; --ok-l:#eef8f1; --no:#c0392b; --no-l:#fdf0ee;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:940px;margin:0 auto;padding:0 20px 220px}
+header{padding:24px 0 6px}
+.brand{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.brand .mark{font-family:"Source Serif 4",Georgia,serif;font-size:15px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--navy)}
+.brand .of{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  border:1px solid var(--line);border-radius:20px;padding:3px 11px}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:14px 0 22px;flex-wrap:wrap}
+.tab{font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:none;border:0;
+  border-bottom:3px solid transparent;padding:10px 14px;color:var(--muted);margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--navy);border-bottom-color:var(--navy)}
+.panel{display:none}
+.panel.on{display:block}
+h1.tt{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:38px;
+  margin:0 0 4px;letter-spacing:-.01em;color:var(--navy)}
+.hint{color:var(--muted);font-size:15px;margin:0 0 18px}
+
+/* ---------- audio bar ---------- */
+.audiobar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);
+  backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;
+  padding:9px 13px;margin:0 0 22px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.audiobar button{border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.audiobar button:hover{border-color:var(--navy);color:var(--navy)}
+.audiobar .play{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700;min-width:44px}
+.audiobar .play:hover{background:var(--navy-d);color:#fff}
+.audiobar input[type=range]{flex:1;min-width:150px;accent-color:var(--navy)}
+.tm{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);min-width:86px;text-align:center}
+
+/* ---------- story and tap-to-translate ---------- */
+.story{font-family:"Source Serif 4",Georgia,serif;font-size:20px;line-height:1.85;max-width:700px}
+.story p{margin:0 0 16px}
+.s{border-radius:4px;padding:1px 0}
+.s.on{background:#f2f6fd;box-shadow:0 0 0 3px #f2f6fd}
+.w{cursor:pointer;border-radius:3px;padding:0 1px}
+.w:hover{background:var(--yellow)}
+.w.on{background:var(--yellow)}
+.letter{margin:0 0 16px;padding:12px 18px;border-left:3px solid var(--navy);
+  background:var(--navy-l);border-radius:0 10px 10px 0;font-style:italic}
+.letter p{margin:0}
+.letter .sig{display:block;text-align:right;margin-top:6px}
+
+.trbar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(760px,calc(100% - 28px));
+  background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.15);
+  padding:15px 44px 15px 17px;z-index:80;display:none}
+.trbar.show{display:block}
+.trbar .x{position:absolute;top:8px;right:11px;border:0;background:none;font-size:22px;
+  line-height:1;color:var(--muted);cursor:pointer}
+.trbar .wordline{margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.trbar .wordline.hide{display:none}
+.trbar .en{font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600}
+.trbar .en.small{font-size:17px;font-weight:400;color:var(--muted)}
+.trbar .ru{font-size:17px;margin-top:2px}
+.trbar .lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  display:block;margin-bottom:2px}
+
+/* ---------- pre-reading ---------- */
+.prephoto{margin:0 0 18px;display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.prephoto img{max-width:100%;width:auto;height:auto;max-height:440px;display:block;
+  border-radius:14px;border:1px solid var(--line)}
+.cap{font-size:13px;color:var(--muted);margin-top:-10px;margin-bottom:14px;font-weight:600}
+.preq{margin:0 0 16px}
+.preq h3{margin:0 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);font-weight:700}
+.preq ol{margin:0;padding-left:22px}
+.preq li{font-family:"Source Serif 4",Georgia,serif;font-size:18px;margin-bottom:6px}
+
+/* ---------- task shell ---------- */
+.task{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:26px}
+.task h2{margin:0 0 4px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:700;color:var(--navy)}
+.task .sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.qn{width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;flex:none;
+  display:grid;place-items:center;font-size:13px;font-weight:700}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.btn{font:inherit;font-size:16px;cursor:pointer;border-radius:9px;padding:8px 18px;
+  border:1.5px solid var(--navy);background:var(--navy);color:#fff;font-weight:600}
+.btn:hover{background:var(--navy-d);border-color:var(--navy-d)}
+.btn.ghost{background:#fff;color:var(--navy)}
+.btn.ghost:hover{background:var(--navy-l)}
+.score{font-size:15px;color:var(--muted)}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- word bank (vocab, match, phrases) ---------- */
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:var(--navy-l);border:1px solid #d8e2f4;
+  border-radius:12px;padding:12px;margin-bottom:16px}
+.bank:empty{display:none}
+.chip{font:inherit;font-size:16px;cursor:pointer;background:#fff;border:1px solid #cfdcea;
+  border-radius:8px;padding:6px 13px;color:var(--navy)}
+.chip:hover:not(.used){border-color:var(--navy)}
+.chip.used{opacity:.28;cursor:default}
+
+/* ---------- vocab: gap in a sentence ---------- */
+.drow{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.drow:last-child{border-bottom:0}
+.dbody{flex:1}
+.da{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:2}
+.gap{min-width:140px;border:0;border-bottom:2px solid var(--muted);background:transparent;
+  font:inherit;font-size:17px;text-align:center;padding:1px 8px;cursor:pointer;color:var(--ink)}
+.gap.sel{border-bottom-color:var(--navy);background:var(--navy-l)}
+.gap.ok{border-bottom-color:var(--ok);color:var(--ok);font-weight:600}
+.gap.no{border-bottom-color:var(--no);color:var(--no);font-weight:600}
+.gap.lock{border-bottom-color:var(--ok);color:var(--ok);font-weight:600;cursor:default}
+
+/* ---------- match: line to an ending ---------- */
+.mrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mrow:last-child{border-bottom:0}
+.mrow .cen{font-family:"Source Serif 4",Georgia,serif;font-size:19px;min-width:220px;flex:1}
+.slot{min-width:200px;flex:1;border:0;border-bottom:2px solid var(--muted);background:transparent;
+  font:inherit;font-size:17px;text-align:left;padding:3px 6px;cursor:pointer;color:var(--ink)}
+.slot.sel{border-bottom-color:var(--navy);background:var(--navy-l)}
+.slot.ok{border-bottom-color:var(--ok);color:var(--ok);font-weight:600}
+.slot.no{border-bottom-color:var(--no);color:var(--no);font-weight:600}
+.slot.lock{border-bottom-color:var(--ok);color:var(--ok);font-weight:600;cursor:default}
+
+/* ---------- ab: multiple choice ---------- */
+.abrow{padding:13px 0;border-bottom:1px solid var(--line)}
+.abrow:last-of-type{border-bottom:0}
+.abtop{display:flex;gap:11px;align-items:flex-start}
+.abopts{display:flex;flex-direction:column;gap:8px;flex:1}
+.abstem{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.9;margin-bottom:8px}
+.abopt{display:flex;align-items:flex-start;gap:11px;cursor:pointer;border:1.5px solid var(--line);
+  border-radius:12px;padding:10px 14px;background:#fff;font:inherit;font-size:17px;text-align:left;
+  transition:.15s;color:var(--ink);width:100%}
+.abopt:hover{border-color:var(--navy)}
+.abopt.sel{border-color:var(--navy);background:var(--navy-l);font-weight:600}
+.abopt.ok{border-color:var(--ok);background:var(--ok-l)}
+.abopt.no{border-color:var(--no);background:var(--no-l)}
+.abopt .ltr{font-weight:700;color:var(--muted);flex:none;
+  font-family:"Source Serif 4",Georgia,serif;font-style:italic}
+.abopt.sel .ltr,.abopt.ok .ltr{color:inherit}
+.abopt.lockab{cursor:default}
+.abopt.abbig{align-items:flex-start;line-height:1.6;font-family:"Source Serif 4",Georgia,serif;
+  font-size:18px;padding:14px 16px}
+.abopt.abbig .ltr{font-family:"Source Sans 3",system-ui,sans-serif;font-style:normal}
+
+/* ---------- letters: one or more letters per item ---------- */
+.lrkey{display:flex;flex-wrap:wrap;gap:6px 22px;background:var(--navy-l);border:1px solid #d8e2f4;
+  border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:16px}
+.lrkey b{font-family:"Source Serif 4",Georgia,serif;font-style:italic;color:var(--navy)}
+.lrrow{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.lrrow:last-of-type{border-bottom:0}
+.lrbody{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.lrstem{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6;flex:1 1 220px}
+.lropts{display:flex;gap:8px;flex:none}
+.lropt{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+  font:inherit;font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:700;
+  font-size:19px;color:var(--muted);cursor:pointer;transition:.15s}
+.lropt:hover{border-color:var(--navy)}
+.lropt.sel{border-color:var(--navy);background:var(--navy-l);color:var(--navy)}
+.lropt.ok{border-color:var(--ok);background:var(--ok-l);color:var(--ok)}
+.lropt.no{border-color:var(--no);background:var(--no-l);color:var(--no)}
+.lropt.locklr{cursor:default}
+.lrrow.lrno .qn{background:var(--no)}
+.lrrow.lrstack .lrbody{flex-direction:column;align-items:stretch}
+.lrrow.lrstack .lrstem{flex:none}
+.lropts.lrwide{flex-direction:column;flex:1}
+.lropt.wide{width:100%;height:auto;display:flex;gap:11px;align-items:flex-start;text-align:left;
+  padding:10px 14px;font-family:"Source Sans 3",system-ui,sans-serif;font-style:normal;font-weight:400;
+  font-size:17px;color:var(--ink)}
+.lropt.wide .ltr{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:700;color:var(--muted)}
+.lropt.wide.sel{font-weight:600}
+.abfig{display:block;max-width:100%;max-height:230px;width:auto;height:auto;margin:0 0 6px;border-radius:8px}
+.abopts:has(.abpic){flex-direction:row;flex-wrap:wrap}
+.abopts:has(.abpic) .abstem,.abopts:has(.abpic) .abfig{flex-basis:100%}
+.abopt.abpic{width:auto;min-width:64px;justify-content:center}
+/* ---------- wordcols: pronunciation ---------- */
+.wcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px 18px}
+.wccol{display:flex;flex-direction:column;gap:6px}
+.wchead{font-family:"Source Serif 4",Georgia,serif;font-size:20px;font-weight:600;color:var(--navy);
+  text-decoration:underline;text-underline-offset:4px;padding:2px 4px 6px}
+.wcword{font:inherit;font-family:"Source Serif 4",Georgia,serif;font-size:18px;text-align:left;cursor:pointer;
+  border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;color:var(--ink)}
+.wcword:hover{border-color:var(--navy)}
+.wcword.on{border-color:var(--ok);background:var(--ok-l)}
+.wcword.on::after{content:" \2713";color:var(--ok);font-weight:700}
+
+/* ---------- ww: find the wrong word ---------- */
+.wrow{padding:14px 0;border-bottom:1px solid var(--line)}
+.wrow:last-of-type{border-bottom:0}
+.wtop{display:flex;gap:11px;align-items:flex-start}
+.wsent{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.9;flex:1}
+.wtok{cursor:pointer;border-radius:4px;padding:0 2px}
+.wtok:hover{background:var(--navy-l)}
+.wtok.struck{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted);
+  background:var(--navy-l)}
+.wtok.ok{color:var(--ok);background:var(--ok-l)}
+.wtok.no{color:var(--no);background:var(--no-l)}
+.wtok.lockw{cursor:default;text-decoration:line-through;text-decoration-thickness:2px;
+  color:var(--ok);background:var(--ok-l)}
+.wfix{display:flex;gap:9px;align-items:center;margin:9px 0 0 37px;flex-wrap:wrap}
+.wfix .arrow{color:var(--muted);font-size:18px}
+.wfix input{border:0;border-bottom:2px solid var(--line);background:transparent;font:inherit;
+  font-size:17px;width:180px;padding:3px 6px;color:var(--ink)}
+.wfix input:focus{outline:none;border-bottom-color:var(--navy);background:var(--navy-l)}
+.wfix input.ok,.wfix input.lock{border-bottom-color:var(--ok);color:var(--ok);font-weight:600}
+.wfix input.no{border-bottom-color:var(--no);color:var(--no);font-weight:600}
+
+/* ---------- oo: odd one out ---------- */
+.oogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:760px){.oogrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.oogrid{grid-template-columns:1fr}}
+.oocol{background:#fdf6e3;border:1px solid #efe0b8;border-radius:13px;padding:11px;
+  display:flex;flex-direction:column;gap:7px}
+.ooword{font:inherit;font-size:17px;cursor:pointer;border:1.5px solid transparent;
+  background:#fff;border-radius:9px;padding:8px 12px;text-align:left;color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif;transition:.15s}
+.ooword:hover{border-color:var(--navy)}
+.ooword.sel{text-decoration:line-through;text-decoration-thickness:2px;
+  border-color:var(--navy);background:var(--navy-l);color:var(--muted)}
+.ooword.ok{text-decoration:line-through;text-decoration-thickness:2px;
+  border-color:var(--ok);background:var(--ok-l);color:var(--ok)}
+.ooword.no{text-decoration:line-through;text-decoration-thickness:2px;
+  border-color:var(--no);background:var(--no-l);color:var(--no)}
+.ooword.lockw{cursor:default;text-decoration:line-through;text-decoration-thickness:2px;
+  border-color:var(--ok);background:var(--ok-l);color:var(--ok)}
+
+/* ---------- cloze: gaps in flowing text ---------- */
+.cloze{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:2.6;
+  max-width:760px;white-space:pre-wrap}
+.cloze input{border:0;border-bottom:2px solid var(--line);background:transparent;font:inherit;
+  font-size:18px;width:145px;padding:2px 6px;color:var(--ink);text-align:center}
+.cloze input:focus{outline:none;border-bottom-color:var(--navy);background:var(--navy-l)}
+.cloze input.lock,.cloze input.ok{border-bottom-color:var(--ok);color:var(--ok);font-weight:600}
+.cloze input.no{border-bottom-color:var(--no);color:var(--no)}
+
+/* ---------- choice: two chips inside the sentence ---------- */
+.chrow{display:flex;gap:11px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.chrow:last-of-type{border-bottom:0}
+.chsent{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.9;flex:1}
+.chopt{font:inherit;font-family:"Source Sans 3",system-ui,sans-serif;font-size:16px;
+  cursor:pointer;border:1.5px solid var(--line);background:#fff;border-radius:20px;
+  padding:3px 14px;margin:0 3px;color:var(--ink);transition:.15s}
+.chopt:hover{border-color:var(--navy)}
+.chopt.sel{border-color:var(--navy);background:var(--navy-l);font-weight:700}
+.chopt.ok{border-color:var(--ok);background:var(--ok-l);color:var(--ok);font-weight:700}
+.chopt.no{border-color:var(--no);background:var(--no-l);color:var(--no);font-weight:700}
+.chopt.lockc{cursor:default}
+.chslash{color:var(--muted)}
+
+/* ---------- sort: two columns ---------- */
+.sortwrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+@media(max-width:620px){.sortwrap{grid-template-columns:1fr}}
+.sortcol{background:var(--navy-l);border:1px solid #d8e2f4;border-radius:14px;padding:13px}
+.sortcol h3{margin:0 0 10px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--navy);font-weight:700}
+.sortdrop{min-height:52px;display:flex;flex-direction:column;gap:7px}
+.sortbank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sortchip{font:inherit;font-size:16px;cursor:pointer;border:1.5px solid var(--line);
+  background:#fff;border-radius:12px;padding:8px 14px;text-align:left;color:var(--ink);transition:.15s}
+.sortchip:hover{border-color:var(--navy)}
+.sortchip.sel{border-color:var(--navy);background:var(--navy-l);font-weight:600}
+.sortchip.placed{background:#fff}
+.sortchip.ok{border-color:var(--ok);background:var(--ok-l)}
+.sortchip.no{border-color:var(--no);background:var(--no-l)}
+
+/* ---------- pick: check all that apply ---------- */
+.picklead{font-family:"Source Serif 4",Georgia,serif;font-size:19px;margin:0 0 12px}
+.picklist{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;max-width:660px}
+@media(max-width:560px){.picklist{grid-template-columns:1fr}}
+.pickrow{display:flex;align-items:center;gap:11px;cursor:pointer;border:1.5px solid var(--line);
+  border-radius:12px;padding:10px 14px;background:#fff;font:inherit;font-size:17px;
+  text-align:left;color:var(--ink);transition:.15s;width:100%}
+.pickrow:hover{border-color:var(--navy)}
+.pickbox{width:22px;height:22px;border-radius:6px;border:1.8px solid var(--line);flex:none;
+  display:grid;place-items:center;font-size:14px;color:var(--navy)}
+.pickrow.on{border-color:var(--navy);background:var(--navy-l)}
+.pickrow.on .pickbox{border-color:var(--navy);font-weight:700}
+.pickrow.ok{border-color:var(--ok);background:var(--ok-l)}
+.pickrow.no{border-color:var(--no);background:var(--no-l)}
+
+/* ---------- summaryedit: mistakes inside a summary ---------- */
+.summary{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:2.3;max-width:760px}
+.summary p{margin:0 0 14px;text-indent:24px}
+.stok{cursor:pointer;border-radius:4px;padding:0 2px}
+.stok:hover{background:var(--navy-l)}
+.stok.struck{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted);
+  background:var(--navy-l)}
+.stok.ok{color:var(--ok);background:var(--ok-l)}
+.stok.no{color:var(--no);background:var(--no-l)}
+.sfix{border:0;border-bottom:2px solid var(--line);background:transparent;font:inherit;
+  font-family:"Source Sans 3",system-ui,sans-serif;font-size:15px;width:118px;
+  padding:1px 5px;margin:0 3px;color:var(--ink);text-align:center;vertical-align:baseline}
+.sfix:focus{outline:none;border-bottom-color:var(--navy);background:var(--navy-l)}
+.sfix.ok{border-bottom-color:var(--ok);color:var(--ok);font-weight:600}
+.sfix.no{border-bottom-color:var(--no);color:var(--no);font-weight:600}
+
+/* ---------- qa: open answer with a sample ---------- */
+.qarow{padding:14px 0;border-bottom:1px solid var(--line)}
+.qarow:last-of-type{border-bottom:0}
+.qatop{display:flex;gap:11px;align-items:flex-start}
+.qatop .t{font-family:"Source Serif 4",Georgia,serif;font-size:19px;flex:1}
+.qaline{display:flex;gap:9px;align-items:center;margin:9px 0 0 38px;flex-wrap:wrap}
+.qaline .stem{font-family:"Source Serif 4",Georgia,serif;font-size:18px;color:var(--muted)}
+.qaline input{flex:1;min-width:180px;border:0;border-bottom:2px solid var(--line);
+  background:transparent;font:inherit;font-size:17px;padding:3px 6px;color:var(--ink)}
+.qaline input:focus{outline:none;border-bottom-color:var(--navy);background:var(--navy-l)}
+.qaline input.lock{border-bottom-color:var(--ok);color:var(--ok);font-weight:600}
+.peek{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1.5px dashed var(--navy);
+  color:var(--navy);background:var(--navy-l);border-radius:9px;padding:5px 12px;flex:none}
+.peek:hover{background:#dbe6f8}
+.sample{display:none;margin:8px 0 0 38px;padding:9px 14px;background:var(--ok-l);
+  border-left:3px solid var(--ok);border-radius:0 9px 9px 0;
+  font-family:"Source Serif 4",Georgia,serif;font-size:17px}
+.sample.show{display:block}
+
+/* ---------- write: free sentence frames ---------- */
+.wrrow{display:flex;gap:11px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.wrrow:last-of-type{border-bottom:0}
+.wrline{flex:1;font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:2.2}
+.wrline input{border:0;border-bottom:2px solid var(--line);background:transparent;font:inherit;
+  font-size:18px;width:185px;padding:2px 6px;color:var(--ink);margin:0 4px}
+.wrline input:focus{outline:none;border-bottom-color:var(--navy);background:var(--navy-l)}
+.wreg{font-family:"Source Serif 4",Georgia,serif;font-size:18px;color:var(--muted);
+  background:var(--navy-l);border-left:3px solid var(--navy);border-radius:0 9px 9px 0;
+  padding:9px 14px;margin:0 0 4px}
+.wreg b{color:var(--navy);font-weight:600;font-style:italic}
+.wrblank{display:inline-block;width:120px;border-bottom:2px solid var(--line);
+  vertical-align:-3px;margin:0 3px}
+
+/* ---------- checklist: unscored discussion ---------- */
+.ckprompt{font-family:"Source Serif 4",Georgia,serif;font-size:19px;margin:0 0 16px}
+.cklist{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;max-width:700px}
+@media(max-width:560px){.cklist{grid-template-columns:1fr}}
+.ckrow{display:flex;align-items:center;gap:11px;cursor:pointer;border:1.5px solid var(--line);
+  border-radius:11px;padding:9px 13px;background:#fff;font:inherit;font-size:16px;
+  text-align:left;color:var(--ink);transition:.15s;width:100%}
+.ckrow:hover{border-color:var(--navy)}
+.ckrow.on{border-color:var(--navy);background:var(--navy-l);font-weight:600}
+.ckbox{width:21px;height:21px;border-radius:6px;border:1.8px solid var(--line);flex:none;
+  display:grid;place-items:center;font-size:13px;color:var(--navy)}
+.ckrow.on .ckbox{border-color:var(--navy)}
+.ckother{margin-top:12px;display:flex;align-items:center;gap:10px;max-width:420px}
+.ckother input{flex:1;border:0;border-bottom:2px solid var(--line);background:transparent;
+  font:inherit;font-size:16px;padding:4px 6px;color:var(--ink)}
+.ckother input:focus{outline:none;border-bottom-color:var(--navy);background:var(--navy-l)}
+.ckother .lab{font-size:14px;color:var(--muted)}
+
+@media(max-width:560px){h1.tt{font-size:28px}.story{font-size:18px}.mrow .cen{min-width:0;flex:1 1 calc(100% - 40px)}.mrow .slot{flex:1 1 100%;margin-left:36px;min-width:0}}
+
+/* ---------- build: put the sentence together ---------- */
+.bdnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.bdstep{font:inherit;font-size:15px;font-weight:600;color:var(--navy);background:#fff;border:1.5px solid var(--line);
+  border-radius:10px;padding:7px 14px;cursor:pointer}
+.bdstep:disabled{opacity:.35;cursor:default}
+.bdpos{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bdrow{display:none;padding:6px 0 4px}
+.bdrow.on{display:block}
+.bdprompt{font-family:"Source Serif 4",Georgia,serif;font-size:24px;line-height:1.35;font-weight:600;
+  text-align:center;margin:12px 4px 18px;color:var(--ink)}
+.bdline{min-height:62px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  background:var(--navy-l);border:1.5px solid transparent;border-radius:16px;padding:12px;transition:.15s}
+.bdline .bdph{color:var(--muted);font-size:16px}
+.bdline:not(.empty) .bdph{display:none}
+.bdline.ok{border-color:var(--ok);background:var(--ok-l)}
+.bdline.no{border-color:var(--no);background:var(--no-l)}
+.bdbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 6px;min-height:46px}
+.bdchip{font:inherit;font-size:18px;background:#fff;border:1.5px solid #cfdcea;border-radius:12px;
+  padding:8px 14px;cursor:pointer;color:var(--ink);transition:.12s}
+.bdchip:hover{border-color:var(--navy)}
+.bdline .bdchip{border-color:var(--navy);font-weight:600}
+.bdline.ok .bdchip{border-color:var(--ok)}
+.bdtools{display:flex;justify-content:center;gap:26px;margin-top:8px}
+.bdtool{font:inherit;font-size:15px;color:var(--muted);background:none;border:0;cursor:pointer;padding:6px 4px}
+.bdtool:hover{color:var(--navy)}
+@media(max-width:560px){.bdprompt{font-size:20px}.bdchip{font-size:17px;padding:7px 12px}}
+
+/* ---------- picture after the story ---------- */
+.storyfig{margin:18px 0 6px;text-align:center}
+.storyfig img{max-width:260px;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+
+/* ---------- survey ---------- */
+.svrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.svrow:last-child{border-bottom:0}
+.svq{flex:1 1 220px;font-family:"Source Serif 4",Georgia,serif;font-size:18px}
+.svopts{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:560px){.svopts{margin-left:36px}}
+.svopt{font:inherit;font-size:14px;font-weight:600;letter-spacing:.04em;border:1.5px solid var(--line);background:#fff;
+  border-radius:10px;padding:6px 11px;cursor:pointer;color:var(--muted)}
+.svopt:hover{border-color:var(--navy)}
+.svopt.on{border-color:var(--navy);background:var(--navy-l);color:var(--navy)}
+
+/* ---------- My phrases ---------- */
+.mkbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 16px}
+.mktog{font-size:15px;padding:6px 14px}
+.mktog.on{background:var(--navy);color:#fff}
+.mkhint{font-size:14px;color:var(--muted)}
+body.mkmode .story .w{cursor:cell}
+body.mkmode .story .w:hover{background:var(--navy-l)}
+body.mkmode .story{border-left:3px solid var(--navy);padding-left:12px;margin-left:-15px}
+.w.mk{background:var(--navy-l);box-shadow:inset 0 -2px 0 var(--navy)}
+body .story .w.pk,body.mkmode .story .w.pk:hover{background:var(--navy);color:#fff}
+.s.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,60%{background:var(--yellow)}100%{background:transparent}}
+.trbar .wsave{display:inline-block;margin-top:8px;font-size:14px;padding:4px 12px}
+.savebar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(760px,calc(100% - 28px));
+  background:#fff;border:1px solid var(--navy);border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.18);
+  padding:14px 17px;z-index:90;display:none}
+.savebar.show{display:block}
+.sv-txt{font-family:"Source Serif 4",Georgia,serif;font-size:19px;font-weight:600}
+.sv-help{font-size:14px;color:var(--muted);margin-top:2px}
+.sv-help:empty{display:none}
+.sv-act{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.sv-act .btn[disabled]{opacity:.6;cursor:default}
+.tabn{display:inline-block;min-width:20px;font-size:12px;line-height:20px;border-radius:10px;
+  background:var(--navy);color:#fff;text-align:center;padding:0 6px;margin-left:3px;vertical-align:1px}
+.tabn:empty{display:none}
+.mytools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px}
+.seg{display:inline-flex;border:1px solid var(--navy);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:#fff;color:var(--navy);padding:6px 16px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.mycount{font-size:14px;color:var(--muted);flex:1}
+#mycopy{font-size:14px;padding:6px 14px}
+.mycopybox{width:100%;min-height:140px;font:inherit;font-size:14px;border:1px solid var(--line);
+  border-radius:10px;padding:10px;margin-bottom:14px}
+.hide{display:none!important}
+.myempty{border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.mycard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px;background:#fff}
+.mycard.known{background:var(--ok-l);border-color:#cfe8d7}
+.myhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.myph{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;color:var(--navy-d)}
+.mytab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.myctx{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6;margin-top:6px}
+.myctx mark{background:var(--navy-l);box-shadow:inset 0 -2px 0 var(--navy);color:inherit;padding:0 2px}
+.myru{margin-top:8px;padding:8px 12px;background:#f7f8fa;border-radius:10px;font-size:16px}
+.mygl{margin-top:6px;font-size:14px;color:var(--muted)}
+.mygl b{color:var(--ink);font-weight:600}
+.mynote{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;margin-top:10px;resize:vertical}
+.myact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.myact .btn{font-size:14px;padding:5px 12px}
+.myact .btn.del.sure{border-color:var(--no);color:var(--no)}
+.myprog{font-size:14px;color:var(--muted);margin-bottom:10px}
+.mycard.study{padding:20px}
+.stru{font-size:17px;margin-bottom:8px}
+.stgap{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em;color:var(--navy);font-weight:600;
+  background:var(--navy-l);border-radius:4px;padding:0 4px}
+.stnote{margin-top:8px;font-size:15px;color:var(--muted);font-style:italic}
+.mkdot{display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--navy-l);
+  box-shadow:inset 0 -3px 0 var(--navy);margin-right:7px;vertical-align:0}
+.mktog.on .mkdot{display:none}
+
+/* ---------- chapter banner and key-chunk list ---------- */
+.banner{margin:0 0 20px}
+.banner svg{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 8px 26px rgba(60,10,40,.18)}
+.chunkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:10px}
+.ck{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:10px 12px;background:#fff}
+.cken{font-family:"Source Serif 4",Georgia,serif;font-size:18px;font-weight:600;color:var(--navy-d)}
+.ckru{display:block;font-size:15px;margin-top:4px;color:var(--navy)}
+.ckru:empty{display:none}
+.ck.open{background:var(--navy-l)}
+.cken,.ckex{display:block}
+.ckex{font-family:"Source Serif 4",Georgia,serif;font-size:15px;font-style:italic;color:var(--muted);margin-top:5px;line-height:1.45}
+
+/* ---------- target phrases ---------- */
+.tgbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:12px 14px;
+  border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;background:var(--navy-l)}
+.tglab{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--navy);font-weight:700;margin-right:4px;width:100%}
+.tgchip{font-family:"Source Serif 4",Georgia,serif;font-size:16px;font-weight:600;color:var(--navy-d);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.story .w.tg{font-weight:600;color:var(--navy-d);background:linear-gradient(transparent 62%,var(--navy-l) 62%)}
+
+p.sub{white-space:pre-line}.multiq{margin:0 0 18px}.multistem{font-weight:600;margin:0 0 8px}.multiq .pickrow:disabled{cursor:default;opacity:1}
+:root{--navy:#a2452c;--navy-d:#6e2c1a;--navy-l:#f9ede7}
+.chip{border-color:#ecd3c8}
+/* writing */
+.wq,.rq{padding:12px 0;border-bottom:1px solid var(--line)}
+.wq:last-child,.rq:last-child{border-bottom:0}
+.wtop{display:flex;gap:12px;align-items:flex-start}
+.wtop .qn{margin-top:3px}
+.wprompt{margin:0;font-family:"Source Serif 4",Georgia,serif;font-size:18px;flex:1}
+.wta{display:block;width:100%;margin:10px 0 0;font:inherit;font-size:17px;line-height:1.5;color:var(--ink);
+  border:1px solid #dcc9c0;border-radius:10px;padding:10px 12px;background:#fffdfb;resize:vertical}
+.wta:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-l)}
+.yn{display:flex;gap:8px;margin:10px 0 0 36px}
+.yn button{font:inherit;font-size:14px;font-weight:700;letter-spacing:.06em;cursor:pointer;border-radius:20px;
+  padding:4px 16px;border:1.5px solid var(--line);background:#fff;color:var(--muted)}
+.yn button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.wq .wta{margin-left:36px;width:calc(100% - 36px)}
+.exbtn{font:inherit;font-size:14px;background:none;border:0;color:var(--navy);cursor:pointer;padding:6px 0 0 36px;text-decoration:underline}
+.exbox{display:none;margin:6px 0 0 36px;padding:10px 12px;border-left:3px solid var(--navy);background:var(--navy-l);
+  border-radius:0 8px 8px 0;font-size:15px;white-space:pre-line;color:var(--ink)}
+.exbox.on{display:block}
+/* recording */
+.rhint{margin:4px 0 0 36px;color:var(--muted);font-size:15px}
+.rbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 0 36px}
+.rbtn{font:inherit;font-size:16px;font-weight:600;cursor:pointer;border-radius:24px;padding:8px 18px;
+  border:1.5px solid var(--navy);background:#fff;color:var(--navy);display:inline-flex;align-items:center;gap:8px}
+.rbtn:hover{background:var(--navy-l)}
+.rdot{width:11px;height:11px;border-radius:50%;background:#d93025;display:inline-block}
+.rsq{width:11px;height:11px;border-radius:2px;background:#fff;display:inline-block}
+.rq.live .rbtn{background:#d93025;border-color:#d93025;color:#fff}
+.rq.live .rtime{color:#d93025;font-weight:700}
+.rq.live .rtime::before{content:"● ";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.rtime{font-variant-numeric:tabular-nums;color:var(--muted);min-width:40px}
+.raud{height:36px;max-width:100%}
+.rsm{font-size:14px;padding:5px 12px}
+.rmsg{margin:8px 0 0 36px;color:var(--no);font-size:15px}
+.rmsg:empty{display:none}
+/* picture matching */
+.picrow{align-items:center}
+.picrow .pic{width:220px;max-width:42vw;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.picrow .slot{min-width:200px;font-size:16px;line-height:1.35}
+#mimbank .chip{text-align:left;line-height:1.35}
+/* send tab */
+.sname{font:inherit;font-size:18px;width:100%;max-width:420px;padding:9px 12px;border:1px solid #dcc9c0;border-radius:10px}
+.sname:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px var(--navy-l)}
+.sstat{margin:12px 0 0;color:var(--muted)}
+.sstat b{color:var(--navy)}
+.srec{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.srec:empty::before{content:"No recordings yet.";margin-left:-20px}
+#sendMsg{margin-left:0;color:var(--ok)}
+@media (max-width:600px){
+  .wq .wta,.yn,.rbar,.rhint,.rmsg,.exbtn,.exbox{margin-left:0;width:100%}
+  .exbtn{padding-left:0}
+  .picrow .pic{width:70%;max-width:260px}
+}
+
+.frames{margin:10px 0 0 36px;padding:10px 14px;background:var(--navy-l);border-radius:10px;font-size:16px}
+.frames .flab{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy)}
+.frames ul{margin:6px 0 0;padding-left:20px}
+.frames li{margin:3px 0;font-family:"Source Serif 4",Georgia,serif;font-size:17px;white-space:pre-line}
+.fpaste{font:inherit;font-size:14px;background:none;border:0;color:var(--navy);cursor:pointer;padding:6px 0 0;text-decoration:underline}
+.chal h3{font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--navy);margin:28px 0 6px}
+.chal h3 .sn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;background:var(--navy);color:#fff;font-size:15px;margin-right:10px;font-family:"Source Sans 3",sans-serif}
+.chal .lead{border-left:3px solid var(--navy);padding:4px 0 4px 14px}
+@media (max-width:600px){.frames{margin-left:0}}
+
+#chbrows .slot,#chcrows .slot{flex:0 0 230px;min-width:0}
+@media (max-width:600px){#chbrows .slot,#chcrows .slot{flex:1 1 100%}}
+p.letter{font-style:italic;padding-left:1.4em;border-left:3px solid var(--navy-l)}.w.it{font-style:italic}
+.tt i{font-style:italic}
+.secimg{display:block;max-width:100%;width:560px;height:auto;margin:6px 0 14px;border:1px solid var(--line);border-radius:10px}
+.chal .facts{font-size:15px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+.chal .facts b{color:var(--ink)}
+.chal .notes{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.chal .notes p{margin:6px 0}
+.memtest{display:none;margin-top:14px;padding:12px 16px;background:var(--navy-l);border-radius:10px}
+.memtest.on{display:block}
+.memtest ol{margin:6px 0 0;padding-left:22px;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.9}
+.memnote{margin:0;font-size:14px;color:var(--muted)}
+.mblank{font:inherit;font-size:16px;min-width:70px;border:0;border-bottom:2px solid var(--navy);background:#fff;border-radius:4px;color:var(--navy);cursor:pointer;padding:0 8px}
+.mblank.open{background:none;font-weight:600;cursor:default}
+.picrow .pic.photo{width:240px}
+.exbook{margin:4px 0 16px;padding:12px 16px;border-left:3px solid #2f5fb3;background:#f4f7fd;border-radius:0 10px 10px 0}
+.exbook .exlab{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;color:#2f5fb3;margin-bottom:6px}
+.exbook img{display:block;max-width:100%;height:auto;margin:4px 0}
+.hand{font-family:"Caveat",cursive;font-size:24px;line-height:1.35;color:#2f4f9e;white-space:pre-line}
+details.sample{margin-top:14px}
+details.sample summary{cursor:pointer;color:var(--navy);font-size:15px;text-decoration:underline}
+details.sample .hand{margin-top:8px;padding:10px 14px;background:#f4f7fd;border-radius:10px}
+.drawwrap{border:2px dashed #e0b84a;border-radius:10px;background:#fff;touch-action:none;margin:6px 0 4px}
+.drawpad{display:block;width:100%;height:auto;aspect-ratio:3/1;touch-action:none;cursor:crosshair;border-radius:8px}
+.drawpens{display:inline-flex;gap:8px;margin-left:8px;vertical-align:middle}
+.drawpens .pen{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.drawpens .pen.on{box-shadow:0 0 0 2px var(--navy)}
+:root{--navy:#1f6fb2;--navy-d:#155183;--navy-l:#e8f2fb}
+.sayings{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.bigpics{display:grid;gap:14px;margin:8px 0 16px}
+.bigpics figure{margin:0}
+.bigpics img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.bigpics figcaption{font-size:14px;color:var(--muted);margin-top:4px}
+.task .secimg{width:100%;max-width:720px}
+.saying{background:var(--navy-l);color:var(--navy-d);border-radius:18px 18px 18px 4px;padding:10px 16px;font-size:18px;font-weight:600}
+.bigpics{grid-template-columns:1fr 1fr}
+.bigpics img{aspect-ratio:4/3;object-fit:cover}
+.qlist{margin:6px 0 12px;padding-left:22px;font-size:18px;line-height:1.55}
+.qlist li{margin-bottom:6px}
+.tgchip.s{cursor:pointer}
+.task .rq .qn{display:none}
+.qlist.one{padding-left:0}
+.task.qbox{background:var(--navy);border-color:var(--navy)}
+.task.qbox h2{color:#d8efe1}
+.task.qbox .qlist{color:#fff;font-weight:500}
+h1.tt.attext{margin-top:26px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <span class="mark">Everyday Reading</span>
+    <span class="of">A1 · Interview</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-tab="s1">My town</button>
+  <button class="tab" data-tab="sp">Speaking patterns</button>
+</nav>
+
+<div class="panel on" id="tab-s1">
+  <div id="pre-s1"></div>
+  <section class="task">
+    <div class="bigpics"><figure><img src="https://images.unsplash.com/photo-1761850648640-2ee5870ee883?w=900&q=70&auto=format&fit=crop" alt="A small-town main street"></figure><figure><img src="https://images.unsplash.com/photo-1694892671389-642241672449?w=900&q=70&auto=format&fit=crop" alt="A farmers’ market"></figure><figure><img src="https://images.unsplash.com/photo-1471478108131-9b2335c21611?w=900&q=70&auto=format&fit=crop" alt="Pancakes for breakfast"></figure><figure><img src="https://images.unsplash.com/photo-1613970911934-22b27ad89ec8?w=900&q=70&auto=format&fit=crop" alt="A lake in Vermont"></figure></div>
+    <ol class="qlist"><li>Look at the pictures. What can you see?</li><li>Where do you live? Is it a big city or a small town?</li><li>What is there near your home?</li></ol>
+    <div class="bank" id="prbank"></div>
+    <div id="prrows"></div>
+  </section>
+<div class="tgbox"><span class="tglab">Target words</span><span class="tgchip s" data-ru="маленький город">a small town</span><span class="tgchip s" data-ru="на главной улице">on Main Street</span><span class="tgchip s" data-ru="рядом с">next to</span><span class="tgchip s" data-ru="напротив">across from</span><span class="tgchip s" data-ru="фермерский рынок">a farmers’ market</span><span class="tgchip s" data-ru="пойти погулять">go for a walk</span><span class="tgchip s" data-ru="завтракать">have breakfast</span><span class="tgchip s" data-ru="ездить на работу на машине">drive to work</span><span class="tgchip s" data-ru="ездить на автобусе">take the bus</span><span class="tgchip s" data-ru="по выходным">on weekends</span><span class="tgchip s" data-ru="все друг друга знают">everybody knows everybody</span></div>
+  <h1 class="tt attext">My town</h1>
+<div class="story" id="story-s1">
+<p><span class="s" data-ru="На этой неделе мы разговариваем с Эмили Картер.">This week we talk to Emily Carter.</span> <span class="s" data-ru="Эмили тридцать четыре года, она учительница.">Emily is thirty-four, and she is a <span class="w" data-ru="учитель">teacher</span>.</span> <span class="s" data-ru="Она живёт в Мейпл-Фоллс, маленьком городке в Вермонте.">She lives in <span class="w" data-ru="клён">Maple</span> Falls, <span class="w tg" data-ru="">a</span> <span class="w tg" data-ru="">small</span> <span class="w tg" data-ru="город, городок">town</span> in <span class="w" data-ru="Вермонт (штат США)">Vermont</span>.</span> <span class="s" data-ru="Мы расспрашиваем её о её городе.">We ask her <span class="w" data-ru="около">about</span> her <span class="w" data-ru="город, городок">town</span>.</span></p>
+</div>
+  <section class="task qbox">
+    <h2>What do you think?</h2>
+    <p class="qlist one">Do you want to live in a small town or in a big city? Why?</p>
+    <div class="bank" id="inbank"></div>
+    <div id="inrows"></div>
+  </section>
+  <section class="task">
+    <h2>Where do you live?</h2>
+    <div class="story"><p><span class="s" data-ru="Я живу в Мейпл-Фоллс.">I live in <span class="w" data-ru="клён">Maple</span> Falls.</span> <span class="s" data-ru="Это маленький город на севере Вермонта.">It’s <span class="w tg" data-ru="">a</span> <span class="w tg" data-ru="">small</span> <span class="w tg" data-ru="город, городок">town</span> in the <span class="w" data-ru="север">north</span> of <span class="w" data-ru="Вермонт (штат США)">Vermont</span>.</span> <span class="s" data-ru="Здесь живёт около трёх тысяч человек."><span class="w" data-ru="около">About</span> three <span class="w" data-ru="тысяча">thousand</span> <span class="w" data-ru="люди">people</span> live here.</span> <span class="s" data-ru="Мой дом на главной улице.">My <span class="w" data-ru="дом">house</span> is <span class="w tg" data-ru="">on</span> <span class="w tg" data-ru="">Main</span> <span class="w tg" data-ru="">Street</span>.</span> <span class="s" data-ru="Он старый и маленький, но я его люблю.">It’s <span class="w" data-ru="старый">old</span> and small, but I love it.</span> <span class="s" data-ru="Я живу с мужем Томом и нашей собакой Бисквит.">I live with my <span class="w" data-ru="муж">husband</span>, Tom, and our <span class="w" data-ru="собака">dog</span>, Biscuit.</span> <span class="s" data-ru="За городом горы, а перед ним большое озеро.">There are <span class="w" data-ru="горы">mountains</span> <span class="w" data-ru="за, позади">behind</span> the <span class="w" data-ru="город, городок">town</span> and a big <span class="w" data-ru="озеро">lake</span> in <span class="w" data-ru="in front of — перед">front</span> of it.</span></p></div>
+    <p class="sub">Put it together: tap the words in order. The patterns are from Emily’s answer: I live in … / My house is on …</p>
+    <div class="bank" id="q1bank"></div>
+    <div id="q1rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-q1">Check</button>
+      <button class="btn ghost" id="ans-q1">Show answers</button>
+      <button class="btn ghost" id="rst-q1">Reset</button>
+      <span class="score" id="score-q1"></span>
+    </div>
+  </section>
+  <section class="task qbox">
+    <h2>Your turn</h2>
+    <p class="qlist one">Where do you live? Who do you live with?</p>
+    <div class="bank" id="q1bbank"></div>
+    <div id="q1brows"></div>
+  </section>
+  <section class="task">
+    <h2>What is there in your town?</h2>
+    <div class="story"><p><span class="s" data-ru="Здесь немного всего, но есть всё, что нам нужно.">There isn’t <span class="w" data-ru="много (isn’t much — немного)">much</span>, but there is <span class="w" data-ru="всё">everything</span> we <span class="w" data-ru="нужно">need</span>.</span> <span class="s" data-ru="Здесь есть почта, библиотека и небольшой супермаркет.">There is a <span class="w" data-ru="почта (post office)">post</span> <span class="w" data-ru="офис, отделение (post office — почта)">office</span>, a <span class="w" data-ru="библиотека">library</span>, and a small <span class="w" data-ru="супермаркет">supermarket</span>.</span> <span class="s" data-ru="Библиотека рядом с почтой.">The <span class="w" data-ru="библиотека">library</span> is <span class="w tg" data-ru="next to — рядом с">next</span> <span class="w tg" data-ru="">to</span> the <span class="w" data-ru="почта (post office)">post</span> <span class="w" data-ru="офис, отделение (post office — почта)">office</span>.</span> <span class="s" data-ru="Здесь два кафе и одна закусочная.">There are two <span class="w" data-ru="кафе">cafés</span> and one <span class="w" data-ru="закусочная (американское кафе)">diner</span>.</span> <span class="s" data-ru="Закусочная напротив моего дома.">The <span class="w" data-ru="закусочная (американское кафе)">diner</span> is <span class="w tg" data-ru="across from — напротив">across</span> <span class="w tg" data-ru="">from</span> my <span class="w" data-ru="дом">house</span>.</span> <span class="s" data-ru="Здесь нет кинотеатра и нет больших магазинов.">There isn’t a <span class="w" data-ru="фильм (movie theater — кинотеатр)">movie</span> <span class="w" data-ru="театр (movie theater — кинотеатр)">theater</span>, and there aren’t any big <span class="w" data-ru="магазины">stores</span>.</span> <span class="s" data-ru="За этим мы ездим в Берлингтон.">For that, we go to <span class="w" data-ru="Берлингтон (город в Вермонте)">Burlington</span>.</span> <span class="s" data-ru="Это час езды на машине.">It’s an <span class="w" data-ru="час">hour</span> <span class="w" data-ru="на расстоянии (an hour away — в часе езды)">away</span> by <span class="w" data-ru="машина">car</span>.</span></p></div>
+    <p class="sub">Put it together: tap the words in order. The patterns are from Emily’s answer: There is … / There are … / There isn’t … / next to / across from</p>
+    <div class="bank" id="q2bank"></div>
+    <div id="q2rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-q2">Check</button>
+      <button class="btn ghost" id="ans-q2">Show answers</button>
+      <button class="btn ghost" id="rst-q2">Reset</button>
+      <span class="score" id="score-q2"></span>
+    </div>
+  </section>
+  <section class="task qbox">
+    <h2>Your turn</h2>
+    <p class="qlist one">What is there in your town? What isn’t there?</p>
+    <div class="bank" id="q2bbank"></div>
+    <div id="q2brows"></div>
+  </section>
+  <section class="task">
+    <h2>What do you do on weekends?</h2>
+    <div class="story"><p><span class="s" data-ru="По выходным я встаю поздно.">On <span class="w" data-ru="выходные">weekends</span>, I get up <span class="w" data-ru="поздно">late</span>.</span> <span class="s" data-ru="В субботу утром в парке работает фермерский рынок.">On Saturday morning, there is <span class="w tg" data-ru="">a</span> <span class="w tg" data-ru="">farmers</span>’ <span class="w tg" data-ru="рынок">market</span> in the <span class="w" data-ru="парк">park</span>.</span> <span class="s" data-ru="Я покупаю там свежие яйца, хлеб и яблоки.">I buy <span class="w" data-ru="свежий">fresh</span> <span class="w" data-ru="яйца">eggs</span>, <span class="w" data-ru="хлеб">bread</span>, and <span class="w" data-ru="яблоки">apples</span> there.</span> <span class="s" data-ru="Днём мы с Томом гуляем у озера с Бисквит.">In the <span class="w" data-ru="день, после обеда">afternoon</span>, Tom and I <span class="w tg" data-ru="">go</span> <span class="w tg" data-ru="">for</span> <span class="w tg" data-ru="">a</span> <span class="w tg" data-ru="прогулка (go for a walk — гулять)">walk</span> by the <span class="w" data-ru="озеро">lake</span> with Biscuit.</span> <span class="s" data-ru="В воскресенье мы завтракаем в закусочной.">On Sunday, we <span class="w tg" data-ru="">have</span> <span class="w tg" data-ru="завтрак">breakfast</span> at the <span class="w" data-ru="закусочная (американское кафе)">diner</span>.</span> <span class="s" data-ru="Там делают отличные блинчики с кленовым сиропом.">They make <span class="w" data-ru="отличный">great</span> <span class="w" data-ru="блинчики, панкейки">pancakes</span> with <span class="w" data-ru="клён">maple</span> <span class="w" data-ru="сироп">syrup</span>.</span> <span class="s" data-ru="Вечером мы обычно остаёмся дома и смотрим фильм.">In the <span class="w" data-ru="вечер">evening</span>, we <span class="w" data-ru="обычно">usually</span> <span class="w" data-ru="оставаться">stay</span> home and watch a <span class="w" data-ru="фильм (movie theater — кинотеатр)">movie</span>.</span></p></div>
+    <p class="sub">Put it together: tap the words in order. The patterns are from Emily’s answer: On Saturday … / In the afternoon … / we usually …</p>
+    <div class="bank" id="q3bank"></div>
+    <div id="q3rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-q3">Check</button>
+      <button class="btn ghost" id="ans-q3">Show answers</button>
+      <button class="btn ghost" id="rst-q3">Reset</button>
+      <span class="score" id="score-q3"></span>
+    </div>
+  </section>
+  <section class="task qbox">
+    <h2>Your turn</h2>
+    <p class="qlist one">What do you usually do on weekends?</p>
+    <div class="bank" id="q3bbank"></div>
+    <div id="q3brows"></div>
+  </section>
+  <section class="task">
+    <h2>What do you like and what don’t you like?</h2>
+    <div class="story"><p><span class="s" data-ru="Я люблю тишину и свежий воздух.">I love the <span class="w" data-ru="тишина; тихий">quiet</span> and the <span class="w" data-ru="свежий">fresh</span> <span class="w" data-ru="воздух">air</span>.</span> <span class="s" data-ru="Люди очень дружелюбные, и все друг друга знают.">The <span class="w" data-ru="люди">people</span> are very <span class="w" data-ru="дружелюбный">friendly</span>, and <span class="w tg" data-ru="все, каждый">everybody</span> <span class="w tg" data-ru="">knows</span> <span class="w tg" data-ru="все, каждый">everybody</span>.</span> <span class="s" data-ru="Это приятно, но иногда не очень!">That’s nice, but <span class="w" data-ru="иногда">sometimes</span> it’s not so nice!</span> <span class="s" data-ru="Мне не нравится зима.">I don’t like the <span class="w" data-ru="зимы">winters</span>.</span> <span class="s" data-ru="Она длинная, тёмная и очень холодная.">They are long, <span class="w" data-ru="тёмный">dark</span>, and very <span class="w" data-ru="холодный">cold</span>.</span> <span class="s" data-ru="Кроме того, автобусов мало, поэтому мы каждый день ездим на работу на машине."><span class="w" data-ru="также, кроме того">Also</span>, there aren’t many <span class="w" data-ru="автобусы">buses</span>, so we <span class="w tg" data-ru="ездить на машине">drive</span> <span class="w tg" data-ru="">to</span> <span class="w tg" data-ru="">work</span> every day.</span> <span class="s" data-ru="В большом городе можно поехать на автобусе или на метро.">In a big city, you can <span class="w tg" data-ru="">take</span> <span class="w tg" data-ru="">the</span> <span class="w tg" data-ru="">bus</span> or the <span class="w" data-ru="метро">subway</span>.</span> <span class="s" data-ru="Но я здесь счастлива.">But I’m <span class="w" data-ru="счастливый">happy</span> here.</span> <span class="s" data-ru="Я не хочу жить больше нигде.">I don’t want to live <span class="w" data-ru="где-либо (anywhere else — больше нигде)">anywhere</span> <span class="w" data-ru="ещё, другой">else</span>.</span></p></div>
+    <p class="sub">Put it together: tap the words in order. The patterns are from Emily’s answer: I love … / I don’t like … / so …</p>
+    <div class="bank" id="q4bank"></div>
+    <div id="q4rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-q4">Check</button>
+      <button class="btn ghost" id="ans-q4">Show answers</button>
+      <button class="btn ghost" id="rst-q4">Reset</button>
+      <span class="score" id="score-q4"></span>
+    </div>
+  </section>
+  <section class="task qbox">
+    <h2>Your turn</h2>
+    <p class="qlist one">What do you like about your town? What don’t you like?</p>
+    <div class="bank" id="q4bbank"></div>
+    <div id="q4brows"></div>
+  </section>
+  <section class="task">
+    <h2>Vocabulary: places in town</h2>
+    <p class="sub">Where do you go?</p>
+    <div class="bank" id="v1bank"></div>
+    <div id="v1rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-v1">Check</button>
+      <button class="btn ghost" id="ans-v1">Show answers</button>
+      <button class="btn ghost" id="rst-v1">Reset</button>
+      <span class="score" id="score-v1"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>Choose the correct option</h2>
+    <div class="bank" id="v2bank"></div>
+    <div id="v2rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-v2">Check</button>
+      <button class="btn ghost" id="ans-v2">Show answers</button>
+      <button class="btn ghost" id="rst-v2">Reset</button>
+      <span class="score" id="score-v2"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>Tell me about it</h2>
+    <p class="sub">Talk about …</p>
+    <ol class="qlist"><li>… your street. What is next to your home? What is across from it?</li><li>… your favorite place in your town.</li><li>… a perfect Sunday in your town.</li></ol>
+    <div class="bank" id="v3bank"></div>
+    <div id="v3rows"></div>
+  </section>
+  <section class="task">
+    <h2>Verbs for everyday life</h2>
+    <p class="sub">Complete the sentences with the words from the box.</p>
+    <div class="bank" id="id1bank"></div>
+    <div id="id1rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-id1">Check</button>
+      <button class="btn ghost" id="ans-id1">Show answers</button>
+      <button class="btn ghost" id="rst-id1">Reset</button>
+      <span class="score" id="score-id1"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>Questions and answers</h2>
+    <p class="sub">Match the questions with the answers.</p>
+    <div class="bank" id="id2bank"></div>
+    <div id="id2rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-id2">Check</button>
+      <button class="btn ghost" id="ans-id2">Show answers</button>
+      <button class="btn ghost" id="rst-id2">Reset</button>
+      <span class="score" id="score-id2"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>Speaking: an interview about your town</h2>
+    <div class="sayings"><span class="saying">I live in …</span><span class="saying">There is / There are …</span><span class="saying">It’s next to / across from …</span><span class="saying">On weekends, I …</span><span class="saying">I love … / I don’t like …</span></div>
+    <ol class="qlist"><li>Answer Emily’s four questions about your own town.</li><li>Is your town like Maple Falls? What is the same? What is different?</li><li>You have one day in Maple Falls. What do you do?</li></ol>
+    <div class="bank" id="skbank"></div>
+    <div id="skrows"></div>
+  </section>
+</div>
+
+<div class="panel" id="tab-sp">
+  <h1 class="tt">Speaking patterns</h1>
+  <section class="task">
+    <h2>I live in …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp1bank"></div>
+    <div id="sp1rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp1">Check</button>
+      <button class="btn ghost" id="ans-sp1">Show answers</button>
+      <button class="btn ghost" id="rst-sp1">Reset</button>
+      <span class="score" id="score-sp1"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>There is a … / There are …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp2bank"></div>
+    <div id="sp2rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp2">Check</button>
+      <button class="btn ghost" id="ans-sp2">Show answers</button>
+      <button class="btn ghost" id="rst-sp2">Reset</button>
+      <span class="score" id="score-sp2"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>There isn’t a … / There aren’t any …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp3bank"></div>
+    <div id="sp3rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp3">Check</button>
+      <button class="btn ghost" id="ans-sp3">Show answers</button>
+      <button class="btn ghost" id="rst-sp3">Reset</button>
+      <span class="score" id="score-sp3"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>It’s next to / across from …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp4bank"></div>
+    <div id="sp4rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp4">Check</button>
+      <button class="btn ghost" id="ans-sp4">Show answers</button>
+      <button class="btn ghost" id="rst-sp4">Reset</button>
+      <span class="score" id="score-sp4"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>On weekends, I …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp5bank"></div>
+    <div id="sp5rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp5">Check</button>
+      <button class="btn ghost" id="ans-sp5">Show answers</button>
+      <button class="btn ghost" id="rst-sp5">Reset</button>
+      <span class="score" id="score-sp5"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>On Saturday / On Sunday, we …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp6bank"></div>
+    <div id="sp6rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp6">Check</button>
+      <button class="btn ghost" id="ans-sp6">Show answers</button>
+      <button class="btn ghost" id="rst-sp6">Reset</button>
+      <span class="score" id="score-sp6"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>I love … / I don’t like …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp7bank"></div>
+    <div id="sp7rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp7">Check</button>
+      <button class="btn ghost" id="ans-sp7">Show answers</button>
+      <button class="btn ghost" id="rst-sp7">Reset</button>
+      <span class="score" id="score-sp7"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>I like + -ing …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp8bank"></div>
+    <div id="sp8rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp8">Check</button>
+      <button class="btn ghost" id="ans-sp8">Show answers</button>
+      <button class="btn ghost" id="rst-sp8">Reset</button>
+      <span class="score" id="score-sp8"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>…, so I / we …</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp9bank"></div>
+    <div id="sp9rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp9">Check</button>
+      <button class="btn ghost" id="ans-sp9">Show answers</button>
+      <button class="btn ghost" id="rst-sp9">Reset</button>
+      <span class="score" id="score-sp9"></span>
+    </div>
+  </section>
+  <section class="task">
+    <h2>It’s … away by car / on foot</h2>
+    <p class="sub">Read the Russian sentence. Tap the English words in order, then say the sentence aloud.</p>
+    <div class="bank" id="sp10bank"></div>
+    <div id="sp10rows"></div>
+    <div class="btns">
+      <button class="btn" id="chk-sp10">Check</button>
+      <button class="btn ghost" id="ans-sp10">Show answers</button>
+      <button class="btn ghost" id="rst-sp10">Reset</button>
+      <span class="score" id="score-sp10"></span>
+    </div>
+  </section>
+</div>
+
+<div style="display:none"><div class="panel" id="tab-send">
+  <h1 class="tt">Send to teacher</h1>
+  <p class="hint">When you finish your homework, send your written answers and your recordings to your teacher.</p>
+  <section class="task">
+    <h2>Your name</h2>
+    <input id="sendName" class="sname" type="text" placeholder="First and last name" autocomplete="name">
+    <p class="sstat" id="sendStat"></p>
+  </section>
+  <section class="task">
+    <h2>On your phone</h2>
+    <p class="sub">Tap the button, then choose Telegram, Viber, WhatsApp or email and send everything to your teacher in one go: a text file with your written answers and scores, and your voice recordings.</p>
+    <div class="btns"><button class="btn" id="sendShare">Share my homework</button></div>
+  </section>
+  <section class="task">
+    <h2>On a computer</h2>
+    <p class="sub">Download the files and attach them to a message to your teacher. Or copy your written answers and paste them into the message.</p>
+    <div class="btns"><button class="btn" id="sendAll">Download everything</button><button class="btn ghost" id="sendTxt">Download written answers</button><button class="btn ghost" id="sendCopy">Copy written answers</button></div>
+    <textarea id="sendPreview" class="wta" rows="10" style="display:none;margin-top:12px"></textarea>
+  </section>
+  <section class="task">
+    <h2>Your recordings</h2>
+    <ul class="srec" id="sendRecList"></ul>
+  </section>
+  <p class="rmsg" id="sendMsg"></p>
+</div>
+
+<div class="trbar" id="trbar">
+  <button class="x" id="trclose">&times;</button>
+  <div class="wordline" id="wordline">
+    <span class="lab">Word</span><div class="en" id="w-en"></div><div class="ru" id="w-ru"></div>
+  </div>
+  <div>
+    <span class="lab">Sentence</span><div class="en small" id="s-en"></div><div class="ru" id="s-ru"></div>
+  </div>
+</div>
+
+<footer>
+  <span>Everyday Reading &middot; A1 · Interview</span>
+  <button class="btn ghost" id="clearAll" style="font-size:13px;padding:5px 12px">Clear answers</button>
+</footer>
+
+</div>
+</div>
+<script>
+var AUDIO = {};
+var PRE = {"s1": {"imgs": [], "caption": "", "groups": []}};
+var LESSON_TITLE = "Everyday Reading A1 · Interview — My town";
+var FILE_TAG = "A1-TOWN";
+
+(function(){
+"use strict";
+var LSKEY = "everyday-reading-a1-town-v1";
+var state = { tab:"s1", send:{}, pr:{}, in:{}, q1:{}, q1b:{}, q2:{}, q2b:{}, q3:{}, q3b:{}, q4:{}, q4b:{}, v1:{}, v2:{}, v3:{}, id1:{}, id2:{}, sk:{}, sp1:{}, sp2:{}, sp3:{}, sp4:{}, sp5:{}, sp6:{}, sp7:{}, sp8:{}, sp9:{}, sp10:{} };
+try { var raw = localStorage.getItem(LSKEY); if (raw) { var o = JSON.parse(raw);
+  for (var k in o) { if (o[k]) state[k] = o[k]; } } } catch(e){}
+function save(){ try { localStorage.setItem(LSKEY, JSON.stringify(state)); } catch(e){} }
+function el(id){ return document.getElementById(id); }
+function shuffle(a){
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* ---------- tabs ---------- */
+var tabs = document.querySelectorAll(".tab");
+function showTab(name){
+  Array.prototype.forEach.call(tabs, function(t){ t.classList.toggle("on", t.getAttribute("data-tab") === name); });
+  Array.prototype.forEach.call(document.querySelectorAll(".panel"), function(p){
+    p.classList.toggle("on", p.id === "tab-" + name);
+  });
+  stopAudio();
+  state.tab = name; save();
+  window.scrollTo(0, 0);
+}
+Array.prototype.forEach.call(tabs, function(t){
+  t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); });
+});
+
+/* ---------- translation panel ---------- */
+var bar = el("trbar"), curW = null, curS = null;
+function closeBar(){
+  bar.classList.remove("show");
+  if (curW) curW.classList.remove("on");
+  if (curS) curS.classList.remove("on");
+  curW = null; curS = null;
+}
+function openBar(wordEl, sentEl){
+  if (curW) curW.classList.remove("on");
+  if (curS) curS.classList.remove("on");
+  curW = wordEl; curS = sentEl;
+  if (wordEl){
+    wordEl.classList.add("on");
+    el("wordline").classList.remove("hide");
+    el("w-en").textContent = wordEl.textContent;
+    el("w-ru").textContent = wordEl.getAttribute("data-ru") || "";
+  } else { el("wordline").classList.add("hide"); }
+  sentEl.classList.add("on");
+  el("s-en").textContent = sentEl.textContent;
+  el("s-ru").textContent = sentEl.getAttribute("data-ru") || "";
+  bar.classList.add("show");
+}
+document.addEventListener("click", function(ev){
+  if (!ev.target.closest) return;
+  if (typeof mkActive === "function" && mkActive()) return;   /* My phrases highlight mode */
+  var w = ev.target.closest(".w"), s = ev.target.closest(".s");
+  if (!s) return;
+  if (w && curW === w) { closeBar(); return; }
+  if (!w && curS === s && !curW) { closeBar(); return; }
+  openBar(w, s);
+});
+el("trclose").addEventListener("click", closeBar);
+document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") { closeBar(); stopAudio(); } });
+
+/* ---------- audio ---------- */
+var players = [];
+function stopAudio(){ players.forEach(function(a){ a.pause(); }); }
+function fmt(t){
+  if (!isFinite(t) || t < 0) t = 0;
+  var m = Math.floor(t/60), s = Math.floor(t%60);
+  return m + ":" + (s < 10 ? "0" : "") + s;
+}
+Array.prototype.forEach.call(document.querySelectorAll(".audiobar"), function(box){
+  var au = new Audio();
+  var akey = box.getAttribute("data-bar");
+  if (!AUDIO[akey]) {
+    Array.prototype.forEach.call(box.querySelectorAll("button, input"), function(x){
+      x.disabled = true;
+    });
+    box.style.opacity = ".45";
+    box.title = "Audio not added yet";
+    box.querySelector(".tm").textContent = "no audio yet";
+    return;
+  }
+  au.src = AUDIO[akey];
+  au.preload = "metadata";
+  players.push(au);
+  var playB = box.querySelector(".play"), seek = box.querySelector(".seek"),
+      tm = box.querySelector(".tm"), rateB = box.querySelector(".rate");
+  var RATES = [0.75, 1, 1.25], ri = 1, scrubbing = false;
+  playB.addEventListener("click", function(){ if (au.paused) { stopAudio(); au.play(); } else au.pause(); });
+  au.addEventListener("play", function(){ playB.innerHTML = "&#10073;&#10073;"; });
+  au.addEventListener("pause", function(){ playB.innerHTML = "&#9654;"; });
+  au.addEventListener("ended", function(){ playB.innerHTML = "&#9654;"; });
+  box.querySelector(".b10").addEventListener("click", function(){ au.currentTime = Math.max(0, au.currentTime - 10); });
+  box.querySelector(".f10").addEventListener("click", function(){ au.currentTime = Math.min(au.duration || 0, au.currentTime + 10); });
+  rateB.addEventListener("click", function(){
+    ri = (ri + 1) % RATES.length; au.playbackRate = RATES[ri];
+    rateB.innerHTML = RATES[ri] + "&times;";
+  });
+  au.addEventListener("timeupdate", function(){
+    if (!scrubbing && au.duration) seek.value = String(Math.round(au.currentTime / au.duration * 1000));
+    tm.textContent = fmt(au.currentTime) + " / " + fmt(au.duration);
+  });
+  au.addEventListener("loadedmetadata", function(){ tm.textContent = "0:00 / " + fmt(au.duration); });
+  seek.addEventListener("input", function(){ scrubbing = true; });
+  seek.addEventListener("change", function(){
+    if (au.duration) au.currentTime = seek.value / 1000 * au.duration;
+    scrubbing = false;
+  });
+});
+
+/* ---------- tap-a-slot / tap-a-chip ---------- */
+function pairUp(cfg){
+  var bankEl = el(cfg.bank), selected = null, store = state[cfg.store];
+  var locked = cfg.locked || [];
+  function isLocked(i){ return locked.indexOf(i) > -1; }
+  shuffle(cfg.bankItems.slice()).forEach(function(v){
+    var b = document.createElement("button");
+    b.className = "chip"; b.textContent = v; b.setAttribute("data-v", v);
+    b.addEventListener("click", function(){
+      if (b.classList.contains("used") || !selected) return;
+      fill(selected, v); selected.classList.remove("sel"); selected = null;
+    });
+    bankEl.appendChild(b);
+  });
+  var slots = document.querySelectorAll(cfg.slotSel);
+  Array.prototype.forEach.call(slots, function(sl){
+    sl.addEventListener("click", function(){
+      if (isLocked(parseInt(sl.getAttribute("data-i"), 10))) return;
+      if (sl.getAttribute("data-v")) { clear(sl); return; }
+      if (selected === sl) { sl.classList.remove("sel"); selected = null; return; }
+      if (selected) selected.classList.remove("sel");
+      selected = sl; sl.classList.add("sel");
+    });
+  });
+  function chip(v){
+    var all = bankEl.querySelectorAll(".chip");
+    for (var i = 0; i < all.length; i++) { if (all[i].getAttribute("data-v") === v) return all[i]; }
+    return null;
+  }
+  function fill(sl, v){
+    sl.setAttribute("data-v", v); sl.textContent = v;
+    sl.classList.remove("ok","no","sel");
+    var c = chip(v); if (c) c.classList.add("used");
+    store[sl.getAttribute("data-i")] = v; save();
+  }
+  function clear(sl){
+    var v = sl.getAttribute("data-v");
+    if (v) { var c = chip(v); if (c) c.classList.remove("used"); }
+    sl.removeAttribute("data-v"); sl.innerHTML = "&nbsp;";
+    sl.classList.remove("ok","no","sel");
+    delete store[sl.getAttribute("data-i")]; save();
+  }
+  function lockGiven(){
+    locked.forEach(function(i){
+      var sl = slots[i];
+      if (!sl) return;
+      fill(sl, cfg.answers[i]);
+      sl.classList.add("lock");
+    });
+  }
+  Array.prototype.forEach.call(slots, function(sl){
+    var i = parseInt(sl.getAttribute("data-i"), 10);
+    if (isLocked(i)) return;
+    var v = store[sl.getAttribute("data-i")];
+    if (v) fill(sl, v);
+  });
+  lockGiven();
+  var total = slots.length - locked.length;
+  el(cfg.score).textContent = "0 / " + total + " correct";
+  el("chk-" + cfg.key).addEventListener("click", function(){
+    var right = 0;
+    Array.prototype.forEach.call(slots, function(sl){
+      var i = parseInt(sl.getAttribute("data-i"), 10);
+      if (isLocked(i)) return;
+      sl.classList.remove("ok","no");
+      var v = sl.getAttribute("data-v");
+      if (!v) return;
+      if (v === cfg.answers[i]) { sl.classList.add("ok"); right++; } else sl.classList.add("no");
+    });
+    el(cfg.score).textContent = right + " / " + total + " correct";
+  });
+  el("ans-" + cfg.key).addEventListener("click", function(){
+    Array.prototype.forEach.call(slots, function(sl){
+      if (isLocked(parseInt(sl.getAttribute("data-i"), 10))) return;
+      clear(sl);
+    });
+    Array.prototype.forEach.call(slots, function(sl){
+      var i = parseInt(sl.getAttribute("data-i"), 10);
+      if (isLocked(i)) return;
+      fill(sl, cfg.answers[i]); sl.classList.add("ok");
+    });
+    el(cfg.score).textContent = total + " / " + total + " correct";
+  });
+  el("rst-" + cfg.key).addEventListener("click", function(){
+    Array.prototype.forEach.call(slots, function(sl){
+      if (isLocked(parseInt(sl.getAttribute("data-i"), 10))) return;
+      clear(sl);
+    });
+    selected = null; el(cfg.score).textContent = "0 / " + total + " correct";
+  });
+}
+
+/* ---------- vocabulary gap rows ---------- */
+function buildVocab(items, hostId){
+  var host = el(hostId);
+  items.forEach(function(it, i){
+    var row = document.createElement("div"); row.className = "drow";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i+1);
+    var body = document.createElement("div"); body.className = "dbody";
+    var a = document.createElement("div"); a.className = "da";
+    var pre = document.createElement("span"); pre.textContent = it[0]; a.appendChild(pre);
+    var gap = document.createElement("button");
+    gap.className = "gap"; gap.innerHTML = "&nbsp;"; gap.setAttribute("data-i", String(i));
+    a.appendChild(gap);
+    var post = document.createElement("span"); post.textContent = it[2]; a.appendChild(post);
+    body.appendChild(a);
+    row.appendChild(n); row.appendChild(body);
+    host.appendChild(row);
+  });
+}
+/* text with *word* set in italics (the book's "words in italics") */
+function setRich(node, text){
+  String(text).split(/\*([^*]+)\*/).forEach(function(part, pi){
+    if (pi % 2) { var em = document.createElement("em"); em.textContent = part; node.appendChild(em); }
+    else if (part) node.appendChild(document.createTextNode(part));
+  });
+}
+function buildMatch(items, hostId){
+  var host = el(hostId);
+  items.forEach(function(c, i){
+    var row = document.createElement("div"); row.className = "mrow";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i+1);
+    var cen = document.createElement("span"); cen.className = "cen"; setRich(cen, c[0]);
+    var slot = document.createElement("button");
+    slot.className = "slot"; slot.innerHTML = "&nbsp;"; slot.setAttribute("data-i", String(i));
+    row.appendChild(n); row.appendChild(cen); row.appendChild(slot);
+    host.appendChild(row);
+  });
+}
+/* ---------- key-chunk cards: tap to show the Russian ---------- */
+Array.prototype.forEach.call(document.querySelectorAll(".ck"), function(c){
+  c.addEventListener("click", function(){
+    var r = c.querySelector(".ckru");
+    var on = !c.classList.contains("open");
+    c.classList.toggle("open", on);
+    r.textContent = on ? (c.getAttribute("data-ru") || "") : "";
+  });
+});
+
+
+/* =========================================================================
+   Everyday Reading — exercise components.
+
+   Every component is a function mk*(k, ...) where k is the section key.
+   From k the component derives all of its DOM:
+       <k>rows   host for the exercise body      (always emitted)
+       <k>bank   host for a word bank            (always emitted, hidden when empty)
+       score-<k> the score readout
+       chk-<k> / ans-<k> / rst-<k>   Check / Show answers / Reset
+   and its saved answers live in state[k] (plus state[k+"_t"] where a
+   component needs a second store).
+
+   `given` is an array of item indexes that are pre-filled as in the book,
+   usually [0]. Pass [] when the book gives nothing away. Given items are
+   locked and are excluded from the score denominator.
+
+   Relies on el, shuffle, state, save, pairUp, buildVocab, buildMatch
+   from base.js.
+   ========================================================================= */
+
+function has(given, i) { return given.indexOf(i) > -1; }
+function denom(total, given) { return total - given.length; }
+function first(a) { return String(a).split("|")[0]; }
+function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+
+/* ---------- vocabulary: tap a gap, tap a word from the bank ---------- */
+function mkVocab(k, items, bank, given) {
+  buildVocab(items, k + "rows");
+  pairUp({ bank: k + "bank", bankItems: bank, slotSel: "#" + k + "rows .gap",
+           key: k, score: "score-" + k, store: k, locked: given,
+           answers: items.map(function (v) { return v[1]; }) });
+}
+
+/* ---------- match: tap a line, tap the ending that completes it ---------- */
+function mkMatch(k, items, bank, given) {
+  buildMatch(items, k + "rows");
+  pairUp({ bank: k + "bank", bankItems: bank, slotSel: "#" + k + "rows .slot",
+           key: k, score: "score-" + k, store: k, locked: given,
+           answers: items.map(function (m) { return m[1]; }) });
+}
+
+/* ---------- ab: multiple choice, any number of options ----------
+   items: [stem|null, [option, option, ...], correctIndex]
+   opt:   { numbered:true  label options 1. 2. instead of a. b.
+            hideNum:true   drop the round item number (use for a single item)
+            big:true       roomy cards, for paragraph-length options }        */
+function mkAB(k, items, given, opt) {
+  opt = opt || {};
+  var host = el(k + "rows"), rows = [];
+  items.forEach(function (it, i) {
+    var wrap = document.createElement("div"); wrap.className = "abrow";
+    var top = document.createElement("div"); top.className = "abtop";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var opts = document.createElement("div"); opts.className = "abopts";
+    var g = has(given, i), btns = [];
+    var letters = (opt.numbered ? "12345678" : "abcdefgh").split("");
+    it[1].forEach(function (text, oi) {
+      var b = document.createElement("button"); b.className = "abopt";
+      if (opt.big) b.classList.add("abbig");
+      var l = document.createElement("span"); l.className = "ltr";
+      l.textContent = letters[oi] + ".";
+      var t = document.createElement("span"); t.textContent = text;
+      b.appendChild(l); b.appendChild(t);
+      if (!text) b.classList.add("abpic");    // option is a picture: show the letter only
+      if (g) b.classList.add("lockab");
+      else b.addEventListener("click", function () { state[k][i] = oi; save(); paint(); });
+      btns.push(b); opts.appendChild(b);
+    });
+    if (g) state[k][i] = it[2];
+    if (it[3]) {                       // a picture the options refer to (labelled a./b. in the drawing)
+      var fig = document.createElement("img"); fig.className = "abfig"; fig.src = it[3]; fig.alt = "";
+      opts.insertBefore(fig, opts.firstChild);
+    }
+    if (it[0]) {
+      var sh = document.createElement("div"); sh.className = "abstem";
+      // *word* in a stem is set in italics, as the book prints the target word
+      it[0].split(/\*([^*]+)\*/).forEach(function (part, pi) {
+        if (pi % 2) { var em = document.createElement("em"); em.textContent = part; sh.appendChild(em); }
+        else if (part) sh.appendChild(document.createTextNode(part));
+      });
+      opts.insertBefore(sh, opts.firstChild);
+    }
+    if (!opt.hideNum) top.appendChild(n);
+    top.appendChild(opts);
+    wrap.appendChild(top);
+    host.appendChild(wrap);
+    rows.push({ btns: btns, correct: it[2], given: g, i: i });
+  });
+  var total = denom(items.length, given);
+  function paint(mark) {
+    rows.forEach(function (r) {
+      r.btns.forEach(function (b) { b.classList.remove("sel", "ok", "no"); });
+      var pick = state[k][r.i];
+      if (r.given) { r.btns[r.correct].classList.add("ok"); return; }
+      if (!r.btns[pick]) return;                 /* nothing picked, or stale saved data */
+      if (mark) r.btns[pick].classList.add(pick === r.correct ? "ok" : "no");
+      else r.btns[pick].classList.add("sel");
+    });
+  }
+  function score(mark) {
+    var right = 0;
+    rows.forEach(function (r) { if (!r.given && state[k][r.i] === r.correct) right++; });
+    paint(mark);
+    el("score-" + k).textContent = right + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { state[k][r.i] = r.correct; });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { if (!r.given) delete state[k][r.i]; });
+    save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- ww: one word in each sentence is wrong ----------
+   items: [sentence, wrongToken, correction]
+   wrongToken must be a token of sentence.split(" ") exactly, punctuation
+   included ("floor." not "floor"). Both the strike and the typed
+   correction must be right for the item to score.                          */
+function mkWW(k, items, given) {
+  var host = el(k + "rows"), rows = [], T = k + "_t";
+  if (!state[T]) state[T] = {};
+  items.forEach(function (it, i) {
+    var wrap = document.createElement("div"); wrap.className = "wrow";
+    var top = document.createElement("div"); top.className = "wtop";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var sent = document.createElement("span"); sent.className = "wsent";
+    var g = has(given, i), toks = [];
+    it[0].split(" ").forEach(function (word, wi) {
+      if (wi) sent.appendChild(document.createTextNode(" "));
+      var t = document.createElement("span"); t.className = "wtok"; t.textContent = word;
+      t.setAttribute("data-w", word);
+      if (g) { if (word === it[1]) t.classList.add("lockw"); }
+      else t.addEventListener("click", function () {
+        state[T][i] = (state[T][i] === word) ? "" : word; save(); paint();
+      });
+      toks.push(t); sent.appendChild(t);
+    });
+    var fix = document.createElement("div"); fix.className = "wfix";
+    var ar = document.createElement("span"); ar.className = "arrow"; ar.innerHTML = "&#8594;";
+    var inp = document.createElement("input"); inp.type = "text";
+    inp.setAttribute("aria-label", "Correct word for sentence " + (i + 1));
+    if (g) { inp.value = it[2]; inp.readOnly = true; inp.classList.add("lock"); state[T][i] = it[1]; }
+    else {
+      inp.value = state[k][i] || "";
+      inp.addEventListener("input", function () {
+        inp.classList.remove("ok", "no"); state[k][i] = inp.value; save();
+      });
+    }
+    fix.appendChild(ar); fix.appendChild(inp);
+    top.appendChild(n); top.appendChild(sent);
+    wrap.appendChild(top); wrap.appendChild(fix);
+    host.appendChild(wrap);
+    rows.push({ toks: toks, inp: inp, given: g, i: i, bad: it[1], fix: it[2] });
+  });
+  var total = denom(items.length, given);
+  function paint(mark) {
+    rows.forEach(function (r) {
+      if (r.given) return;
+      r.toks.forEach(function (t) {
+        t.classList.remove("struck", "ok", "no");
+        if (state[T][r.i] !== t.getAttribute("data-w")) return;
+        if (mark) t.classList.add(t.getAttribute("data-w") === r.bad ? "ok" : "no");
+        else t.classList.add("struck");
+      });
+      if (!mark) r.inp.classList.remove("ok", "no");
+    });
+  }
+  function score(mark) {
+    var right = 0;
+    rows.forEach(function (r) {
+      if (r.given) return;
+      var wordOk = state[T][r.i] === r.bad, fixOk = norm(r.inp.value) === norm(r.fix);
+      if (wordOk && fixOk) right++;
+      if (mark) {
+        r.inp.classList.remove("ok", "no");
+        if (r.inp.value) r.inp.classList.add(fixOk ? "ok" : "no");
+      }
+    });
+    paint(mark);
+    el("score-" + k).textContent = right + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) {
+      if (r.given) return;
+      state[T][r.i] = r.bad; state[k][r.i] = r.fix; r.inp.value = r.fix;
+    });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) {
+      if (r.given) return;
+      state[T][r.i] = ""; delete state[k][r.i];
+      r.inp.value = ""; r.inp.classList.remove("ok", "no");
+    });
+    save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- oo: one word in each group does not belong ----------
+   groups: [[word, word, ...], oddIndex]   any group size                   */
+function mkOO(k, groups, given) {
+  var host = el(k + "rows"), cols = [];
+  host.classList.add("oogrid");
+  groups.forEach(function (it, gi) {
+    var col = document.createElement("div"); col.className = "oocol";
+    var g = has(given, gi), words = [];
+    it[0].forEach(function (word, wi) {
+      var b = document.createElement("button"); b.className = "ooword"; b.textContent = word;
+      if (g) { if (wi === it[1]) b.classList.add("lockw"); }
+      else b.addEventListener("click", function () {
+        state[k][gi] = (state[k][gi] === wi) ? -1 : wi; save(); paint();
+      });
+      words.push(b); col.appendChild(b);
+    });
+    if (g) state[k][gi] = it[1];
+    host.appendChild(col);
+    cols.push({ words: words, odd: it[1], given: g, gi: gi });
+  });
+  var total = denom(groups.length, given);
+  function paint(mark) {
+    cols.forEach(function (c) {
+      if (c.given) return;
+      c.words.forEach(function (b, wi) {
+        b.classList.remove("sel", "ok", "no");
+        if (state[k][c.gi] !== wi) return;
+        if (mark) b.classList.add(wi === c.odd ? "ok" : "no");
+        else b.classList.add("sel");
+      });
+    });
+  }
+  function score(mark) {
+    var right = 0;
+    cols.forEach(function (c) { if (!c.given && state[k][c.gi] === c.odd) right++; });
+    paint(mark);
+    el("score-" + k).textContent = right + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    cols.forEach(function (c) { state[k][c.gi] = c.odd; });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    cols.forEach(function (c) { if (!c.given) state[k][c.gi] = -1; });
+    save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- cloze: typed gaps in flowing text ----------
+   parts:   ["text ", null, " more text ", null, ...]   null = a gap
+   answers: one string per gap, in order. "\n\n" in a part breaks a line.    */
+function mkCloze(k, parts, answers, given) {
+  var host = el(k + "rows"), boxes = [], gi = 0;
+  host.classList.add("cloze");
+  parts.forEach(function (part) {
+    if (part !== null) { host.appendChild(document.createTextNode(part)); return; }
+    var i = gi++, g = has(given, i);
+    var inp = document.createElement("input"); inp.type = "text";
+    inp.setAttribute("aria-label", "Gap " + (i + 1));
+    var alen = first(answers[i]).length;                 /* long chunks get a wider gap */
+    if (alen > 12) inp.style.width = Math.min(300, alen * 10 + 30) + "px";
+    if (g) { inp.value = first(answers[i]); inp.readOnly = true; inp.classList.add("lock"); }
+    else {
+      inp.value = state[k][i] || "";
+      (function (inp, i) {
+        inp.addEventListener("input", function () {
+          inp.classList.remove("ok", "no"); state[k][i] = inp.value; save();
+        });
+      })(inp, i);
+    }
+    boxes.push({ inp: inp, i: i, given: g });
+    host.appendChild(inp);
+  });
+  var total = denom(answers.length, given);
+  function score(mark) {
+    var right = 0;
+    boxes.forEach(function (b) {
+      if (b.given) return;
+      // "win|get" = either answer is right; Show answers fills the first
+      var good = String(answers[b.i]).split("|").some(function (alt) { return norm(b.inp.value) === norm(alt); });
+      if (good) right++;
+      if (mark) {
+        b.inp.classList.remove("ok", "no");
+        if (b.inp.value) b.inp.classList.add(good ? "ok" : "no");
+      }
+    });
+    el("score-" + k).textContent = right + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    boxes.forEach(function (b) {
+      if (b.given) return;
+      b.inp.value = first(answers[b.i]); state[k][b.i] = b.inp.value;
+    });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    boxes.forEach(function (b) {
+      if (b.given) return;
+      b.inp.value = ""; b.inp.classList.remove("ok", "no"); delete state[k][b.i];
+    });
+    save();
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- choice: tap the right word inside the sentence ----------
+   items: [textBefore, [option, option, ...], correctIndex, textAfter]       */
+function mkChoice(k, items, given) {
+  var host = el(k + "rows"), rows = [];
+  items.forEach(function (it, i) {
+    var wrap = document.createElement("div"); wrap.className = "chrow";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var sent = document.createElement("span"); sent.className = "chsent";
+    if (it[0]) sent.appendChild(document.createTextNode(it[0]));
+    var g = has(given, i), opts = [];
+    it[1].forEach(function (text, oi) {
+      if (oi) {
+        var sp = document.createElement("span"); sp.className = "chslash";
+        sp.textContent = "/"; sent.appendChild(sp);
+      }
+      var b = document.createElement("button"); b.className = "chopt"; b.textContent = text;
+      if (g) b.classList.add("lockc");
+      else b.addEventListener("click", function () { state[k][i] = oi; save(); paint(); });
+      opts.push(b); sent.appendChild(b);
+    });
+    if (it[3]) sent.appendChild(document.createTextNode(it[3]));
+    if (g) state[k][i] = it[2];
+    wrap.appendChild(n); wrap.appendChild(sent);
+    host.appendChild(wrap);
+    rows.push({ opts: opts, right: it[2], given: g, i: i });
+  });
+  var total = denom(items.length, given);
+  function paint(mark) {
+    rows.forEach(function (r) {
+      r.opts.forEach(function (b) { b.classList.remove("sel", "ok", "no"); });
+      var pick = state[k][r.i];
+      if (r.given) { r.opts[r.right].classList.add("ok"); return; }
+      if (!r.opts[pick]) return;                 /* nothing picked, or stale saved data */
+      if (mark) r.opts[pick].classList.add(pick === r.right ? "ok" : "no");
+      else r.opts[pick].classList.add("sel");
+    });
+  }
+  function score(mark) {
+    var right = 0;
+    rows.forEach(function (r) { if (!r.given && state[k][r.i] === r.right) right++; });
+    paint(mark);
+    el("score-" + k).textContent = right + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { state[k][r.i] = r.right; });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { if (!r.given) delete state[k][r.i]; });
+    save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- sort: put each line in the right column ----------
+   cols:  ["column A", "column B"]
+   items: [sentence, columnIndex]                                           */
+function mkSort(k, cols, items) {
+  var bankHost = el(k + "bank"), colHost = el(k + "rows");
+  bankHost.className = "sortbank";
+  colHost.classList.add("sortwrap");
+  var chips = [], drops = [], picked = -1;
+  cols.forEach(function (name, ci) {
+    var col = document.createElement("div"); col.className = "sortcol";
+    var h = document.createElement("h3"); h.textContent = name;
+    var drop = document.createElement("div"); drop.className = "sortdrop";
+    drop.addEventListener("click", function () {
+      if (picked < 0) return;
+      state[k][picked] = ci; picked = -1; save(); paint();
+    });
+    col.appendChild(h); col.appendChild(drop);
+    colHost.appendChild(col);
+    drops.push(drop);
+  });
+  items.forEach(function (it, i) {
+    var b = document.createElement("button"); b.className = "sortchip";
+    b.textContent = it[0];
+    b.addEventListener("click", function () {
+      if (state[k][i] !== undefined) { delete state[k][i]; picked = -1; save(); paint(); return; }
+      picked = (picked === i) ? -1 : i;
+      paint();
+    });
+    chips.push({ b: b, i: i, col: it[1] });
+    bankHost.appendChild(b);
+  });
+  function paint(mark) {
+    drops.forEach(function (d) { while (d.firstChild) d.removeChild(d.firstChild); });
+    chips.forEach(function (c) {
+      c.b.classList.remove("sel", "ok", "no", "placed");
+      var where = state[k][c.i];
+      if (!drops[where]) {                       /* not placed yet, or stale saved data */
+        if (picked === c.i) c.b.classList.add("sel");
+        bankHost.appendChild(c.b);
+        return;
+      }
+      c.b.classList.add("placed");
+      if (mark) c.b.classList.add(where === c.col ? "ok" : "no");
+      drops[where].appendChild(c.b);
+    });
+  }
+  function score(mark) {
+    var right = 0;
+    chips.forEach(function (c) { if (state[k][c.i] === c.col) right++; });
+    paint(mark);
+    el("score-" + k).textContent = right + " / " + chips.length + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    chips.forEach(function (c) { state[k][c.i] = c.col; });
+    picked = -1; save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; picked = -1; save(); paint(false);
+    el("score-" + k).textContent = "0 / " + chips.length + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + chips.length + " correct";
+}
+
+/* ---------- pick: check every statement that is true ----------
+   Scored out of the number of statements that SHOULD be ticked. A wrong
+   tick cancels a right one, so an untouched list reads 0, and ticking
+   everything does not pass.                                               */
+function mkMulti(k, items, given) {
+  /* items: [stem, [opts], [correct indexes]]; a question scores only if exactly the right options are ticked */
+  var host = el(k + "rows"), qs = [];
+  items.forEach(function (it, qi) {
+    var g = has(given, qi);
+    var box = document.createElement("div"); box.className = "multiq";
+    var st = document.createElement("p"); st.className = "multistem"; st.textContent = (qi + 1) + ". " + it[0];
+    box.appendChild(st);
+    var list = document.createElement("div"); list.className = "picklist";
+    var rows = [];
+    it[1].forEach(function (text, oi) {
+      var b = document.createElement("button"); b.className = "pickrow";
+      var mark = document.createElement("span"); mark.className = "pickbox";
+      var t = document.createElement("span"); t.textContent = String.fromCharCode(97 + oi) + ". " + text;
+      b.appendChild(mark); b.appendChild(t);
+      var key = qi + "-" + oi, right = it[2].indexOf(oi) > -1;
+      if (g) { b.disabled = true; }
+      else b.addEventListener("click", function () { state[k][key] = state[k][key] ? 0 : 1; save(); paint(false); });
+      rows.push({ b: b, box: mark, key: key, right: right });
+      list.appendChild(b);
+    });
+    box.appendChild(list); host.appendChild(box);
+    qs.push({ rows: rows, given: g });
+  });
+  var total = denom(items.length, given);
+  function on(r, q) { return q.given ? r.right : !!state[k][r.key]; }
+  function paint(mark) {
+    qs.forEach(function (q) {
+      q.rows.forEach(function (r) {
+        var o = on(r, q);
+        r.b.classList.remove("on", "ok", "no");
+        r.box.textContent = o ? "✓" : "";
+        if (o) r.b.classList.add("on");
+        if (q.given && r.right) r.b.classList.add("ok");
+        if (mark && !q.given) {
+          if (o) r.b.classList.add(r.right ? "ok" : "no");
+          else if (r.right) r.b.classList.add("no");
+        }
+      });
+    });
+  }
+  function score(mark) {
+    var n = 0;
+    qs.forEach(function (q) {
+      if (q.given) return;
+      if (q.rows.every(function (r) { return on(r, q) === r.right; })) n++;
+    });
+    paint(mark);
+    el("score-" + k).textContent = n + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    qs.forEach(function (q) { q.rows.forEach(function (r) { state[k][r.key] = r.right ? 1 : 0; }); });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ================= B1 additions: writing boxes, voice recording, picture matching, send to teacher ================= */
+var WRITE_REG = [], REC_REG = [];
+
+/* ---------- sentence frames: a short list of starters the student can follow ---------- */
+function framesBox(frames, ta, getYN) {
+  var fb = document.createElement("div"); fb.className = "frames";
+  var lab = document.createElement("span"); lab.className = "flab"; lab.textContent = "You can use:";
+  fb.appendChild(lab);
+  var ul = document.createElement("ul");
+  frames.forEach(function (f) { var li = document.createElement("li"); setRich(li, f); ul.appendChild(li); });
+  fb.appendChild(ul);
+  if (ta) {
+    var b = document.createElement("button"); b.className = "fpaste"; b.textContent = "Copy the frames into my answer";
+    b.addEventListener("click", function () {
+      var fs = frames, yn = getYN ? getYN() : "";
+      if (yn) fs = frames.filter(function (f) { return f.indexOf(yn + ":") === 0; }).map(function (f) { return f.slice(yn.length + 1).trim(); });
+      var t = fs.map(function (f) { return f.replace(/\*/g, ""); }).join("\n");
+      ta.value = ta.value.trim() ? ta.value.replace(/\s+$/, "") + "\n" + t : t;
+      ta.dispatchEvent(new Event("input")); ta.focus();
+    });
+    fb.appendChild(b);
+  }
+  return fb;
+}
+
+/* ---------- writing: items [prompt, frames|null, rows, yesNo(bool)] ---------- */
+function mkWriteBox(k, items) {
+  var host = el(k + "rows"), st = state[k], tas = [];
+  items.forEach(function (it, i) {
+    var box = document.createElement("div"); box.className = "wq";
+    var top = document.createElement("div"); top.className = "wtop";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var p = document.createElement("p"); p.className = "wprompt"; setRich(p, it[0]);
+    top.appendChild(n); top.appendChild(p); box.appendChild(top);
+    var yn = null;
+    if (it[3]) {
+      yn = document.createElement("div"); yn.className = "yn";
+      ["YES", "NO"].forEach(function (v) {
+        var b = document.createElement("button"); b.textContent = v; b.setAttribute("data-v", v);
+        if (st[i + "yn"] === v) b.classList.add("on");
+        b.addEventListener("click", function () {
+          st[i + "yn"] = st[i + "yn"] === v ? "" : v; save();
+          Array.prototype.forEach.call(yn.children, function (c) { c.classList.toggle("on", c.getAttribute("data-v") === st[i + "yn"]); });
+        });
+        yn.appendChild(b);
+      });
+      box.appendChild(yn);
+    }
+    var ta = document.createElement("textarea"); ta.className = "wta"; ta.rows = it[2] || 3;
+    ta.placeholder = it[3] ? "Explain your answer…" : "Write here…";
+    ta.value = st[i] || "";
+    ta.addEventListener("input", function () { st[i] = ta.value; save(); });
+    if (it[1] && it[1].length) box.appendChild(framesBox(it[1], ta, it[3] ? function () { return st[i + "yn"] || ""; } : null));
+    box.appendChild(ta);
+    host.appendChild(box); tas.push({ ta: ta, yn: yn });
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; st = state[k]; save();
+    tas.forEach(function (t) { t.ta.value = ""; if (t.yn) Array.prototype.forEach.call(t.yn.children, function (c) { c.classList.remove("on"); }); });
+  });
+  WRITE_REG.push({ k: k, items: items, get: function () { return state[k]; } });
+}
+
+/* ---------- voice recording (kept on this device in IndexedDB) ---------- */
+var REC_DB = null, REC_MAX = 180;
+function recDB(cb) {
+  if (REC_DB) return cb(REC_DB);
+  try {
+    var rq = indexedDB.open("everyday-reading-recordings", 1);
+    rq.onupgradeneeded = function () { rq.result.createObjectStore("rec"); };
+    rq.onsuccess = function () { REC_DB = rq.result; cb(REC_DB); };
+    rq.onerror = function () { cb(null); };
+  } catch (e) { cb(null); }
+}
+function recPut(key, val) { recDB(function (db) { if (!db) return; try { db.transaction("rec", "readwrite").objectStore("rec").put(val, key); } catch (e) {} }); }
+function recDel(key) { recDB(function (db) { if (!db) return; try { db.transaction("rec", "readwrite").objectStore("rec").delete(key); } catch (e) {} }); }
+function recGet(key, cb) { recDB(function (db) { if (!db) return cb(null); try { var r = db.transaction("rec").objectStore("rec").get(key); r.onsuccess = function () { cb(r.result || null); }; r.onerror = function () { cb(null); }; } catch (e) { cb(null); } }); }
+function recMime() {
+  if (!window.MediaRecorder) return "";
+  var c = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus"];
+  for (var i = 0; i < c.length; i++) { try { if (MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch (e) {} }
+  return "";
+}
+function recExt(type) { return /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm"; }
+function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+var REC_ACTIVE = null;
+
+function mkRec(k, items) {
+  var host = el(k + "rows"), sec = { k: k, items: items, slots: [] };
+  items.forEach(function (it, i) {
+    var key = LSKEY + "|" + k + "|" + i;
+    var box = document.createElement("div"); box.className = "rq";
+    var top = document.createElement("div"); top.className = "wtop";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var p = document.createElement("p"); p.className = "wprompt"; setRich(p, it[0]);
+    top.appendChild(n); top.appendChild(p); box.appendChild(top);
+    if (it[1] && it[1].length) box.appendChild(framesBox(it[1], null));
+    var bar = document.createElement("div"); bar.className = "rbar";
+    var go = document.createElement("button"); go.className = "rbtn"; go.innerHTML = '<span class="rdot"></span>Record';
+    var tm = document.createElement("span"); tm.className = "rtime";
+    var au = document.createElement("audio"); au.controls = true; au.className = "raud";
+    var dl = document.createElement("button"); dl.className = "btn ghost rsm"; dl.textContent = "Download";
+    var del = document.createElement("button"); del.className = "btn ghost rsm"; del.textContent = "Delete";
+    var msg = document.createElement("p"); msg.className = "rmsg";
+    bar.appendChild(go); bar.appendChild(tm); bar.appendChild(au); bar.appendChild(dl); bar.appendChild(del);
+    box.appendChild(bar); box.appendChild(msg); host.appendChild(box);
+    var slot = { k: k, i: i, prompt: it[0], rec: null };
+    sec.slots.push(slot);
+    var mr = null, chunks = [], t0 = 0, tick = null, stream = null;
+    function show() {
+      var has = !!slot.rec;
+      au.style.display = dl.style.display = del.style.display = has ? "" : "none";
+      if (has) { au.src = URL.createObjectURL(slot.rec.blob); tm.textContent = mmss(slot.rec.dur); go.innerHTML = '<span class="rdot"></span>Record again'; }
+      else { au.removeAttribute("src"); tm.textContent = ""; go.innerHTML = '<span class="rdot"></span>Record'; }
+      updateSend();
+    }
+    function stop() { if (mr && mr.state !== "inactive") mr.stop(); }
+    go.addEventListener("click", function () {
+      msg.textContent = "";
+      if (mr && mr.state === "recording") { stop(); return; }
+      if (REC_ACTIVE && REC_ACTIVE !== stop) REC_ACTIVE();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+        msg.textContent = "Recording doesn’t work here. Open this lesson in Chrome or Safari (not inside Telegram or a file preview) and try again.";
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        stream = s; chunks = [];
+        var mime = recMime();
+        try { mr = mime ? new MediaRecorder(s, { mimeType: mime }) : new MediaRecorder(s); } catch (e) { mr = new MediaRecorder(s); }
+        mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        mr.onstop = function () {
+          clearInterval(tick); REC_ACTIVE = null;
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          box.classList.remove("live");
+          var type = mr.mimeType || (chunks[0] && chunks[0].type) || "audio/webm";
+          var blob = new Blob(chunks, { type: type });
+          if (blob.size < 500) { msg.textContent = "Nothing was recorded. Please try again."; show(); return; }
+          slot.rec = { blob: blob, type: type, dur: (Date.now() - t0) / 1000, ts: Date.now() };
+          recPut(key, slot.rec); show();
+        };
+        mr.start(); t0 = Date.now(); REC_ACTIVE = stop;
+        box.classList.add("live"); go.innerHTML = '<span class="rsq"></span>Stop';
+        au.style.display = dl.style.display = del.style.display = "none";
+        tm.textContent = "0:00";
+        tick = setInterval(function () {
+          var s2 = (Date.now() - t0) / 1000; tm.textContent = mmss(s2);
+          if (s2 >= REC_MAX) stop();
+        }, 250);
+      }).catch(function () {
+        msg.textContent = "The microphone is blocked. Allow microphone access for this page in your browser settings, then tap Record again.";
+      });
+    });
+    dl.addEventListener("click", function () { if (slot.rec) downloadBlob(slot.rec.blob, recName(slot)); });
+    del.addEventListener("click", function () { slot.rec = null; recDel(key); show(); });
+    recGet(key, function (v) { if (v && v.blob) slot.rec = v; show(); });
+  });
+  REC_REG.push(sec);
+}
+
+/* ---------- picture matching: items [imageURI, answer] ---------- */
+function mkPicMatch(k, items, bank, given) {
+  var host = el(k + "rows");
+  items.forEach(function (c, i) {
+    var row = document.createElement("div"); row.className = "mrow picrow";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var im = document.createElement("img"); im.className = "pic"; im.src = c[0]; im.alt = "Picture " + (i + 1);
+    var slot = document.createElement("button"); slot.className = "slot"; slot.innerHTML = "&nbsp;"; slot.setAttribute("data-i", String(i));
+    row.appendChild(n); row.appendChild(im); row.appendChild(slot); host.appendChild(row);
+  });
+  pairUp({ bank: k + "bank", bankItems: bank, slotSel: "#" + k + "rows .slot", key: k, score: "score-" + k, store: k, locked: given,
+           answers: items.map(function (m) { return m[1]; }) });
+}
+
+/* ---------- send to teacher ---------- */
+function downloadBlob(blob, name) {
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function studentName() { return ((state.send && state.send.name) || "").trim(); }
+function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9а-яіїєґё]+/gi, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
+function recName(slot) {
+  var nm = studentName() ? slug(studentName()) + "_" : "";
+  var title = (el(slot.k + "rows").closest("section").querySelector("h2") || {}).textContent || slot.k;
+  return nm + FILE_TAG + "_" + slug(title) + "-" + (slot.i + 1) + "." + recExt(slot.rec.type);
+}
+function allRecs() {
+  var out = [];
+  REC_REG.forEach(function (s) { s.slots.forEach(function (sl) { if (sl.rec) out.push(sl); }); });
+  return out;
+}
+function homeworkText() {
+  var L = [LESSON_TITLE, "Student: " + (studentName() || "—"), "Date: " + new Date().toLocaleDateString(), ""];
+  var sc = [];
+  Array.prototype.forEach.call(document.querySelectorAll(".panel section.task"), function (s) {
+    var scEl = s.querySelector(".score[id^=score-]"), h = s.querySelector("h2");
+    if (scEl && h && /correct/.test(scEl.textContent)) sc.push("  " + h.textContent.trim() + ": " + scEl.textContent.trim());
+  });
+  if (sc.length) { L.push("SCORES (after Check)"); L = L.concat(sc); L.push(""); }
+  L.push("WRITTEN ANSWERS");
+  WRITE_REG.forEach(function (w) {
+    var st = w.get(), title = (el(w.k + "rows").closest("section").querySelector("h2") || {}).textContent || w.k;
+    L.push(""); L.push("— " + title.trim() + " —");
+    w.items.forEach(function (it, i) {
+      var ans = (st[i] || "").trim(), yn = st[i + "yn"] || "";
+      L.push((i + 1) + ". " + it[0].replace(/\*/g, "") + (yn ? "  [" + yn + "]" : ""));
+      L.push(ans ? ans.replace(/^/gm, "   ") : "   (no answer)");
+    });
+  });
+  var r = allRecs();
+  DRAW_REG.forEach(function (d) { if (d.file()) { L.push(""); L.push("DRAWING: " + d.name() + " (sent as a picture)"); } });
+  L.push(""); L.push("RECORDINGS: " + r.length + (r.length ? " (sent as separate audio files)" : ""));
+  r.forEach(function (sl) { L.push("  • " + recName(sl)); });
+  return L.join("\n");
+}
+function updateSend() {
+  var w = 0, tot = 0;
+  WRITE_REG.forEach(function (x) { var st = x.get(); x.items.forEach(function (it, i) { tot++; if ((st[i] || "").trim()) w++; }); });
+  var rt = 0; REC_REG.forEach(function (s) { rt += s.slots.length; });
+  var r = allRecs().length;
+  if (el("sendStat")) el("sendStat").innerHTML =
+    "<b>" + w + "</b> of " + tot + " written answers &nbsp;·&nbsp; <b>" + r + "</b> of " + rt + " recordings";
+  if (el("sendRecList")) {
+    var lst = el("sendRecList"); lst.innerHTML = "";
+    allRecs().forEach(function (sl) {
+      var li = document.createElement("li"); li.textContent = recName(sl) + " (" + mmss(sl.rec.dur) + ")"; lst.appendChild(li);
+    });
+  }
+}
+function mkSend() {
+  state.send = state.send || {};
+  var nm = el("sendName"); nm.value = state.send.name || "";
+  nm.addEventListener("input", function () { state.send.name = nm.value; save(); updateSend(); });
+  function note(t) { el("sendMsg").textContent = t; }
+  el("sendCopy").addEventListener("click", function () {
+    var t = homeworkText();
+    (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject())
+      .then(function () { note("Copied. Paste it into a message to your teacher."); })
+      .catch(function () { el("sendPreview").value = t; el("sendPreview").style.display = "block"; el("sendPreview").select(); note("Select the text below and copy it."); });
+  });
+  el("sendTxt").addEventListener("click", function () {
+    downloadBlob(new Blob([homeworkText()], { type: "text/plain;charset=utf-8" }), (studentName() ? slug(studentName()) + "_" : "") + FILE_TAG + "_written.txt");
+  });
+  el("sendShare").addEventListener("click", function () {
+    var t = homeworkText(), r = allRecs();
+    var files = [new File([t], (studentName() ? slug(studentName()) + "_" : "") + FILE_TAG + "_written.txt", { type: "text/plain" })];
+    r.forEach(function (sl) { files.push(new File([sl.rec.blob], recName(sl), { type: sl.rec.type.split(";")[0] })); });
+    DRAW_REG.forEach(function (d) { var f = d.file(); if (f) files.push(f); });
+    if (navigator.canShare && navigator.canShare({ files: files })) {
+      navigator.share({ files: files, title: LESSON_TITLE }).then(function () { note("Sent."); }).catch(function () {});
+    } else if (navigator.share) {
+      navigator.share({ title: LESSON_TITLE, text: t }).then(function () { note("Text sent. Now download the recordings and attach them."); }).catch(function () {});
+    } else {
+      note("Sharing isn’t available in this browser. Use “Download everything” and attach the files to a message.");
+    }
+  });
+  el("sendAll").addEventListener("click", function () {
+    el("sendTxt").click();
+    allRecs().forEach(function (sl, j) { setTimeout(function () { downloadBlob(sl.rec.blob, recName(sl)); }, 600 * (j + 1)); });
+    DRAW_REG.forEach(function (d, j) { var f = d.file(); if (f) setTimeout(function () { downloadBlob(f, f.name); }, 600 * (allRecs().length + j + 1)); });
+  });
+  updateSend();
+  document.addEventListener("input", function (e) { if (e.target.classList && e.target.classList.contains("wta")) updateSend(); });
+}
+
+function mkPick(k, lead, options, answers) {
+  var host = el(k + "rows"), rows = [];
+  if (lead) {
+    var p = document.createElement("p"); p.className = "picklead"; p.textContent = lead;
+    host.appendChild(p);
+  }
+  var list = document.createElement("div"); list.className = "picklist";
+  options.forEach(function (text, i) {
+    var b = document.createElement("button"); b.className = "pickrow";
+    var box = document.createElement("span"); box.className = "pickbox";
+    var t = document.createElement("span"); t.textContent = text;
+    b.appendChild(box); b.appendChild(t);
+    b.addEventListener("click", function () {
+      state[k][i] = state[k][i] ? 0 : 1; save(); paint();
+    });
+    rows.push({ b: b, box: box, i: i, right: answers.indexOf(i) > -1 });
+    list.appendChild(b);
+  });
+  host.appendChild(list);
+  var total = answers.length;
+  function paint(mark) {
+    rows.forEach(function (r) {
+      var on = !!state[k][r.i];
+      r.b.classList.remove("on", "ok", "no");
+      r.box.textContent = on ? "✓" : "";
+      if (on) r.b.classList.add("on");
+      if (mark && on) r.b.classList.add(r.right ? "ok" : "no");
+      if (mark && !on && r.right) r.b.classList.add("no");
+    });
+  }
+  function score(mark) {
+    var hit = 0, miss = 0;
+    rows.forEach(function (r) {
+      if (!state[k][r.i]) return;
+      if (r.right) hit++; else miss++;
+    });
+    paint(mark);
+    el("score-" + k).textContent = Math.max(0, hit - miss) + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { state[k][r.i] = r.right ? 1 : 0; });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- summaryedit: find the mistakes in a retelling ----------
+   paras: paragraphs of text in which each mistake is written {wrong|right}.
+   EVERY word is tappable, so the student has to hunt; striking a correct
+   word is marked wrong. The student strikes the word and types the fix.    */
+function mkSummaryEdit(k, paras, given) {
+  var host = el(k + "rows"), items = [], gi = 0, T = k + "_t";
+  host.classList.add("summary");
+  if (!state[T]) state[T] = {};
+  paras.forEach(function (para) {
+    var p = document.createElement("p");
+    para.split(" ").forEach(function (chunk, ci) {
+      if (ci) p.appendChild(document.createTextNode(" "));
+      var m = /^(.*)\{([^|]+)\|([^}]+)\}(.*)$/.exec(chunk);
+      if (!m) {
+        var t = document.createElement("span"); t.className = "stok";
+        t.textContent = chunk; t.setAttribute("data-w", chunk);
+        p.appendChild(t);
+        items.push({ tok: t, bad: false });
+        return;
+      }
+      var i = gi++;
+      if (m[1]) p.appendChild(document.createTextNode(m[1]));
+      var tok = document.createElement("span"); tok.className = "stok";
+      tok.textContent = m[2]; tok.setAttribute("data-w", m[2]);
+      p.appendChild(tok);
+      var inp = document.createElement("input"); inp.type = "text"; inp.className = "sfix";
+      inp.setAttribute("aria-label", "Correct word for " + m[2]);
+      p.appendChild(inp);
+      if (m[4]) p.appendChild(document.createTextNode(m[4]));
+      items.push({ tok: tok, inp: inp, bad: true, i: i, fix: m[3] });
+    });
+    host.appendChild(p);
+  });
+  var bads = items.filter(function (x) { return x.bad; });
+  bads.forEach(function (r) {
+    if (has(given, r.i)) {
+      r.tok.classList.add("lockw");
+      r.inp.value = r.fix; r.inp.readOnly = true; r.inp.classList.add("ok");
+      state[T][r.i] = r.tok.getAttribute("data-w");
+    } else {
+      r.inp.value = state[k][r.i] || "";
+      r.inp.addEventListener("input", function () {
+        r.inp.classList.remove("ok", "no"); state[k][r.i] = r.inp.value; save();
+      });
+    }
+  });
+  items.forEach(function (x, xi) {
+    if (x.bad && has(given, x.i)) return;
+    x.tok.addEventListener("click", function () {
+      var w = x.tok.getAttribute("data-w");
+      var key = x.bad ? x.i : ("x" + xi);
+      if (state[T][key] === w) delete state[T][key]; else state[T][key] = w;
+      save(); paint();
+    });
+  });
+  var total = denom(bads.length, given);
+  function paint(mark) {
+    items.forEach(function (x, xi) {
+      if (x.bad && has(given, x.i)) return;
+      x.tok.classList.remove("struck", "ok", "no");
+      var key = x.bad ? x.i : ("x" + xi);
+      if (state[T][key] !== x.tok.getAttribute("data-w")) return;
+      if (mark) x.tok.classList.add(x.bad ? "ok" : "no");
+      else x.tok.classList.add("struck");
+    });
+    if (!mark) bads.forEach(function (r) {
+      if (!has(given, r.i)) r.inp.classList.remove("ok", "no");
+    });
+  }
+  function score(mark) {
+    var right = 0;
+    bads.forEach(function (r) {
+      if (has(given, r.i)) return;
+      var struck = state[T][r.i] === r.tok.getAttribute("data-w");
+      var fixOk = norm(r.inp.value) === norm(r.fix);
+      if (struck && fixOk) right++;
+      if (mark) {
+        r.inp.classList.remove("ok", "no");
+        if (r.inp.value) r.inp.classList.add(fixOk ? "ok" : "no");
+      }
+    });
+    paint(mark);
+    el("score-" + k).textContent = right + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    for (var key in state[T]) { if (String(key).charAt(0) === "x") delete state[T][key]; }
+    bads.forEach(function (r) {
+      if (has(given, r.i)) return;
+      state[T][r.i] = r.tok.getAttribute("data-w");
+      state[k][r.i] = r.fix; r.inp.value = r.fix;
+    });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    state[T] = {}; state[k] = {};
+    bads.forEach(function (r) {
+      if (has(given, r.i)) { state[T][r.i] = r.tok.getAttribute("data-w"); return; }
+      r.inp.value = ""; r.inp.classList.remove("ok", "no");
+    });
+    save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- qa: open answer with a sample to reveal ----------
+   items: [question, openingWords|"", sampleAnswer]   nothing is scored      */
+function mkQA(k, items, given) {
+  var host = el(k + "rows");
+  items.forEach(function (it, i) {
+    var wrap = document.createElement("div"); wrap.className = "qarow";
+    var top = document.createElement("div"); top.className = "qatop";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var t = document.createElement("span"); t.className = "t"; t.textContent = it[0];
+    top.appendChild(n); top.appendChild(t);
+    var line = document.createElement("div"); line.className = "qaline";
+    if (it[1]) {
+      var stem = document.createElement("span"); stem.className = "stem"; stem.textContent = it[1];
+      line.appendChild(stem);
+    }
+    var inp = document.createElement("input"); inp.type = "text";
+    inp.setAttribute("aria-label", "Your answer to question " + (i + 1));
+    var g = has(given, i);
+    if (g) { inp.value = it[2]; inp.readOnly = true; inp.classList.add("lock"); }
+    else {
+      inp.value = state[k][i] || "";
+      (function (inp, i) {
+        inp.addEventListener("input", function () { state[k][i] = inp.value; save(); });
+      })(inp, i);
+    }
+    line.appendChild(inp);
+    var sample = document.createElement("div"); sample.className = "sample";
+    sample.textContent = it[2];
+    if (!g) {
+      var peek = document.createElement("button"); peek.className = "peek";
+      peek.textContent = "Sample answer";
+      peek.addEventListener("click", function () { sample.classList.toggle("show"); });
+      line.appendChild(peek);
+    }
+    wrap.appendChild(top); wrap.appendChild(line);
+    if (!g) wrap.appendChild(sample);
+    host.appendChild(wrap);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; save();
+    Array.prototype.forEach.call(host.querySelectorAll("input"), function (x) {
+      if (!x.readOnly) x.value = "";
+    });
+    Array.prototype.forEach.call(host.querySelectorAll(".sample"), function (s) {
+      s.classList.remove("show");
+    });
+  });
+}
+
+/* ---------- write: the student's own sentences ----------
+   frame:   ["I like to ", ", and so does ", "."]  text around each input
+   example: the worked example from the book, or ""                         */
+function mkWrite(k, frame, example, rows) {
+  var host = el(k + "rows");
+  if (example) {
+    var eg = document.createElement("p"); eg.className = "wreg";
+    eg.appendChild(document.createTextNode("For example: " + frame[0]));
+    var b = document.createElement("b"); b.textContent = example;
+    eg.appendChild(b);
+    for (var f = 1; f < frame.length; f++) {
+      eg.appendChild(document.createTextNode(frame[f]));
+      if (f < frame.length - 1) {
+        var blank = document.createElement("span"); blank.className = "wrblank";
+        eg.appendChild(blank);
+      }
+    }
+    host.appendChild(eg);
+  }
+  for (var i = 0; i < rows; i++) {
+    (function (i) {
+      var row = document.createElement("div"); row.className = "wrrow";
+      var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+      var line = document.createElement("div"); line.className = "wrline";
+      var saved = Array.isArray(state[k][i]) ? state[k][i] : [], inputs = [];
+      frame.forEach(function (text, fi) {
+        line.appendChild(document.createTextNode(text));
+        if (fi === frame.length - 1) return;
+        var inp = document.createElement("input"); inp.type = "text";
+        inp.setAttribute("aria-label", "Sentence " + (i + 1) + ", part " + (fi + 1));
+        inp.value = saved[fi] || "";
+        inp.addEventListener("input", function () {
+          state[k][i] = inputs.map(function (x) { return x.value; });
+          save();
+        });
+        inputs.push(inp); line.appendChild(inp);
+      });
+      row.appendChild(n); row.appendChild(line);
+      host.appendChild(row);
+    })(i);
+  }
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; save();
+    Array.prototype.forEach.call(host.querySelectorAll("input"), function (x) { x.value = ""; });
+  });
+}
+
+/* ---------- letters: write the letter or letters (one or more per item) ----------
+   options: the lettered key printed above the items, e.g. ["a fire truck", ...]
+   items:   [stem, [correct option indexes]]   — an item scores only when the
+            student's set matches exactly, so under- and over-picking are wrong. */
+function mkLetters(k, options, items, given) {
+  var host = el(k + "rows"), rows = [], L = "abcdefgh".split("");
+  if (options && options.length) {
+    var keyBox = document.createElement("div"); keyBox.className = "lrkey";
+    options.forEach(function (text, oi) {
+      var s = document.createElement("span");
+      var b = document.createElement("b"); b.textContent = L[oi] + ".";
+      s.appendChild(b); s.appendChild(document.createTextNode(" " + text));
+      keyBox.appendChild(s);
+    });
+    host.appendChild(keyBox);
+  }
+  items.forEach(function (it, i) {
+    var wrap = document.createElement("div"); wrap.className = "lrrow";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var body = document.createElement("div"); body.className = "lrbody";
+    var stem = document.createElement("div"); stem.className = "lrstem"; stem.textContent = it[0];
+    var opts = document.createElement("div"); opts.className = "lropts";
+    var g = has(given, i), btns = [];
+    var want = it[1].slice().sort();
+    var own = it[2];                      // per-item options: full-width cards
+    if (own) { opts.className = "lropts lrwide"; wrap.classList.add("lrstack"); }
+    (own || options).forEach(function (text, oi) {
+      var b = document.createElement("button"); b.className = "lropt";
+      if (own) {
+        b.classList.add("wide");
+        var l = document.createElement("span"); l.className = "ltr"; l.textContent = L[oi] + ".";
+        var tt = document.createElement("span"); tt.textContent = text;
+        b.appendChild(l); b.appendChild(tt);
+      } else {
+        b.textContent = L[oi];
+        b.title = text;
+      }
+      b.setAttribute("aria-label", L[oi] + ". " + text);
+      if (g) b.classList.add("locklr");
+      else b.addEventListener("click", function () {
+        var cur = (Array.isArray(state[k][i]) ? state[k][i] : []).slice(), at = cur.indexOf(oi);
+        if (at > -1) cur.splice(at, 1); else cur.push(oi);
+        cur.sort();
+        if (cur.length) state[k][i] = cur; else delete state[k][i];
+        save(); paint(false);
+      });
+      btns.push(b); opts.appendChild(b);
+    });
+    if (g) state[k][i] = want;
+    body.appendChild(stem); body.appendChild(opts);
+    wrap.appendChild(n); wrap.appendChild(body);
+    host.appendChild(wrap);
+    rows.push({ wrap: wrap, btns: btns, want: want, given: g, i: i });
+  });
+  var total = denom(items.length, given);
+  function same(a, b) { return JSON.stringify(a || []) === JSON.stringify(b); }
+  function paint(mark) {
+    rows.forEach(function (r) {
+      r.wrap.classList.remove("lrno");
+      r.btns.forEach(function (b) { b.classList.remove("sel", "ok", "no"); });
+      var pick = state[k][r.i];
+      if (!Array.isArray(pick)) return;
+      pick = pick.filter(function (oi) { return !!r.btns[oi]; });   /* drop stale saved data */
+      if (!pick.length) return;
+      var right = same(pick, r.want);
+      pick.forEach(function (oi) {
+        var b = r.btns[oi];
+        if (r.given || (mark && right)) b.classList.add("ok");
+        else if (mark && r.want.indexOf(oi) === -1) b.classList.add("no");
+        else b.classList.add("sel");
+      });
+      if (mark && !right && !r.given) r.wrap.classList.add("lrno");
+    });
+  }
+  function score(mark) {
+    var right = 0;
+    rows.forEach(function (r) { if (!r.given && same(state[k][r.i], r.want)) right++; });
+    paint(mark);
+    el("score-" + k).textContent = right + " / " + total + " correct";
+  }
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { state[k][r.i] = r.want.slice(); });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { if (!r.given) delete state[k][r.i]; });
+    save(); paint(false);
+    el("score-" + k).textContent = "0 / " + total + " correct";
+  });
+  paint(false);
+  el("score-" + k).textContent = "0 / " + total + " correct";
+}
+
+/* ---------- wordcols: pronunciation columns, unscored ----------
+   cols: [[heading word, [words below it]], ...]. The heading is the story
+   word, underlined as in the book. Each word below is a toggle the student
+   ticks after saying it; Clear unticks them all. */
+function mkWordCols(k, cols) {
+  var host = el(k + "rows");
+  var grid = document.createElement("div"); grid.className = "wcgrid";
+  cols.forEach(function (c, ci) {
+    var col = document.createElement("div"); col.className = "wccol";
+    var h = document.createElement("div"); h.className = "wchead"; h.textContent = c[0];
+    col.appendChild(h);
+    c[1].forEach(function (word, wi) {
+      var id = ci + "_" + wi;
+      var b = document.createElement("button"); b.className = "wcword"; b.textContent = word;
+      function paint() { b.classList.toggle("on", !!state[k][id]); }
+      b.addEventListener("click", function () { state[k][id] = state[k][id] ? 0 : 1; save(); paint(); });
+      paint();
+      col.appendChild(b);
+    });
+    grid.appendChild(col);
+  });
+  host.appendChild(grid);
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; save();
+    Array.prototype.forEach.call(host.querySelectorAll(".wcword"), function (b) { b.classList.remove("on"); });
+  });
+}
+
+/* ---------- build: put the sentence together from word chips ----------
+   items: [[prompt in the student's language, English sentence], ...]
+   One card at a time with Prev / Next. Chips are the sentence split on spaces
+   (punctuation stays on its word). Repeated words are interchangeable, so the
+   answer is compared as text. state[k][i] = chip indexes in the order placed;
+   state[k].cur = the card on screen. Hint places the next right word (removing
+   any wrong ones first), Clear empties the card, Show fills it. */
+function mkBuild(k, items, given) {
+  var host = el(k + "rows"), rows = [];
+  if (typeof state[k].cur !== "number" || state[k].cur < 0 || state[k].cur >= items.length) state[k].cur = 0;
+  var nav = document.createElement("div"); nav.className = "bdnav";
+  var prev = document.createElement("button"); prev.className = "bdstep"; prev.textContent = "‹ Prev";
+  var pos = document.createElement("span"); pos.className = "bdpos";
+  var next = document.createElement("button"); next.className = "bdstep"; next.textContent = "Next ›";
+  nav.appendChild(prev); nav.appendChild(pos); nav.appendChild(next);
+  host.appendChild(nav);
+  items.forEach(function (it, i) {
+    var toks = it[1].split(" ");
+    var row = document.createElement("div"); row.className = "bdrow";
+    var pr = document.createElement("div"); pr.className = "bdprompt"; pr.textContent = it[0];
+    var line = document.createElement("div"); line.className = "bdline";
+    var ph = document.createElement("span"); ph.className = "bdph"; ph.textContent = "Tap the words in order";
+    var bank = document.createElement("div"); bank.className = "bdbank";
+    var tools = document.createElement("div"); tools.className = "bdtools";
+    var r = { i: i, toks: toks, row: row, line: line, bank: bank, chips: [], given: has(given, i) };
+    shuffle(toks.map(function (t, ti) { return ti; })).forEach(function (ti) {
+      var c = document.createElement("button"); c.className = "bdchip"; c.textContent = toks[ti];
+      c.setAttribute("data-i", ti);
+      c.addEventListener("click", function () { place(r, ti); });
+      r.chips[ti] = c; bank.appendChild(c);
+    });
+    [["Hint", function () { hint(r); }], ["Clear", function () { setPlaced(r, []); }],
+     ["Show", function () { setPlaced(r, toks.map(function (t, ti) { return ti; })); }]]
+      .forEach(function (b) {
+        var bt = document.createElement("button"); bt.className = "bdtool"; bt.textContent = b[0];
+        bt.addEventListener("click", b[1]); tools.appendChild(bt);
+      });
+    line.appendChild(ph);
+    row.appendChild(pr); row.appendChild(line); row.appendChild(bank); row.appendChild(tools);
+    host.appendChild(row);
+    if (r.given) state[k][i] = toks.map(function (t, ti) { return ti; });
+    rows.push(r);
+  });
+  /* saved positions from an older version of the lesson may point past this sentence: drop them */
+  function placed(r) {
+    var p = state[k][r.i];
+    if (!Array.isArray(p)) return [];
+    return p.filter(function (ti, n) { return ti >= 0 && ti < r.toks.length && p.indexOf(ti) === n; });
+  }
+  function text(r, idx) { return idx.map(function (ti) { return r.toks[ti]; }).join(" "); }
+  function right(r) { var p = placed(r); return p.length === r.toks.length && text(r, p) === r.toks.join(" "); }
+  function setPlaced(r, idx) {
+    if (r.given) return;
+    if (idx.length) state[k][r.i] = idx; else delete state[k][r.i];
+    save(); paint(r); score(false);
+  }
+  function place(r, ti) {
+    var p = placed(r), at = p.indexOf(ti);
+    if (at > -1) p.splice(at, 1); else p.push(ti);
+    setPlaced(r, p);
+  }
+  function hint(r) {
+    var p = placed(r), keep = [];
+    for (var n = 0; n < p.length; n++) { if (r.toks[p[n]] === r.toks[n]) keep.push(p[n]); else break; }
+    if (keep.length === r.toks.length) return;
+    var want = r.toks[keep.length];
+    for (var ti = 0; ti < r.toks.length; ti++) {
+      if (keep.indexOf(ti) === -1 && r.toks[ti] === want) { keep.push(ti); break; }
+    }
+    setPlaced(r, keep);
+  }
+  function paint(r, mark) {
+    var p = placed(r);
+    Array.prototype.slice.call(r.line.querySelectorAll(".bdchip")).forEach(function (c) { r.bank.appendChild(c); });
+    r.chips.forEach(function (c) { c.classList.remove("in"); });
+    p.forEach(function (ti) { r.chips[ti].classList.add("in"); r.line.appendChild(r.chips[ti]); });
+    // keep unplaced chips in their shuffled order
+    Array.prototype.slice.call(r.bank.children).sort(function (a, b) {
+      return (+a.getAttribute("data-o")) - (+b.getAttribute("data-o"));
+    }).forEach(function (c) { r.bank.appendChild(c); });
+    r.line.classList.remove("ok", "no");
+    var full = p.length === r.toks.length;
+    if (full || (mark && p.length)) r.line.classList.add(right(r) ? "ok" : "no");
+    r.line.classList.toggle("empty", !p.length);
+  }
+  rows.forEach(function (r) {
+    Array.prototype.forEach.call(r.bank.children, function (c, o) { c.setAttribute("data-o", o); });
+  });
+  var total = denom(items.length, given);
+  function score(mark) {
+    var n = 0;
+    rows.forEach(function (r) { if (!r.given && right(r)) n++; if (mark) paint(r, true); });
+    el("score-" + k).textContent = n + " / " + total + " correct";
+  }
+  function show(i) {
+    state[k].cur = Math.max(0, Math.min(items.length - 1, i)); save();
+    rows.forEach(function (r) { r.row.classList.toggle("on", r.i === state[k].cur); });
+    pos.textContent = (state[k].cur + 1) + " / " + items.length;
+    prev.disabled = state[k].cur === 0; next.disabled = state[k].cur === items.length - 1;
+  }
+  prev.addEventListener("click", function () { show(state[k].cur - 1); });
+  next.addEventListener("click", function () { show(state[k].cur + 1); });
+  el("chk-" + k).addEventListener("click", function () { score(true); });
+  el("ans-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { state[k][r.i] = r.toks.map(function (t, ti) { return ti; }); paint(r); });
+    save(); score(true);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    rows.forEach(function (r) { if (!r.given) delete state[k][r.i]; paint(r); });
+    save(); score(false); show(0);
+  });
+  rows.forEach(function (r) { paint(r); });
+  show(state[k].cur);
+  score(false);
+}
+
+/* ---------- survey: unscored, one choice per row (e.g. YES / NO / SOMETIMES) ---------- */
+function mkSurvey(k, cols, items) {
+  var host = el(k + "rows");
+  items.forEach(function (q, i) {
+    var row = document.createElement("div"); row.className = "svrow";
+    var n = document.createElement("span"); n.className = "qn"; n.textContent = String(i + 1);
+    var t = document.createElement("span"); t.className = "svq"; t.textContent = q;
+    var opts = document.createElement("div"); opts.className = "svopts";
+    var btns = cols.map(function (c, ci) {
+      var b = document.createElement("button"); b.className = "svopt"; b.textContent = c;
+      b.addEventListener("click", function () {
+        if (state[k][i] === ci) delete state[k][i]; else state[k][i] = ci;
+        save(); paint();
+      });
+      opts.appendChild(b); return b;
+    });
+    function paint() { btns.forEach(function (b, ci) { b.classList.toggle("on", state[k][i] === ci); }); }
+    row.paint = paint; paint();
+    row.appendChild(n); row.appendChild(t); row.appendChild(opts);
+    host.appendChild(row);
+  });
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; save();
+    Array.prototype.forEach.call(host.querySelectorAll(".svrow"), function (r) { r.paint(); });
+  });
+}
+
+/* ---------- checklist: unscored discussion, with a free line ---------- */
+function mkChecklist(k, prompt, options, other) {
+  var host = el(k + "rows");
+  if (prompt) {
+    var p = document.createElement("p"); p.className = "ckprompt"; p.textContent = prompt;
+    host.appendChild(p);
+  }
+  var list = document.createElement("div"); list.className = "cklist";
+  options.forEach(function (text, i) {
+    var b = document.createElement("button"); b.className = "ckrow";
+    var box = document.createElement("span"); box.className = "ckbox";
+    var t = document.createElement("span"); t.textContent = text;
+    b.appendChild(box); b.appendChild(t);
+    function paint() {
+      var on = !!state[k][i];
+      b.classList.toggle("on", on);
+      box.textContent = on ? "✓" : "";
+    }
+    b.addEventListener("click", function () {
+      state[k][i] = state[k][i] ? 0 : 1; save(); paint();
+    });
+    paint();
+    list.appendChild(b);
+  });
+  host.appendChild(list);
+  if (other) {
+    var row = document.createElement("div"); row.className = "ckother";
+    var lab = document.createElement("span"); lab.className = "lab"; lab.textContent = other;
+    var inp = document.createElement("input"); inp.type = "text";
+    inp.setAttribute("aria-label", other);
+    inp.value = state[k].other || "";
+    inp.addEventListener("input", function () { state[k].other = inp.value; save(); });
+    row.appendChild(lab); row.appendChild(inp);
+    host.appendChild(row);
+  }
+  el("rst-" + k).addEventListener("click", function () {
+    state[k] = {}; save();
+    Array.prototype.forEach.call(host.querySelectorAll(".ckrow"), function (b) {
+      b.classList.remove("on"); b.querySelector(".ckbox").textContent = "";
+    });
+    Array.prototype.forEach.call(host.querySelectorAll("input"), function (x) { x.value = ""; });
+  });
+}
+
+/* ---------- pre-reading: photo(s), optional caption, question groups ---------- */
+function mkPre(hostId, spec) {
+  var host = el(hostId);
+  if (spec.imgs && spec.imgs.length) {
+    var fig = document.createElement("div"); fig.className = "prephoto";
+    spec.imgs.forEach(function (src) {
+      var im = document.createElement("img"); im.src = src; im.alt = "";
+      fig.appendChild(im);
+    });
+    host.appendChild(fig);
+  }
+  if (spec.caption) {
+    var cap = document.createElement("div"); cap.className = "cap";
+    cap.textContent = spec.caption;
+    host.appendChild(cap);
+  }
+  (spec.groups || []).forEach(function (g) {
+    var box = document.createElement("div"); box.className = "preq";
+    var h = document.createElement("h3"); h.textContent = g[0];
+    var ol = document.createElement("ol");
+    g[1].forEach(function (qt) {
+      var li = document.createElement("li"); li.textContent = qt; ol.appendChild(li);
+    });
+    box.appendChild(h); box.appendChild(ol);
+    host.appendChild(box);
+  });
+}
+
+
+/* Lesson extra: "Test my memory" — show the student's own sentences with the target words hidden */
+function mkMemory(k, words) {
+  var btn = el("mem-" + k), box = el("memv-" + k);
+  if (!btn || !box) return;
+  var re = new RegExp("\\b(" + words.join("|") + ")\\b", "gi");
+  function escH(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  btn.addEventListener("click", function () {
+    if (box.classList.contains("on")) { box.classList.remove("on"); box.innerHTML = ""; btn.textContent = "Test my memory"; return; }
+    var st = state[k] || {}, out = [], n = 0;
+    Object.keys(st).sort().forEach(function (i) {
+      if (/yn$/.test(i)) return;
+      var t = (st[i] || "").trim(); if (!t) return;
+      var h = escH(t).replace(re, function (m) { n++; return '<button class="mblank" data-w="' + escH(m) + '">?</button>'; });
+      out.push("<li>" + h + "</li>");
+    });
+    if (!out.length) { box.innerHTML = '<p class="memnote">Write your sentences first.</p>'; }
+    else box.innerHTML = '<p class="memnote">Can you remember the missing words? Say them, then tap to check.</p><ol>' + out.join("") + "</ol>" +
+      (n ? "" : '<p class="memnote">None of the words from the list were found in your sentences.</p>');
+    Array.prototype.forEach.call(box.querySelectorAll(".mblank"), function (b) {
+      b.addEventListener("click", function () { b.textContent = b.getAttribute("data-w"); b.classList.add("open"); });
+    });
+    box.classList.add("on"); btn.textContent = "Hide the memory test";
+  });
+}
+
+/* Drawing pad: the student writes a word in a way that helps them remember it; saved on this device and sent with the homework */
+var DRAW_REG = [];
+function mkDraw(k) {
+  var cv = el("pad-" + k), ctx = cv.getContext("2d"), st = state[k];
+  var colors = ["#1c2331", "#a2452c", "#2f6fd0", "#2e8b57", "#e0a100"], color = colors[0], size = 6, drawing = false, last = null, dirty = !!st.img;
+  function bg() { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height); }
+  bg();
+  if (st.img) { var im = new Image(); im.onload = function () { ctx.drawImage(im, 0, 0); }; im.src = st.img; }
+  var pens = el("pens-" + k);
+  colors.forEach(function (c, i) {
+    var b = document.createElement("button"); b.className = "pen" + (i ? "" : " on"); b.style.background = c; b.setAttribute("aria-label", "Pen color");
+    b.addEventListener("click", function () { color = c; Array.prototype.forEach.call(pens.children, function (x) { x.classList.remove("on"); }); b.classList.add("on"); });
+    pens.appendChild(b);
+  });
+  function pt(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
+  cv.addEventListener("pointerdown", function (e) { drawing = true; last = pt(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cv.addEventListener("pointermove", function (e) {
+    if (!drawing) return; var p = pt(e);
+    ctx.strokeStyle = color; ctx.lineWidth = size; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p; dirty = true;
+  });
+  function end() { if (!drawing) return; drawing = false; try { st.img = cv.toDataURL("image/png"); save(); } catch (e) {} if (window.updateSend) updateSend(); }
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end); cv.addEventListener("pointerleave", end);
+  el("rst-" + k).addEventListener("click", function () { bg(); st.img = ""; dirty = false; save(); });
+  function name() { return (studentName() ? slug(studentName()) + "_" : "") + FILE_TAG + "_drawing.png"; }
+  DRAW_REG.push({ name: name, file: function () {
+    if (!dirty || !st.img) return null;
+    var bin = atob(st.img.split(",")[1]), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], name(), { type: "image/png" });
+  } });
+}
+
+
+mkPre("pre-s1", PRE["s1"]);
+
+
+mkBuild("q1", [["Я живу в маленьком городе.", "I live in a small town."], ["Мой дом на главной улице.", "My house is on Main Street."], ["Он старый и маленький, но я его люблю.", "It’s old and small, but I love it."]], []);
+
+mkBuild("q2", [["Библиотека рядом с почтой.", "The library is next to the post office."], ["Закусочная напротив моего дома.", "The diner is across from my house."], ["Здесь нет кинотеатра.", "There isn’t a movie theater."]], []);
+
+mkBuild("q3", [["В субботу утром в парке работает рынок.", "On Saturday morning, there is a market in the park."], ["Днём мы гуляем у озера.", "In the afternoon, we go for a walk by the lake."], ["Вечером мы обычно остаёмся дома.", "In the evening, we usually stay home."]], []);
+
+mkBuild("q4", [["Я люблю тишину и свежий воздух.", "I love the quiet and the fresh air."], ["Мне не нравится зима.", "I don’t like the winters."], ["Автобусов мало, поэтому мы ездим на работу на машине.", "There aren’t many buses, so we drive to work."]], []);
+
+mkAB("v1", [["You want to send a letter.", ["the post office", "the library", "the diner"], 0], ["You want to read a book for free.", ["the post office", "the library", "the diner"], 1], ["You want pancakes and coffee.", ["the post office", "the library", "the diner"], 2], ["You want fresh apples from a farm.", ["the farmers’ market", "the movie theater", "the post office"], 0], ["You want to see a new movie.", ["the farmers’ market", "the movie theater", "the library"], 1], ["You want milk and bread at 9 p.m.", ["the supermarket", "the farmers’ market", "the library"], 0], ["You want to walk your dog.", ["the park", "the supermarket", "the post office"], 0], ["You want to swim in summer.", ["the lake", "the library", "the diner"], 0]], [0], {});
+mkAB("v2", [["My house is ___ Main Street.", ["on", "at"], 0], ["The library is next ___ the post office.", ["to", "from"], 0], ["The diner is across ___ my house.", ["from", "to"], 0], ["We go for a walk ___ the lake.", ["by", "on"], 0], ["On weekends, I get up ___.", ["late", "lately"], 0], ["There ___ two cafés in my town.", ["are", "is"], 0], ["There ___ a movie theater.", ["isn’t", "aren’t"], 0], ["There aren’t ___ big stores.", ["any", "a"], 0]], [0], {});
+
+mkVocab("id1", [["I ", "live", " in a small house with my husband."], ["On weekends, I ", "get", " up late."], ["We ", "have", " breakfast at the diner on Sunday."], ["I ", "buy", " fresh bread at the farmers’ market."], ["In the afternoon, we ", "go", " for a walk by the lake."], ["I ", "walk", " my dog every morning."], ["There aren’t many buses, so we ", "drive", " to work."], ["In a big city, you can ", "take", " the subway."], ["In the evening, we ", "stay", " home."], ["We often ", "watch", " a movie on Friday night."]], ["buy", "drive", "get", "go", "have", "live", "stay", "take", "walk", "watch"], [0]);
+mkMatch("id2", [["Where do you live?", "In Maple Falls, a small town in Vermont."], ["Who do you live with?", "With my husband and our dog."], ["What is there in your town?", "A post office, a library, and two cafés."], ["Is there a movie theater?", "No, there isn’t."], ["Where is the diner?", "It’s across from my house."], ["How far is Burlington?", "It’s an hour away by car."], ["What do you do on Saturday morning?", "I go to the farmers’ market."], ["Where do you have breakfast on Sunday?", "At the diner."], ["What don’t you like about your town?", "The long, cold winters."], ["How do you get to work?", "I drive."]], ["At the diner.", "The long, cold winters.", "No, there isn’t.", "A post office, a library, and two cafés.", "It’s an hour away by car.", "I go to the farmers’ market.", "With my husband and our dog.", "In Maple Falls, a small town in Vermont.", "I drive.", "It’s across from my house."], [0]);
+
+mkBuild("sp1", [["Я живу в маленьком городе.", "I live in a small town."], ["Я живу в Чикаго.", "I live in Chicago."], ["Мы живём в большой квартире.", "We live in a big apartment."], ["Она живёт в старом доме.", "She lives in an old house."], ["Он живёт в Техасе.", "He lives in Texas."], ["Я живу в центре города.", "I live downtown."], ["Мои родители живут во Флориде.", "My parents live in Florida."], ["Мы живём на тихой улице.", "We live on a quiet street."], ["Я живу с сестрой.", "I live with my sister."], ["Мой друг живёт рядом со мной.", "My friend lives near me."]], []);
+mkBuild("sp2", [["Здесь есть почта.", "There is a post office."], ["Здесь есть два кафе.", "There are two cafés."], ["На моей улице есть парк.", "There is a park on my street."], ["В моём городе есть большое озеро.", "There is a big lake in my town."], ["Рядом с моим домом есть три магазина.", "There are three stores near my house."], ["В парке есть рынок.", "There is a market in the park."], ["В городе есть библиотека.", "There is a library in town."], ["Здесь много деревьев.", "There are a lot of trees here."], ["На главной улице есть закусочная.", "There is a diner on Main Street."], ["В моём районе есть две школы.", "There are two schools in my neighborhood."]], []);
+mkBuild("sp3", [["Здесь нет кинотеатра.", "There isn’t a movie theater."], ["Здесь нет больших магазинов.", "There aren’t any big stores."], ["В моём городе нет метро.", "There isn’t a subway in my town."], ["На моей улице нет кафе.", "There aren’t any cafés on my street."], ["Здесь нет аэропорта.", "There isn’t an airport here."], ["В парке нет скамеек.", "There aren’t any benches in the park."], ["Рядом нет больницы.", "There isn’t a hospital nearby."], ["Здесь нет высоких зданий.", "There aren’t any tall buildings here."], ["В городе нет торгового центра.", "There isn’t a mall in town."], ["Здесь мало автобусов.", "There aren’t many buses here."]], []);
+mkBuild("sp4", [["Библиотека рядом с почтой.", "The library is next to the post office."], ["Закусочная напротив моего дома.", "The diner is across from my house."], ["Кафе рядом с парком.", "The café is next to the park."], ["Школа напротив банка.", "The school is across from the bank."], ["Мой дом рядом с озером.", "My house is next to the lake."], ["Супермаркет напротив заправки.", "The supermarket is across from the gas station."], ["Аптека рядом с супермаркетом.", "The drugstore is next to the supermarket."], ["Парк напротив библиотеки.", "The park is across from the library."], ["Моя работа рядом с вокзалом.", "My office is next to the train station."], ["Пекарня напротив почты.", "The bakery is across from the post office."]], []);
+mkBuild("sp5", [["По выходным я встаю поздно.", "On weekends, I get up late."], ["По выходным я хожу на рынок.", "On weekends, I go to the market."], ["По выходным мы гуляем у озера.", "On weekends, we go for a walk by the lake."], ["По выходным я сплю до десяти.", "On weekends, I sleep until ten."], ["По выходным я готовлю блинчики.", "On weekends, I make pancakes."], ["По выходным мы ездим в большой город.", "On weekends, we drive to the big city."], ["По выходным я встречаюсь с друзьями.", "On weekends, I meet my friends."], ["По выходным я убираю дома.", "On weekends, I clean the house."], ["По выходным мы смотрим фильмы.", "On weekends, we watch movies."], ["По выходным я не работаю.", "On weekends, I don’t work."]], []);
+mkBuild("sp6", [["В субботу мы ходим на рынок.", "On Saturday, we go to the market."], ["В воскресенье мы завтракаем в закусочной.", "On Sunday, we have breakfast at the diner."], ["В субботу утром я хожу в спортзал.", "On Saturday morning, I go to the gym."], ["В воскресенье я звоню маме.", "On Sunday, I call my mom."], ["В субботу вечером мы ходим в кафе.", "On Saturday evening, we go to a café."], ["В воскресенье мы остаёмся дома.", "On Sunday, we stay home."], ["В субботу я покупаю продукты.", "On Saturday, I buy groceries."], ["В воскресенье днём мы гуляем в парке.", "On Sunday afternoon, we walk in the park."], ["В субботу я читаю книгу.", "On Saturday, I read a book."], ["В воскресенье вечером я готовлюсь к работе.", "On Sunday evening, I get ready for work."]], []);
+mkBuild("sp7", [["Я люблю свой город.", "I love my town."], ["Мне не нравится зима.", "I don’t like the winter."], ["Я люблю свежий воздух.", "I love the fresh air."], ["Мне не нравятся пробки.", "I don’t like traffic."], ["Я люблю нашу закусочную.", "I love our diner."], ["Мне не нравится холодная погода.", "I don’t like cold weather."], ["Я люблю тихие улицы.", "I love quiet streets."], ["Мне не нравится шум.", "I don’t like noise."], ["Я люблю своих соседей.", "I love my neighbors."], ["Мне не нравятся большие города.", "I don’t like big cities."]], []);
+mkBuild("sp8", [["Я люблю гулять у озера.", "I like walking by the lake."], ["Я люблю завтракать в кафе.", "I like having breakfast at a café."], ["Мне нравится ходить на рынок.", "I like going to the market."], ["Я люблю читать в библиотеке.", "I like reading at the library."], ["Мне нравится готовить по воскресеньям.", "I like cooking on Sundays."], ["Я люблю гулять с собакой.", "I like walking my dog."], ["Мне нравится смотреть фильмы дома.", "I like watching movies at home."], ["Я люблю плавать летом.", "I like swimming in summer."], ["Мне нравится ездить на велосипеде.", "I like riding my bike."], ["Я не люблю водить зимой.", "I don’t like driving in winter."]], []);
+mkBuild("sp9", [["Автобусов мало, поэтому мы ездим на машине.", "There aren’t many buses, so we drive."], ["Холодно, поэтому я остаюсь дома.", "It’s cold, so I stay home."], ["Кинотеатра нет, поэтому мы смотрим фильмы дома.", "There isn’t a movie theater, so we watch movies at home."], ["Рынок рядом, поэтому я хожу пешком.", "The market is near, so I walk."], ["Я устала, поэтому иду спать.", "I’m tired, so I go to bed."], ["Магазин закрыт, поэтому мы идём в кафе.", "The store is closed, so we go to a café."], ["Город маленький, поэтому все друг друга знают.", "The town is small, so everybody knows everybody."], ["Идёт дождь, поэтому я беру зонт.", "It’s raining, so I take an umbrella."], ["Мне нравится озеро, поэтому я хожу туда каждый день.", "I like the lake, so I go there every day."], ["Это далеко, поэтому мы едем на автобусе.", "It’s far, so we take the bus."]], []);
+mkBuild("sp10", [["Это час езды на машине.", "It’s an hour away by car."], ["Это десять минут пешком.", "It’s ten minutes away on foot."], ["Аэропорт в двух часах езды на машине.", "The airport is two hours away by car."], ["Школа в пяти минутах ходьбы.", "The school is five minutes away on foot."], ["Озеро в двадцати минутах езды.", "The lake is twenty minutes away by car."], ["Моя работа в получасе езды.", "My office is half an hour away by car."], ["Парк в двух минутах ходьбы.", "The park is two minutes away on foot."], ["Ближайший город в сорока минутах езды.", "The nearest city is forty minutes away by car."], ["Супермаркет в пятнадцати минутах ходьбы.", "The supermarket is fifteen minutes away on foot."], ["Мои родители в трёх часах езды.", "My parents are three hours away by car."]], []);
+
+mkSend();
+el("clearAll").addEventListener("click", function(){
+  try { localStorage.removeItem(LSKEY); } catch(e){}
+  REC_REG.forEach(function(s){ s.slots.forEach(function(sl){ recDel(LSKEY + "|" + sl.k + "|" + sl.i); }); });
+  setTimeout(function(){ location.reload(); }, 300);
+});
+
+if (state.tab && state.tab !== "s1") showTab(state.tab);
+
+})();
+</script>
+</body>
+</html>
