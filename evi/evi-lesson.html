@@ -213,7 +213,15 @@ select.ok{border-color:var(--okb);background:#e3f7ee;color:var(--ok)}select.bad{
     if (!C.user) { gate("Sign in to open this lesson.", true); return; }
     C.api("/rest/v1/lessons?select=data&id=eq." + ID).then(function (r) {
       if (!r || !r[0]) { gate("This lesson opens after we do it together in class.", false); return; }
-      render(r[0].data);
+      var d = r[0].data;
+      if (!d.src) { render(d); return; }
+      return fetch(d.src).then(function (x) { if (!x.ok) throw { msg: "load" }; return x.text(); }).then(function (b64) {
+        var raw = Uint8Array.from(atob(b64.trim()), function (c) { return c.charCodeAt(0); });
+        var key = Uint8Array.from(atob(d.k), function (c) { return c.charCodeAt(0); });
+        return crypto.subtle.importKey("raw", key, "AES-GCM", false, ["decrypt"]).then(function (ck) {
+          return crypto.subtle.decrypt({ name: "AES-GCM", iv: raw.slice(0, 12) }, ck, raw.slice(12));
+        }).then(function (pt) { render(JSON.parse(new TextDecoder().decode(pt))); });
+      });
     }).catch(function (e) { gate(C.errText(e), true); });
   }
   $("#go").addEventListener("click", function () { $("#er").textContent = ""; C.login($("#lg").value, $("#pw").value).then(start).catch(function (e) { $("#er").textContent = C.errText(e); }); });
