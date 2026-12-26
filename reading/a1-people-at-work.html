@@ -713,18 +713,6 @@ h1.tt.attext{margin-top:26px}
     <div id="q4brows"></div>
   </section>
   <section class="task">
-    <h2>Vocabulary: who is it?</h2>
-    <p class="sub">Read the sentence. Who is it?</p>
-    <div class="bank" id="v1bank"></div>
-    <div id="v1rows"></div>
-    <div class="btns">
-      <button class="btn" id="chk-v1">Check</button>
-      <button class="btn ghost" id="ans-v1">Show answers</button>
-      <button class="btn ghost" id="rst-v1">Reset</button>
-      <span class="score" id="score-v1"></span>
-    </div>
-  </section>
-  <section class="task">
     <h2>Choose the correct option</h2>
     <div class="bank" id="v2bank"></div>
     <div id="v2rows"></div>
@@ -951,7 +939,7 @@ var FILE_TAG = "A1-JOBS";
 (function(){
 "use strict";
 var LSKEY = "everyday-reading-a1-jobs-v2";
-var state = { tab:"s1", send:{}, pr:{}, in:{}, q1:{}, q1b:{}, q2:{}, q2b:{}, q3:{}, q3b:{}, q4:{}, q4b:{}, v1:{}, v2:{}, v3:{}, id1:{}, id2:{}, sk:{}, sp1:{}, sp2:{}, sp3:{}, sp4:{}, sp5:{}, sp6:{}, sp7:{}, sp8:{}, sp9:{}, sp10:{} };
+var state = { tab:"s1", send:{}, pr:{}, in:{}, q1:{}, q1b:{}, q2:{}, q2b:{}, q3:{}, q3b:{}, q4:{}, q4b:{}, v2:{}, v3:{}, id1:{}, id2:{}, sk:{}, sp1:{}, sp2:{}, sp3:{}, sp4:{}, sp5:{}, sp6:{}, sp7:{}, sp8:{}, sp9:{}, sp10:{} };
 try { var raw = localStorage.getItem(LSKEY); if (raw) { var o = JSON.parse(raw);
   for (var k in o) { if (o[k]) state[k] = o[k]; } } } catch(e){}
 function save(){ try { localStorage.setItem(LSKEY, JSON.stringify(state)); } catch(e){} }
@@ -2638,7 +2626,6 @@ mkBuild("q3", [["Он помогает студентам находить кн�
 
 mkBuild("q4", [["Он носит форму и приносит письма.", "He wears a uniform and brings letters."], ["Она доставляет около ста пятидесяти посылок в день.", "She delivers about one hundred fifty packages a day."], ["У неё долгий рабочий день, но ей нравится её работа.", "She works long hours, but she likes her job."]], []);
 
-mkAB("v1", [["He brings coffee and bagels.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 0], ["She helps people open bank accounts.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 1], ["He helps students find books.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 2], ["She drives a white van.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 3], ["He is a student too.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 0], ["She works Monday to Friday, from nine to five.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 1], ["He doesn’t like noisy places.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 2], ["She listens to music at work.", ["Carlos", "Mrs. Patel", "Mr. Green", "Jasmine"], 3]], [0], {});
 mkAB("v2", [["Carlos works ___ a waiter.", ["as", "at"], 0], ["Mrs. Patel works ___ a bank.", ["at", "as"], 0], ["___ I have a large coffee, please?", ["Can", "Do"], 0], ["I’d like ___ open a bank account.", ["to", "for"], 0], ["Mr. Green ___ students find books.", ["helps", "help"], 0], ["Tony ___ a uniform.", ["wears", "wear"], 0], ["Jasmine ___ like her job? Yes, she does.", ["Does", "Is"], 0], ["She works from nine ___ five.", ["to", "at"], 0]], [0], {});
 
 mkVocab("id1", [["A ", "waiter", " brings food and drinks in a café."], ["A ", "bank teller", " works at a bank."], ["A ", "librarian", " works at a library."], ["A ", "mail carrier", " brings letters."], ["A ", "delivery driver", " delivers packages in a van."], ["A ", "cashier", " works at the supermarket."], ["A ", "nurse", " works in a hospital with doctors."], ["A ", "bus driver", " drives a bus around the city."], ["A ", "hairdresser", " cuts hair in a salon."], ["A ", "police officer", " helps people on the street and wears a uniform."]], ["bank teller", "bus driver", "cashier", "delivery driver", "hairdresser", "librarian", "mail carrier", "nurse", "police officer", "waiter"], [0]);
